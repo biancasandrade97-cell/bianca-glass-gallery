@@ -43,7 +43,7 @@ export function ClientLogo({ name, className = "" }: { name: ClientName; classNa
       alt={`Logo ${logo.label}`}
       loading="lazy"
       decoding="async"
-      className={`h-7 w-auto max-w-28 object-contain ${className}`}
+      className={`h-7 w-auto max-w-full object-contain ${className}`}
     />
   );
 }

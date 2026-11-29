@@ -83,7 +83,7 @@
   --sun-deep: oklch(0.7799 0.1552 72.47); /* #F3A52A */
   --paper: oklch(0.9821 0 89.88); /* #F9F9F9 */
   --paper-deep: oklch(0.8321 0.0683 290.44); /* #C7C1F2 */
-  --ink: oklch(0.2494 0.1607 271.97); /* #12006C */
+  --ink: oklch(0 0 0); /* #000000 */
   --ink-soft: oklch(0.8321 0.0683 290.44); /* #C7C1F2 */
   --electric: oklch(0.763 0.0688 196.99); /* #7CC0C1 */
   --bubblegum: oklch(0.7938 0.079 7.99); /* #E9A7B2 */
@@ -91,8 +91,8 @@
   --grape: oklch(0.4734 0.1135 245.77); /* #116097 */
   --red: oklch(0.6447 0.1894 31.07); /* #EA543E */
   --on-accent: oklch(0.23 0.0038 106.69); /* #1D1D1B */
-  --night-deep: oklch(0.1471 0.0892 279.66); /* #08002E */
-  --surface: oklch(0.2941 0.174 274.81); /* #1E0A80 */
+  --night-deep: oklch(0 0 0); /* #000000 */
+  --surface: oklch(0 0 0); /* #000000 */
 
   --background: var(--night-deep);
   --foreground: oklch(1 0 0);
@@ -228,7 +228,7 @@
 
 .glass-strong {
   border: 1px solid var(--glass-border);
-  background: rgba(30, 10, 128, 0.56);
+  background: rgba(0, 0, 0, 0.56);
   box-shadow: var(--shadow-glass);
   backdrop-filter: blur(28px) saturate(150%);
 }
@@ -238,13 +238,13 @@
   .glass-strong,
   .case-overlay,
   .tag-glass {
-    background: rgba(18, 0, 108, 0.85);
+    background: rgba(0, 0, 0, 0.85);
   }
 }
 
 .paper-surface {
   border: 1px solid var(--glass-border);
-  background: rgba(30, 10, 128, 0.72);
+  background: rgba(0, 0, 0, 0.72);
   backdrop-filter: blur(24px) saturate(140%);
 }
 
@@ -472,12 +472,12 @@
 }
 
 .case-overlay {
-  background: rgba(18, 0, 108, 0.6);
+  background: rgba(0, 0, 0, 0.6);
   backdrop-filter: blur(16px);
 }
 
 .case-panel {
-  background: linear-gradient(145deg, rgba(255, 255, 255, 0.1), rgba(30, 10, 128, 0.64));
+  background: linear-gradient(145deg, rgba(255, 255, 255, 0.1), rgba(0, 0, 0, 0.64));
   box-shadow: 0 40px 120px -30px rgba(0, 0, 0, 0.8), inset 0 1px 0 var(--glass-highlight);
   backdrop-filter: blur(30px) saturate(150%);
 }

@@ -6,3 +6,9 @@
 - [x] Animar abertura, navegação e fechamento dos cases sem alterar sua lógica
 - [x] Revisar Home, /cases e /contato em desktop, celular e reduced motion
 - [x] Rodar testes, conferir build, atualizar regras visuais e commitar
+
+# Ajustes visuais atuais
+
+- [x] Manter todos os logos das marcas em uma única linha
+- [x] Substituir o azul-escuro por preto em todo o site
+- [x] Revisar as páginas, rodar os testes e commitar

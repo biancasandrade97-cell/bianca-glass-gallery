@@ -51,7 +51,7 @@ export function AboutSection() {
     <div className="relative">
       <section id="sobre" aria-labelledby="sobre-title" className="relative mx-auto max-w-[1400px] scroll-mt-28 px-4 pb-10 pt-20 sm:px-6 lg:px-10 lg:pb-14 lg:pt-28">
         <Reveal>
-          <div className="relative overflow-hidden rounded-[32px] border border-border bg-[#0b0430] shadow-lift">
+          <div className="relative overflow-hidden rounded-[32px] border border-border bg-ink shadow-lift">
             <div className="grid lg:grid-cols-12">
               <figure className="relative lg:col-span-6">
                 <img
@@ -63,7 +63,7 @@ export function AboutSection() {
                   decoding="async"
                   className="h-full max-h-[720px] w-full object-cover object-center"
                 />
-                <div aria-hidden className="pointer-events-none absolute inset-0 bg-linear-to-t from-[#0b0430] via-transparent to-transparent lg:bg-linear-to-r lg:from-transparent lg:via-transparent lg:to-[#0b0430]" />
+                <div aria-hidden className="pointer-events-none absolute inset-0 bg-linear-to-t from-ink via-transparent to-transparent lg:bg-linear-to-r lg:from-transparent lg:via-transparent lg:to-ink" />
               </figure>
 
               <div className="relative flex flex-col justify-center gap-7 p-6 sm:p-10 lg:col-span-6 lg:py-14 lg:pl-4 lg:pr-12">
@@ -132,9 +132,9 @@ export function AboutSection() {
 
             <div className="relative border-t border-border px-6 py-6 sm:px-10">
               <p className="meta mb-4 text-muted-foreground">ALGUMAS MARCAS COM QUE JÁ TRABALHEI</p>
-              <ul className="flex flex-wrap items-center gap-3">
-                {BRANDS.map((b) => <li key={b} className="flex h-14 items-center justify-center rounded-2xl bg-paper px-5 shadow-glass"><ClientLogo name={b} /></li>)}
-                <li><EditorialTag tone="sun" solid>e muito mais</EditorialTag></li>
+              <ul className="flex flex-nowrap items-center gap-2 overflow-x-auto pb-2">
+                {BRANDS.map((b) => <li key={b} className="flex h-12 min-w-20 flex-1 items-center justify-center rounded-2xl bg-paper px-3 shadow-glass"><ClientLogo name={b} /></li>)}
+                <li className="shrink-0"><EditorialTag tone="sun" solid>e muito mais</EditorialTag></li>
               </ul>
             </div>
           </div>
