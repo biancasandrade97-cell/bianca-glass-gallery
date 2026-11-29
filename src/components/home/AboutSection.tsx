@@ -64,7 +64,7 @@ export function AboutSection() {
               </div>
 
               <div className="lg:col-span-8">
-                <SectionHeading number="01" kicker="Sobre" id="sobre-title" title={<>Um caderno de ideias <span className="highlight">em movimento</span>.</>} />
+                <SectionHeading number="01" kicker="Sobre" id="sobre-title" title={<>Um caderno de ideias <span className="highlight">EM MOVIMENTO</span>.</>} />
                 <div className="mt-8 grid gap-8 md:grid-cols-8">
                   <div className="flex h-full flex-col justify-between gap-6 text-base font-light leading-[1.8] text-muted-foreground md:col-span-5">
                     <p>Sou <strong className="font-medium text-foreground">Diretora de Arte</strong> e atuo na interseção entre criatividade, estratégia e negócio. Desenvolvo projetos de branding, campanhas digitais, identidades visuais, key visuals e conteúdos para marcas.</p>
