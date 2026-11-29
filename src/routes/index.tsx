@@ -2,7 +2,6 @@ import { createFileRoute } from "@tanstack/react-router";
 
 import { site } from "@/config/site";
 import { HeroCollage } from "@/components/home/HeroCollage";
-import { Ticker } from "@/components/home/Ticker";
 import { AboutSection } from "@/components/home/AboutSection";
 import { FeaturedProjects } from "@/components/home/FeaturedProjects";
 
@@ -30,7 +29,6 @@ function Home() {
   return (
     <>
       <HeroCollage />
-      <Ticker />
       <AboutSection />
       <FeaturedProjects />
     </>

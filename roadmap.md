@@ -15,5 +15,5 @@
 - [x] Preencher a linha de skills do hero com a largura total do contêiner
 - [x] Apagar a anotação "processo > resultado ;)" do quadro do hero
 - [x] Apagar o link "Escolha um projeto" do quadro do hero
-- [ ] Confirmar pedido sobre a faixa de áreas: ela já é o segundo bloco da home
+- [x] Mover a faixa de áreas para dentro do hero, acima dos botões, e apagar a linha de skills
 - [x] Revisar as páginas, rodar os testes e commitar

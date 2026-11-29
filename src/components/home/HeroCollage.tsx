@@ -17,8 +17,7 @@ import solar from "@/assets/projects/solar.jpg";
 import festival from "@/assets/projects/festival.jpg";
 import { site } from "@/config/site";
 import heroBg from "@/assets/brand/retrato-bianca-andrade-pb-fundo.png.asset.json";
-import { CATEGORIES } from "@/data/categories";
-import { EditorialTag } from "@/components/scrapbook/EditorialTag";
+import { Ticker } from "@/components/home/Ticker";
 import { cn } from "@/lib/utils";
 
 const word: Variants = {
@@ -152,17 +151,7 @@ export function HeroCollage() {
         transition={{ delay: 0.9, duration: 0.7 }}
         className="relative mt-[2.4rem] flex flex-col gap-5 border-t border-border pt-8 lg:mt-[3.2rem]"
       >
-        <div className="no-scrollbar -mx-1 flex flex-nowrap gap-1.5 overflow-x-auto px-1 pb-1">
-          {CATEGORIES.map((c) => (
-            <EditorialTag
-              key={c.id}
-              tone={c.tone}
-              className="flex-auto justify-center gap-1.5 px-2 py-1 text-[0.58rem] tracking-[0.07em]"
-            >
-              {c.label}
-            </EditorialTag>
-          ))}
-        </div>
+        <Ticker />
         <div className="flex flex-wrap items-center justify-between gap-4">
           <Link to="/cases" className="button-primary group">
             Explorar projetos
