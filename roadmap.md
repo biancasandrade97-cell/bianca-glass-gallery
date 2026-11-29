@@ -16,4 +16,5 @@
 - [x] Apagar a anotação "processo > resultado ;)" do quadro do hero
 - [x] Apagar o link "Escolha um projeto" do quadro do hero
 - [x] Mover a faixa de áreas para dentro do hero, acima dos botões, e apagar a linha de skills
+- [x] Trocar a imagem do painel Sobre por uma cena de trabalho nas cores da marca
 - [x] Revisar as páginas, rodar os testes e commitar

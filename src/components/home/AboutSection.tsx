@@ -1,4 +1,4 @@
-import portrait from "@/assets/brand/bianca-andrade-sobre.webp.asset.json";
+import workspace from "@/assets/brand/art-direction-workspace.jpg";
 import { site } from "@/config/site";
 import { BrandIcon, type BrandIconName } from "@/components/scrapbook/BrandIcons";
 import { ClientLogo, type ClientName } from "@/components/scrapbook/ClientLogos";
@@ -55,10 +55,10 @@ export function AboutSection() {
             <div className="grid lg:grid-cols-12">
               <figure className="relative lg:col-span-6">
                 <img
-                  src={portrait.url}
-                  alt="Retrato em preto e branco de Bianca Andrade de perfil, com feixe de luz no rosto e ondas de luz laranja ao fundo"
-                  width={880}
-                  height={941}
+                  src={workspace}
+                  alt="Mesa de trabalho de direção de arte com amostras de cor nas cores da marca, cartões de tipografia e um tablet com arte gráfica sobre uma superfície preta"
+                  width={1024}
+                  height={1280}
                   loading="lazy"
                   decoding="async"
                   className="h-full max-h-[720px] w-full object-cover object-center"
