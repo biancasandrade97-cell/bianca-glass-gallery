@@ -77,4 +77,26 @@ describe("portfolio rules", () => {
     }
     expect(router.matchRoutes("/cases/marca-solar").at(-1)?.routeId).not.toBe("/cases/$slug");
   });
+
+  it("plays a video block inside the case, with a real source and dimensions", () => {
+    const solar = PROJECTS.find((p) => p.id === "marca-solar")!;
+    const apps = solar.sections.find((s) => s.kind === "aplicacoes")!;
+    const block = apps.blocks[0]!;
+    expect(block.type).toBe("video");
+    if (block.type !== "video") return;
+    expect(block.video.src).toContain("/__l5e/assets-v1/");
+    expect(block.video.loop).toBe(true);
+    expect(block.video.width).toBe(1280);
+    expect(block.video.height).toBe(720);
+    expect(block.video.alt.length).toBeGreaterThan(10);
+
+    const videos = PROJECTS.flatMap((p) => p.sections.flatMap((s) => s.blocks)).filter((b) => b.type === "video");
+    expect(videos.length).toBeGreaterThanOrEqual(1);
+    for (const v of videos) {
+      if (v.type !== "video") continue;
+      expect(v.video.width).toBeGreaterThan(0);
+      expect(v.video.height).toBeGreaterThan(0);
+      expect(v.video.src.length).toBeGreaterThan(0);
+    }
+  });
 });

@@ -21,3 +21,5 @@
 - [x] Aumentar a imagem do hero, reduzir a margem lateral e focar no rosto
 - [x] Revisar as páginas, rodar os testes e commitar
 - [x] Reorganizar a abertura pela referência, preservando retrato, frase e miniaturas
+- [x] Bloco de vídeo dentro dos cases: poster, controles, loop silencioso e respeito a reduced motion
+- [ ] Receber os vídeos reais de Bianca e trocar o clipe demonstrativo

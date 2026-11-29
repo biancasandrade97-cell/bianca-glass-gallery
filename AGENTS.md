@@ -34,6 +34,7 @@ use the editor.
 - All projects come from `src/data/projects.ts` (typed in `src/data/types.ts`); categories from `src/data/categories.ts`. Pages never hardcode project cards — single source keeps Home, Cases and the modal in sync.
 - Personal info (brand, e-mail, socials) lives in `src/config/site.ts`; empty values render visible placeholders, never fake links.
 - Cases open in `CaseModal` (Radix Dialog) driven by `useCaseViewer(list)`; pass the list currently on screen so prev/next follows the active filter. No per-project routes.
+- Case media is a typed `CaseBlock` union in `src/data/types.ts`, rendered only by the figure components in `src/components/case/`. Add a new media kind as a union member plus its own figure component and a `CaseBlockView` case — never as raw JSX inside a page or a seed. A looping video plays muted and only when the user has not asked for reduced motion.
 - Desktop mosaic layout comes from `computeMosaicLayout` in `src/lib/projects.ts`: each row sums to 12 columns, lead card sets the aspect ratio and followers stretch — avoids accidental gaps for any project count.
 - Visual primitives keep their historical `src/components/scrapbook/` paths, but render the modern glass system; do not reintroduce paper, tape, doodles or rotated cards.
 - Motion uses framer-motion with `MotionConfig reducedMotion="user"` at the root. Card and modal images share `case-image-${project.id}` layout IDs inside the root `LayoutGroup`; preserve this pairing when changing the case viewer.

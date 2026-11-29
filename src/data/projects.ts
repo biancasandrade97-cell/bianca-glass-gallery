@@ -20,9 +20,11 @@ import mercado from "@/assets/projects/mercado.jpg";
 import sketches from "@/assets/process/sketches.jpg";
 import swatches from "@/assets/process/swatches.jpg";
 import typeSpecimen from "@/assets/process/type.jpg";
+import showreelDemo from "@/assets/demo/showreel-demo.mp4.asset.json";
+import showreelDemoPoster from "@/assets/demo/showreel-demo-poster.jpg.asset.json";
 
 import { categoryLabel, type CategoryId } from "./categories";
-import type { CaseImage, CaseSection, Project, SectionKind, Tone } from "./types";
+import type { CaseBlock, CaseImage, CaseSection, CaseVideo, Project, SectionKind, Tone } from "./types";
 
 interface Seed {
   slug: string;
@@ -38,6 +40,8 @@ interface Seed {
   skip?: SectionKind[];
   /** Variação de composição das aplicações */
   layout?: "a" | "b";
+  /** Clipe opcional, exibido no início de Aplicações */
+  video?: CaseVideo;
 }
 
 const LANDSCAPE = { width: 1280, height: 960 };
@@ -55,6 +59,15 @@ const SEEDS: Seed[] = [
     accent: "sun",
     description: "Projeto demonstrativo de branding com papelaria e sistema gráfico solar.",
     idea: "Um símbolo que se abre como luz: simples o bastante para virar padrão, adesivo e assinatura.",
+    video: {
+      src: showreelDemo.url,
+      poster: showreelDemoPoster.url,
+      width: 1280,
+      height: 720,
+      alt: "Clipe demonstrativo nas cores da marca, no lugar do showreel real do projeto",
+      caption: "Showreel demonstrativo — troque pelo vídeo real",
+      loop: true,
+    },
   },
   {
     slug: "cafe-ruido",
@@ -269,18 +282,22 @@ function buildSections(seed: Seed): CaseSection[] {
       id: id("aplicacoes"),
       kind: "aplicacoes",
       title: "Aplicações",
-      blocks:
-        seed.layout === "b"
-          ? [
-              { type: "gallery", images: gallery },
-              { type: "note", text: "mockups, impressos, peças digitais e desdobramentos" },
-              { type: "image", size: "full", image: wide },
-            ]
-          : [
-              { type: "image", size: "full", image: wide },
-              { type: "gallery", images: gallery },
-              { type: "note", text: "mockups, impressos, peças digitais e desdobramentos" },
-            ],
+      blocks: (() => {
+        const blocks: CaseBlock[] =
+          seed.layout === "b"
+            ? [
+                { type: "gallery", images: gallery },
+                { type: "note", text: "mockups, impressos, peças digitais e desdobramentos" },
+                { type: "image", size: "full", image: wide },
+              ]
+            : [
+                { type: "image", size: "full", image: wide },
+                { type: "gallery", images: gallery },
+                { type: "note", text: "mockups, impressos, peças digitais e desdobramentos" },
+              ];
+        if (seed.video) blocks.unshift({ type: "video", video: seed.video });
+        return blocks;
+      })(),
     });
   }
 

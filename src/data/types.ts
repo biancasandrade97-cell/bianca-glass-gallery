@@ -14,10 +14,24 @@ export interface CaseImage {
   zoom?: number;
 }
 
+export interface CaseVideo {
+  src: string;
+  /** Descrição do vídeo para leitura de tela */
+  alt: string;
+  width: number;
+  height: number;
+  /** Imagem exibida antes do play */
+  poster?: string;
+  caption?: string;
+  /** Showreel curto: silencioso e em loop */
+  loop?: boolean;
+}
+
 export type CaseBlock =
   | { type: "text"; title?: string; body: string }
   | { type: "facts"; items: { label: string; value: string }[] }
   | { type: "image"; image: CaseImage; size?: "full" | "inset" }
+  | { type: "video"; video: CaseVideo }
   | { type: "pair"; images: [CaseImage, CaseImage] }
   | { type: "gallery"; images: CaseImage[] }
   | { type: "detail"; image: CaseImage; note: string }

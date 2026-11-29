@@ -4,6 +4,7 @@ import type { CaseBlock } from "@/data/types";
 import { cn } from "@/lib/utils";
 import { DecorativeNote } from "@/components/scrapbook/DecorativeNote";
 import { CaseImageFigure } from "./CaseImageFigure";
+import { CaseVideoFigure } from "./CaseVideoFigure";
 
 interface CaseSectionProps {
   number: number;
@@ -53,6 +54,8 @@ export function CaseBlockView({ block, index }: { block: CaseBlock; index: numbe
       ) : (
         <CaseImageFigure image={block.image} frame="aspect-[16/9]" />
       );
+    case "video":
+      return <CaseVideoFigure video={block.video} />;
     case "pair":
       return (
         <div className="grid gap-5 sm:grid-cols-2">
