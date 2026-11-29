@@ -102,8 +102,7 @@ export function HeroCollage() {
       <div className="relative mt-8 overflow-hidden rounded-[32px] border border-border lg:mt-10">
         <img src={heroBg.url} alt="Retrato em preto e branco de Bianca Andrade" width={1672} height={941} className="absolute inset-0 h-full w-full object-cover object-[22%_center]" />
         <div className="pointer-events-none absolute inset-0 bg-gradient-to-r from-background/30 via-background/40 to-background/85 max-lg:bg-background/70" aria-hidden />
-        <div className="relative grid min-h-[620px] grid-rows-[auto_1fr_auto] gap-8 p-6 sm:p-10 lg:min-h-[680px] lg:pl-[52%]">
-          <p className="justify-self-end text-sm text-foreground/80">processo &gt; resultado ;)</p>
+        <div className="relative grid min-h-[620px] grid-rows-[1fr_auto] gap-8 p-6 sm:p-10 lg:min-h-[680px] lg:pl-[52%]">
 
           <div className="relative z-10 self-center">
             <p className="meta mb-6 text-foreground/80">[ 001 ] — DIREÇÃO DE ARTE</p>
@@ -143,10 +142,6 @@ export function HeroCollage() {
               <Cutout src={festival} alt="" w={1280} h={960} depth={-0.4} mouseX={mouseX} mouseY={mouseY} scrollY={scrollY} className="left-[34%] top-0 w-[32%] !p-1" />
               <Cutout src={solar} alt="" w={1280} h={960} depth={0.7} mouseX={mouseX} mouseY={mouseY} scrollY={scrollY} className="left-[68%] top-0 w-[32%] !p-1" />
             </div>
-            <Link to="/cases" className="group inline-flex items-center gap-4 text-lg text-foreground">
-              Escolha um projeto
-              <span className="grid size-11 place-items-center rounded-full border-2 border-foreground transition-transform group-hover:translate-x-1"><ArrowRight className="size-5" aria-hidden /></span>
-            </Link>
           </div>
         </div>
       </div>
@@ -162,7 +157,7 @@ export function HeroCollage() {
             <EditorialTag
               key={c.id}
               tone={c.tone}
-              className="shrink-0 gap-1.5 px-2 py-1 text-[0.58rem] tracking-[0.07em]"
+              className="flex-auto justify-center gap-1.5 px-2 py-1 text-[0.58rem] tracking-[0.07em]"
             >
               {c.label}
             </EditorialTag>
