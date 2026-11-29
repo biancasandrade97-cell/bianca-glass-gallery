@@ -10,17 +10,17 @@ interface SectionHeadingProps {
   id?: string;
 }
 
-/** Editorial numbering: "02 — Seleção" + oversized title + thin rule. */
 export function SectionHeading({ number, kicker, title, className, id }: SectionHeadingProps) {
   return (
     <header className={cn("relative", className)}>
-      <div className="mb-4 flex items-center gap-3 border-b border-ink pb-3">
-        <span className="inline-grid h-7 min-w-10 place-items-center rounded-[4px] bg-ink px-2 font-mono text-xs font-bold text-sun">
-          {number}
+      <div className="mb-5 flex items-center gap-3 border-b border-border pb-4">
+        <span className="meta inline-grid h-7 min-w-12 place-items-center rounded-full bg-sun px-2 text-on-accent">
+          [ {number} ]
         </span>
-        <span className="meta text-ink">{kicker}</span>
+        <span className="meta text-muted-foreground">{kicker}</span>
+        <span className="ml-auto h-px w-16 bg-sun/60" aria-hidden />
       </div>
-      <h2 id={id} className="font-display text-5xl text-ink sm:text-6xl lg:text-7xl">
+      <h2 id={id} className="font-display text-5xl sm:text-6xl lg:text-7xl">
         {title}
       </h2>
     </header>

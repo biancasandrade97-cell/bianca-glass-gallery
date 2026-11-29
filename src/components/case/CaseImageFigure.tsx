@@ -1,11 +1,17 @@
+import { motion } from "framer-motion";
+
 import type { CaseImage } from "@/data/types";
 import { cn } from "@/lib/utils";
 
-/** Image with editorial caption. Zoom + position allow detail crops of one photo. */
-export function CaseImageFigure({ image, className, frame = "aspect-[4/3]" }: { image: CaseImage; className?: string | undefined; frame?: string }) {
+/** Image with caption. Zoom + position allow detail crops of one photo. */
+export function CaseImageFigure({ image, className, frame = "aspect-[4/3]", layoutId }: { image: CaseImage; className?: string | undefined; frame?: string; layoutId?: string }) {
   return (
     <figure className={cn("relative", className)}>
-      <div className={cn("relative overflow-hidden rounded-xl border border-ink bg-muted", frame)}>
+      <motion.div
+        {...(layoutId ? { layoutId } : {})}
+        transition={{ type: "spring", duration: 0.6, bounce: 0.12 }}
+        className={cn("glass relative overflow-hidden rounded-[24px]", frame)}
+      >
         <img
           src={image.src}
           alt={image.alt}
@@ -14,16 +20,13 @@ export function CaseImageFigure({ image, className, frame = "aspect-[4/3]" }: { 
           loading="lazy"
           decoding="async"
           className="absolute inset-0 h-full w-full object-cover"
-          style={{
-            objectPosition: image.position,
-            transform: image.zoom ? `scale(${image.zoom})` : undefined,
-            transformOrigin: image.position ?? "center",
-          }}
+          style={{ objectPosition: image.position, transform: image.zoom ? `scale(${image.zoom})` : undefined, transformOrigin: image.position ?? "center" }}
         />
-      </div>
+        <span className="pointer-events-none absolute inset-0 rounded-[23px] ring-1 ring-inset ring-border" aria-hidden />
+      </motion.div>
       {image.caption && (
-        <figcaption className="meta mt-2 flex items-center gap-2 text-muted-foreground">
-          <span className="inline-block h-px w-6 bg-ink" aria-hidden />
+        <figcaption className="meta mt-3 flex items-center gap-2 text-muted-foreground">
+          <span className="inline-block h-px w-6 bg-sun" aria-hidden />
           {image.caption}
         </figcaption>
       )}

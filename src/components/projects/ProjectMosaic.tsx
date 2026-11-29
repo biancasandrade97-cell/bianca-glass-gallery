@@ -7,7 +7,6 @@ interface ProjectMosaicProps {
   onOpen: (id: string, trigger: HTMLElement) => void;
   rows?: Parameters<typeof computeMosaicLayout>[1];
   variant?: "grid" | "scrap" | undefined;
-  /** Changing the key replays the entrance animation (used by filters) */
   animationKey?: string | undefined;
 }
 
@@ -16,18 +15,11 @@ export function ProjectMosaic({ projects, onOpen, rows = CASES_ROWS, variant, an
   const layout = computeMosaicLayout(projects.length, rows);
 
   if (projects.length === 0) {
-    return (
-      <p className="rounded-2xl border border-dashed border-ink p-10 text-center font-hand text-3xl text-ink-soft">
-        nenhum projeto nesta categoria (ainda!)
-      </p>
-    );
+    return <p className="glass rounded-3xl p-10 text-center text-muted-foreground">nenhum projeto nesta categoria (ainda!)</p>;
   }
 
   return (
-    <ul
-      key={animationKey}
-      className="grid grid-cols-1 gap-x-5 gap-y-10 sm:grid-cols-2 lg:grid-cols-12 lg:gap-x-6 lg:gap-y-14"
-    >
+    <ul key={animationKey} className="grid grid-cols-1 gap-x-5 gap-y-12 sm:grid-cols-2 lg:grid-cols-12 lg:gap-x-6 lg:gap-y-16">
       {projects.map((project, i) => (
         <ProjectCard
           key={project.id}

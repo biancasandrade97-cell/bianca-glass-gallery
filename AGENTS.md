@@ -35,6 +35,7 @@ use the editor.
 - Personal info (brand, e-mail, socials) lives in `src/config/site.ts`; empty values render visible placeholders, never fake links.
 - Cases open in `CaseModal` (Radix Dialog) driven by `useCaseViewer(list)`; pass the list currently on screen so prev/next follows the active filter. No per-project routes.
 - Desktop mosaic layout comes from `computeMosaicLayout` in `src/lib/projects.ts`: each row sums to 12 columns, lead card sets the aspect ratio and followers stretch — avoids accidental gaps for any project count.
-- Scrapbook decorations are reusable components in `src/components/scrapbook/` with rotations clamped to ±4° (`clampRotation`), so ornaments stay systematic.
+- Visual primitives keep their historical `src/components/scrapbook/` paths, but render the modern glass system; do not reintroduce paper, tape, doodles or rotated cards.
+- Motion uses framer-motion with `MotionConfig reducedMotion="user"` at the root. Card and modal images share `case-image-${project.id}` layout IDs inside the root `LayoutGroup`; preserve this pairing when changing the case viewer.
 - Brand symbols render through `BrandSymbol` (paths in `symbol-paths.ts`, generated from the owner's design-system SVGs) with `fill=currentColor` and a site tone — shapes stay exact while colors follow the site tokens. Place them in a full-width `relative` wrapper so they can bleed off the viewport (root clips overflow-x).
 - Rules for pages/filters/layout are covered by `src/test/portfolio.test.ts`; run `bunx vitest run` after changing them.

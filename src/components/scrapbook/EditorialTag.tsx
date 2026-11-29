@@ -1,49 +1,50 @@
-import { cva, type VariantProps } from "class-variance-authority";
 import type { HTMLAttributes } from "react";
 
+import type { Tone } from "@/data/types";
 import { cn } from "@/lib/utils";
-import { clampRotation } from "./tones";
+import { toneDot, toneFill } from "./tones";
 
-export const tagVariants = cva(
-  "inline-flex items-center gap-1.5 whitespace-nowrap border border-ink font-mono font-bold uppercase tracking-[0.06em] leading-none",
-  {
-    variants: {
-      tone: {
-        sun: "bg-sun text-ink",
-        electric: "bg-electric text-ink",
-        bubblegum: "bg-bubblegum text-ink",
-        mint: "bg-mint text-ink",
-        grape: "bg-grape text-on-accent",
-        ink: "bg-ink text-sun",
-        paper: "bg-card text-ink",
-      },
-      size: {
-        sm: "px-2 py-1 text-[0.62rem]",
-        md: "px-2.5 py-1.5 text-[0.7rem]",
-        lg: "px-3.5 py-2 text-xs",
-      },
-      shape: {
-        rect: "rounded-[4px]",
-        pill: "rounded-full",
-        cut: "cut-label",
-      },
-    },
-    defaultVariants: { tone: "sun", size: "md", shape: "rect" },
-  },
-);
-
-export interface EditorialTagProps
-  extends HTMLAttributes<HTMLSpanElement>,
-    VariantProps<typeof tagVariants> {
+export interface EditorialTagProps extends HTMLAttributes<HTMLSpanElement> {
+  tone?: Tone;
+  size?: "sm" | "md" | "lg";
+  shape?: "rect" | "pill" | "cut";
   rotate?: number;
+  solid?: boolean;
+  dot?: boolean;
 }
 
-export function EditorialTag({ tone, size, shape, rotate, className, style, ...props }: EditorialTagProps) {
+const SIZES = {
+  sm: "px-2.5 py-1.5 text-[0.6rem]",
+  md: "px-3 py-2 text-[0.66rem]",
+  lg: "px-4 py-2.5 text-xs",
+};
+
+/** Glass pill with a brand-color dot; solid is reserved for the primary tag. */
+export function EditorialTag({
+  tone = "paper",
+  size = "md",
+  shape = "pill",
+  solid = false,
+  dot = true,
+  className,
+  children,
+  ...props
+}: EditorialTagProps) {
   return (
     <span
-      className={cn(tagVariants({ tone, size, shape }), className)}
-      style={{ rotate: rotate ? `${clampRotation(rotate)}deg` : undefined, ...style }}
+      className={cn(
+        "inline-flex items-center gap-2 whitespace-nowrap rounded-full font-mono font-bold uppercase leading-none tracking-[0.09em]",
+        solid ? toneFill[tone] : "tag-glass text-foreground",
+        SIZES[size],
+        shape === "rect" && "rounded-xl",
+        className,
+      )}
       {...props}
-    />
+    >
+      {dot && <span aria-hidden className={cn("size-1.5 shrink-0 rounded-full", solid ? "bg-current" : toneDot[tone])} />}
+      {children}
+    </span>
   );
 }
+
+export const tagVariants = EditorialTag;

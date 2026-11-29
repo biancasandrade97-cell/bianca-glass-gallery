@@ -1,6 +1,6 @@
 import type { CategoryId } from "./categories";
 
-export type Tone = "sun" | "electric" | "bubblegum" | "mint" | "grape" | "ink" | "paper";
+export type Tone = "sun" | "electric" | "bubblegum" | "mint" | "grape" | "ink" | "paper" | "red";
 
 export interface CaseImage {
   src: string;

@@ -1,8 +1,8 @@
 # Redesign visual
 
-- [ ] Remapear tokens, tipografia, vidro, degradês e atmosfera global
-- [ ] Modernizar header, tags, botões, ticker, Sobre, contato e rodapé
-- [ ] Animar Hero, revelações de seção e cards com framer-motion
-- [ ] Animar abertura, navegação e fechamento dos cases sem alterar sua lógica
-- [ ] Revisar Home, /cases e /contato em desktop, celular e reduced motion
-- [ ] Rodar testes, conferir build, atualizar regras visuais e commitar
+- [x] Remapear tokens, tipografia, vidro, degradês e atmosfera global
+- [x] Modernizar header, tags, botões, ticker, Sobre, contato e rodapé
+- [x] Animar Hero, revelações de seção e cards com framer-motion
+- [x] Animar abertura, navegação e fechamento dos cases sem alterar sua lógica
+- [x] Revisar Home, /cases e /contato em desktop, celular e reduced motion
+- [x] Rodar testes, conferir build, atualizar regras visuais e commitar

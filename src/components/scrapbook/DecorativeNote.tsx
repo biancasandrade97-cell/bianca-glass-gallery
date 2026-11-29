@@ -1,8 +1,7 @@
 import type { ReactNode } from "react";
+import { ArrowLeft, ArrowRight } from "lucide-react";
 
 import { cn } from "@/lib/utils";
-import { DrawnArrow } from "./Doodles";
-import { clampRotation } from "./tones";
 
 interface DecorativeNoteProps {
   children: ReactNode;
@@ -11,16 +10,13 @@ interface DecorativeNoteProps {
   className?: string;
 }
 
-/** Handwritten margin note (Caveat). Supports content, never replaces it. */
-export function DecorativeNote({ children, rotate = -3, arrow = "none", className }: DecorativeNoteProps) {
+/** Technical glass note; content is preserved without the old handwritten treatment. */
+export function DecorativeNote({ children, arrow = "none", className }: DecorativeNoteProps) {
   return (
-    <span
-      className={cn("inline-flex items-center gap-2 font-hand text-2xl text-ink-soft", className)}
-      style={{ rotate: `${clampRotation(rotate)}deg` }}
-    >
-      {arrow === "left" && <DrawnArrow className="h-6 w-12 -scale-x-100 text-ink" />}
+    <span className={cn("tag-glass meta inline-flex items-center gap-2 rounded-full px-3 py-2 text-muted-foreground", className)}>
+      {arrow === "left" && <ArrowLeft className="size-3.5 text-sun" aria-hidden />}
       <span>{children}</span>
-      {arrow === "right" && <DrawnArrow className="h-6 w-12 text-ink" />}
+      {arrow === "right" && <ArrowRight className="size-3.5 text-sun" aria-hidden />}
     </span>
   );
 }
