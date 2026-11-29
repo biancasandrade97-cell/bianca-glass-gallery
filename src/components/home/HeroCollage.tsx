@@ -86,7 +86,7 @@ export function HeroCollage() {
       onPointerMove={onPointerMove}
       onPointerLeave={() => { rawX.set(0); rawY.set(0); }}
       aria-labelledby="hero-title"
-      className="relative mx-auto max-w-[1400px] px-4 pb-16 pt-6 sm:px-6 lg:px-10 lg:pt-10"
+      className="relative mx-auto max-w-[1400px] px-3 pb-16 pt-6 sm:px-4 lg:px-6 lg:pt-10"
     >
       <motion.div
         initial={{ opacity: 0 }}
@@ -98,12 +98,13 @@ export function HeroCollage() {
         <span className="meta text-muted-foreground">{site.location}</span>
       </motion.div>
 
-      <div className="relative mt-8 overflow-hidden rounded-[32px] border border-border lg:mt-10">
-        <img src={heroBg.url} alt="Retrato em preto e branco de Bianca Andrade" width={1672} height={941} className="absolute inset-0 h-full w-full object-cover object-[22%_center]" />
+      <div className="hero-fade relative mt-8 overflow-hidden rounded-[32px] lg:mt-10">
+        <img src={heroBg.url} alt="Retrato em preto e branco de Bianca Andrade" width={1672} height={941} className="absolute inset-0 h-full w-full origin-[14%_22%] scale-[1.25] object-cover object-[14%_20%] max-lg:inset-x-0 max-lg:top-0 max-lg:bottom-auto max-lg:h-[58%] max-lg:origin-[37%_40%] max-lg:scale-[1.08] max-lg:object-[37%_42%] max-lg:hero-portrait-band" />
         <div className="pointer-events-none absolute inset-0 bg-gradient-to-r from-background/30 via-background/40 to-background/85 max-lg:bg-background/70" aria-hidden />
-        <div className="relative grid min-h-[620px] grid-rows-[1fr_auto] gap-8 p-6 sm:p-10 lg:min-h-[680px] lg:pl-[52%]">
+        <div className="hero-rim-blur pointer-events-none absolute inset-0" aria-hidden />
+        <div className="relative grid min-h-[680px] grid-rows-[1fr_auto] gap-8 p-6 sm:p-10 lg:min-h-[760px] lg:pl-[54%]">
 
-          <div className="relative z-10 self-center">
+          <div className="relative z-10 self-center max-lg:self-end">
             <p className="meta mb-6 text-foreground/80">[ 001 ] — DIREÇÃO DE ARTE</p>
             <motion.h1
               id="hero-title"

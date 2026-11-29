@@ -17,4 +17,6 @@
 - [x] Apagar o link "Escolha um projeto" do quadro do hero
 - [x] Mover a faixa de áreas para dentro do hero, acima dos botões, e apagar a linha de skills
 - [x] Trocar a imagem do painel Sobre por uma cena de trabalho nas cores da marca
+- [x] Remover as bordas do quadro do hero e desfocar as laterais para integrar ao fundo
+- [x] Aumentar a imagem do hero, reduzir a margem lateral e focar no rosto
 - [x] Revisar as páginas, rodar os testes e commitar

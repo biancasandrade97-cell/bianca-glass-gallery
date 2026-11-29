@@ -203,6 +203,30 @@
   line-height: 1.25;
 }
 
+/* Quadro do hero: laterais e topo derretendo no fundo, sem borda dura. */
+@utility hero-fade {
+  -webkit-mask-image: linear-gradient(to bottom, transparent, #000 14%, #000 94%, transparent),
+    linear-gradient(to right, transparent, #000 9%, #000 91%, transparent);
+  mask-image: linear-gradient(to bottom, transparent, #000 14%, #000 94%, transparent),
+    linear-gradient(to right, transparent, #000 9%, #000 91%, transparent);
+  -webkit-mask-composite: source-in;
+  mask-composite: intersect;
+}
+
+/* Desfoque aplicado só na borda do quadro, para ele se integrar ao fundo. */
+@utility hero-rim-blur {
+  -webkit-backdrop-filter: blur(12px);
+  backdrop-filter: blur(12px);
+  -webkit-mask-image: radial-gradient(125% 125% at 50% 50%, transparent 78%, #000 100%);
+  mask-image: radial-gradient(125% 125% at 50% 50%, transparent 78%, #000 100%);
+}
+
+/* No celular, o retrato vira uma faixa no topo, dissolvendo antes do texto. */
+@utility hero-portrait-band {
+  -webkit-mask-image: linear-gradient(to bottom, #000 52%, transparent 94%);
+  mask-image: linear-gradient(to bottom, #000 52%, transparent 94%);
+}
+
 @utility meta {
   font-family: var(--font-mono);
   font-size: 0.68rem;
