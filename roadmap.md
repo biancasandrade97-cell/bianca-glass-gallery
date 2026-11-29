@@ -20,3 +20,4 @@
 - [x] Remover as bordas do quadro do hero e desfocar as laterais para integrar ao fundo
 - [x] Aumentar a imagem do hero, reduzir a margem lateral e focar no rosto
 - [x] Revisar as páginas, rodar os testes e commitar
+- [x] Reorganizar a abertura pela referência, preservando retrato, frase e miniaturas

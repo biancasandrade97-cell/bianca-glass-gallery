@@ -98,20 +98,22 @@ export function HeroCollage() {
         <span className="meta text-muted-foreground">{site.location}</span>
       </motion.div>
 
-      <div className="hero-fade relative mt-8 overflow-hidden rounded-[32px] lg:mt-10">
-        <img src={heroBg.url} alt="Retrato em preto e branco de Bianca Andrade" width={1672} height={941} className="absolute inset-0 h-full w-full origin-[14%_22%] scale-[1.25] object-cover object-[14%_20%] max-lg:inset-x-0 max-lg:top-0 max-lg:bottom-auto max-lg:h-[58%] max-lg:origin-[37%_40%] max-lg:scale-[1.08] max-lg:object-[37%_42%] max-lg:hero-portrait-band" />
-        <div className="pointer-events-none absolute inset-0 bg-gradient-to-r from-background/30 via-background/40 to-background/85 max-lg:bg-background/70" aria-hidden />
-        <div className="hero-rim-blur pointer-events-none absolute inset-0" aria-hidden />
-        <div className="relative grid min-h-[680px] grid-rows-[1fr_auto] gap-8 p-6 sm:p-10 lg:min-h-[760px] lg:pl-[54%]">
+      <div className="relative mt-6 overflow-hidden lg:mt-8">
+        <div className="hero-fade pointer-events-none absolute inset-0" >
+          <img src={heroBg.url} alt="Retrato em preto e branco de Bianca Andrade" width={1672} height={941} className="absolute inset-0 h-full w-full origin-left scale-[1.02] object-cover object-left max-lg:bottom-auto max-lg:h-[440px] max-lg:origin-[37%_40%] max-lg:scale-[1.08] max-lg:object-[37%_42%] max-lg:hero-portrait-band" />
+          <div className="absolute inset-0 bg-gradient-to-r from-transparent via-background/10 to-background/40" aria-hidden />
+          <div className="hero-rim-blur absolute inset-0" aria-hidden />
+        </div>
+        <div className="relative flex min-h-[820px] flex-col justify-end gap-10 px-6 pb-8 pt-[350px] sm:px-10 lg:min-h-[700px] lg:justify-center lg:gap-20 lg:py-16 lg:pl-[54%] lg:pr-[7%] xl:min-h-[760px]">
 
-          <div className="relative z-10 self-center max-lg:self-end">
-            <p className="meta mb-6 text-foreground/80">[ 001 ] — DIREÇÃO DE ARTE</p>
+          <div className="relative z-10 w-full">
+            <p className="meta mb-5 text-foreground/80">[ 001 ] — DIREÇÃO DE ARTE</p>
             <motion.h1
               id="hero-title"
               initial="hidden"
               animate="show"
               transition={{ staggerChildren: 0.09, delayChildren: 0.12 }}
-              className="hero-selection relative inline-block font-display text-[clamp(2.2rem,5.2vw,5.4rem)] !leading-[0.94]"
+              className="hero-selection relative inline-block whitespace-nowrap font-display text-[2.1rem] !leading-[0.94] min-[400px]:text-[2.5rem] sm:text-[3.5rem] lg:text-[3.5rem] xl:text-[4.5rem]"
             >
               {["left-0 top-0", "right-0 top-0", "left-0 bottom-0", "right-0 bottom-0", "left-1/2 top-0", "left-1/2 bottom-0"].map((pos) => (
                 <span key={pos} aria-hidden className={cn("absolute size-2 -translate-x-1/2 -translate-y-1/2 border border-foreground bg-background", pos.includes("right-0") && "translate-x-1/2", pos.includes("bottom-0") && "translate-y-1/2", pos)} />
@@ -119,25 +121,16 @@ export function HeroCollage() {
               <span className="block"><Word>Ideias</Word> <Word>que</Word></span>
               <span className="block">
                 <Word>ganham</Word>{" "}
-                <span className="hero-highlight">
-                  <motion.span
-                    aria-hidden
-                    className="hero-highlight-bg"
-                    initial={reduceMotion ? { opacity: 0 } : { scaleX: 0 }}
-                    animate={reduceMotion ? { opacity: 1 } : { scaleX: 1 }}
-                    transition={{ duration: reduceMotion ? 0.2 : 0.85, delay: reduceMotion ? 0 : 0.58, ease: [0.2, 0.8, 0.2, 1] }}
-                  />
-                  <Word>forma.</Word>
-                </span>
+                <Word className="hero-reference-accent">forma.</Word>
               </span>
               <span className="mt-[0.08em] block"><Word>Design</Word> <Word className="text-outline">que</Word> <Word className="text-outline">cria</Word></span>
               <span className="block"><Word>conexões.</Word></span>
             </motion.h1>
-            <p className="mt-4 max-w-sm font-hand text-[1.7rem] leading-snug text-foreground/90">feito com intenção, do começo ao fim.</p>
+            <p className="mt-5 font-hand text-[1.4rem] leading-snug text-foreground/90 sm:text-[1.6rem]">feito com intenção, do começo ao fim.</p>
           </div>
 
           <div className="flex flex-wrap items-end justify-between gap-6">
-            <div className="relative h-28 w-64 sm:h-32 sm:w-80" role="img" aria-label="Miniaturas de trabalhos demonstrativos">
+            <div className="relative h-28 w-[280px] max-w-full sm:h-32 sm:w-[300px]" role="img" aria-label="Miniaturas de trabalhos demonstrativos">
               <Cutout src={editorial} alt="" w={1024} h={1280} depth={0.5} mouseX={mouseX} mouseY={mouseY} scrollY={scrollY} className="left-0 top-0 w-[32%] !p-1" />
               <Cutout src={festival} alt="" w={1280} h={960} depth={-0.4} mouseX={mouseX} mouseY={mouseY} scrollY={scrollY} className="left-[34%] top-0 w-[32%] !p-1" />
               <Cutout src={solar} alt="" w={1280} h={960} depth={0.7} mouseX={mouseX} mouseY={mouseY} scrollY={scrollY} className="left-[68%] top-0 w-[32%] !p-1" />
