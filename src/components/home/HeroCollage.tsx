@@ -108,7 +108,7 @@ export function HeroCollage() {
             initial="hidden"
             animate="show"
             transition={{ staggerChildren: 0.09, delayChildren: 0.12 }}
-            className="font-display text-[clamp(3.1rem,9vw,9rem)] !leading-[0.94] lg:whitespace-nowrap"
+            className="font-display text-[clamp(2.48rem,7.2vw,7.2rem)] !leading-[0.94] lg:whitespace-nowrap"
           >
             <span className="block"><Word>Ideias</Word> <Word>que</Word></span>
             <span className="block">
