@@ -134,7 +134,7 @@ export function HeroCollage() {
               <span className="mt-[0.08em] block"><Word>Design</Word> <Word className="text-outline">que</Word> <Word className="text-outline">cria</Word></span>
               <span className="block"><Word>conexões.</Word></span>
             </motion.h1>
-            <p className="mt-5 max-w-sm text-base text-foreground/85">{site.role} — feito com intenção.</p>
+            <p className="mt-4 max-w-sm font-hand text-[1.7rem] leading-snug text-foreground/90">feito com intenção, do começo ao fim.</p>
           </div>
 
           <div className="flex flex-wrap items-end justify-between gap-6">

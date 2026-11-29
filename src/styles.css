@@ -11,7 +11,7 @@
 @theme inline {
   --font-display: "Anton", "Impact", "Arial Narrow", sans-serif;
   --font-sans: "Lexend", ui-sans-serif, system-ui, sans-serif;
-  --font-hand: "Lexend", ui-sans-serif, system-ui, sans-serif;
+  --font-hand: "Caveat", "Segoe Script", cursive;
   --font-mono: "Space Mono", ui-monospace, monospace;
 
   --radius-sm: calc(var(--radius) - 8px);
@@ -198,9 +198,9 @@
 }
 
 @utility font-hand {
-  font-family: var(--font-sans);
-  font-weight: 400;
-  line-height: 1.4;
+  font-family: var(--font-hand);
+  font-weight: 500;
+  line-height: 1.25;
 }
 
 @utility meta {
