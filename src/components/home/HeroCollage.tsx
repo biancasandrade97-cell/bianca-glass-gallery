@@ -96,7 +96,7 @@ export function HeroCollage() {
         animate={{ opacity: 1 }}
         className="flex flex-wrap items-center justify-between gap-3 border-b border-border pb-4"
       >
-        <span className="meta text-sun">[ 00 ] {site.brand} — Portfólio</span>
+        <span className="meta text-sun">BIANCA ANDRADE — PORTFÓLIO</span>
         <span className="meta hidden text-muted-foreground sm:inline">{site.role}</span>
         <span className="meta text-muted-foreground">{site.location}</span>
       </motion.div>
