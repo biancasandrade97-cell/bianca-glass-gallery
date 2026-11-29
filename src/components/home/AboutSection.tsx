@@ -3,7 +3,7 @@ import { site } from "@/config/site";
 import { BrandIcon, type BrandIconName } from "@/components/scrapbook/BrandIcons";
 import { ClientLogo, type ClientName } from "@/components/scrapbook/ClientLogos";
 import { EditorialTag } from "@/components/scrapbook/EditorialTag";
-import { toneFill } from "@/components/scrapbook/tones";
+import { toneDot, toneFill } from "@/components/scrapbook/tones";
 import { Reveal } from "@/components/motion/Reveal";
 import { cn } from "@/lib/utils";
 import type { Tone } from "@/data/types";
@@ -23,18 +23,18 @@ const SKILLS: { label: string; tone: Tone }[] = [
 ];
 
 const BRANDS: ClientName[] = ["mercado-pago", "boticario", "samsung", "ifood", "heineken", "dasa", "santander", "bmg", "v4-company"];
-/* Pílulas soltas e sobrepostas (referência: colagem de tags). */
-const PILLS: { rotate: number; tone?: Tone; dot?: Tone }[] = [
-  { rotate: -8, tone: "sun" },
-  { rotate: 6 },
-  { rotate: -3, dot: "red" },
-  { rotate: 9, tone: "electric" },
-  { rotate: -6 },
-  { rotate: 4, tone: "red" },
-  { rotate: -10, dot: "mint" },
-  { rotate: 7, tone: "bubblegum" },
-  { rotate: -4, tone: "mint" },
-  { rotate: 5, dot: "sun" },
+/* Pílulas compactas e legíveis: cor sólida a cada três, contorno com ponto de cor nas demais. */
+const PILLS: { tone?: Tone; dot?: Tone }[] = [
+  { tone: "sun" },
+  { dot: "electric" },
+  { dot: "red" },
+  { tone: "electric" },
+  { dot: "mint" },
+  { dot: "sun" },
+  { tone: "red" },
+  { dot: "bubblegum" },
+  { dot: "mint" },
+  { tone: "bubblegum" },
 ];
 const CONTACT_TONES: Tone[] = ["electric", "mint", "sun"];
 const CONTACTS: { label: string; href: string; icon: BrandIconName }[] = [
@@ -79,19 +79,18 @@ export function AboutSection() {
                 <p className="max-w-xl text-base font-light leading-[1.8] text-muted-foreground">
                   Sou <strong className="font-medium text-foreground">Diretora de Arte</strong> e transformo objetivos de negócio em conceitos visuais consistentes — de branding e campanhas a key visuals e conteúdo, do briefing à entrega, com IA generativa no processo.
                 </p>
-                <ul aria-label="Áreas de atuação" className="flex flex-wrap items-center justify-start gap-x-1 gap-y-0 py-4">
+                <ul aria-label="Áreas de atuação" className="flex flex-wrap gap-x-1.5 gap-y-2 py-2">
                   {SKILLS.map((s, i) => {
                     const pill = PILLS[i % PILLS.length]!;
                     return (
                       <li
                         key={s.label}
-                        style={{ rotate: `${pill.rotate}deg` }}
                         className={cn(
-                          "relative -my-1 rounded-full px-5 py-2.5 text-base font-medium shadow-lift transition-transform duration-300 hover:z-10 hover:scale-105 hover:!rotate-0 motion-reduce:transition-none sm:text-lg",
-                          pill.tone ? toneFill[pill.tone] : "border border-foreground/40 bg-background/70 text-foreground backdrop-blur-sm",
+                          "flex items-center gap-1.5 rounded-full px-3 py-1 text-xs font-medium leading-none transition-transform duration-300 hover:scale-[1.04] motion-reduce:transition-none sm:text-sm",
+                          pill.tone ? toneFill[pill.tone] : "border border-foreground/25 bg-background/60 text-foreground",
                         )}
                       >
-                        {pill.dot && <span aria-hidden className={cn("absolute -left-2 -top-2 size-5 rounded-full shadow-sticker", toneFill[pill.dot])} />}
+                        <span aria-hidden className={cn("size-1.5 shrink-0 rounded-full", pill.dot ? toneDot[pill.dot] : "bg-current opacity-50")} />
                         {s.label}
                       </li>
                     );
