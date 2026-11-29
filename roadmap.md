@@ -11,4 +11,5 @@
 
 - [x] Manter todos os logos das marcas em uma única linha
 - [x] Substituir o azul-escuro por preto em todo o site
+- [x] Alinhar as skills do hero em uma única linha, com tamanho reduzido
 - [x] Revisar as páginas, rodar os testes e commitar

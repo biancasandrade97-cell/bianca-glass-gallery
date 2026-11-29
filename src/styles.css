@@ -180,6 +180,15 @@
 
 /* ---------- Typography and technical details ---------- */
 
+/* Esconde a barra de rolagem mantendo o arrasto (linhas de etiquetas). */
+@utility no-scrollbar {
+  scrollbar-width: none;
+  -ms-overflow-style: none;
+  &::-webkit-scrollbar {
+    display: none;
+  }
+}
+
 @utility font-display {
   font-family: var(--font-display);
   font-weight: 400;

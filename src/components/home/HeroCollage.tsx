@@ -148,12 +148,20 @@ export function HeroCollage() {
         initial={{ opacity: 0, y: 24 }}
         animate={{ opacity: 1, y: 0 }}
         transition={{ delay: 0.9, duration: 0.7 }}
-        className="relative mt-[2.4rem] grid gap-8 border-t border-border pt-8 lg:mt-[3.2rem] lg:grid-cols-12"
+        className="relative mt-[2.4rem] flex flex-col gap-5 border-t border-border pt-8 lg:mt-[3.2rem]"
       >
-        <div className="flex flex-wrap content-start gap-2 lg:col-span-9">
-          {CATEGORIES.map((c) => <EditorialTag key={c.id} tone={c.tone}>{c.label}</EditorialTag>)}
+        <div className="no-scrollbar -mx-1 flex flex-nowrap gap-1.5 overflow-x-auto px-1 pb-1">
+          {CATEGORIES.map((c) => (
+            <EditorialTag
+              key={c.id}
+              tone={c.tone}
+              className="shrink-0 gap-1.5 px-2 py-1 text-[0.58rem] tracking-[0.07em]"
+            >
+              {c.label}
+            </EditorialTag>
+          ))}
         </div>
-        <div className="flex items-start justify-between gap-6 lg:col-span-3 lg:flex-col lg:items-end">
+        <div className="flex flex-wrap items-center justify-between gap-4">
           <Link to="/cases" className="button-primary group">
             Explorar projetos
             <span className="button-arrow"><ArrowRight className="size-4 transition-transform group-hover:translate-x-0.5" aria-hidden /></span>
