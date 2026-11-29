@@ -1,16 +1,16 @@
-import logoDasa from "@/assets/brands/logo-dasa.png.asset.json";
-import logoBoticario from "@/assets/brands/logo-grupo-boticario.png.asset.json";
-import logoIfood from "@/assets/brands/logo-ifood.png.asset.json";
-import logoHeineken from "@/assets/brands/logo-heineken.png.asset.json";
-import logoBmg from "@/assets/brands/logo-banco-bmg.png.asset.json";
-import logoMercadoPago from "@/assets/brands/logo-mercado-pago.png.asset.json";
-import logoSamsung from "@/assets/brands/logo-samsung.png.asset.json";
-import logoSantander from "@/assets/brands/logo-santander.png.asset.json";
-import logoV4Company from "@/assets/brands/logo-v4-company.png.asset.json";
+import logoDasa from "@/assets/brands/logo-dasa-branco.png.asset.json";
+import logoBoticario from "@/assets/brands/logo-grupo-boticario-branco.png.asset.json";
+import logoIfood from "@/assets/brands/logo-ifood-branco.png.asset.json";
+import logoHeineken from "@/assets/brands/logo-heineken-branco.png.asset.json";
+import logoBmg from "@/assets/brands/logo-banco-bmg-branco.png.asset.json";
+import logoMercadoPago from "@/assets/brands/logo-mercado-pago-branco.png.asset.json";
+import logoSamsung from "@/assets/brands/logo-samsung-branco.png.asset.json";
+import logoSantander from "@/assets/brands/logo-santander-branco.png.asset.json";
+import logoV4Company from "@/assets/brands/logo-v4-company-branco.png.asset.json";
 
 /**
  * Logos oficiais dos clientes da seção "Algumas marcas com que já trabalhei",
- * enviados pela Bianca e servidos como imagens (não recolorir).
+ * em versão PNG branca com fundo transparente.
  */
 export type ClientName =
   | "mercado-pago"

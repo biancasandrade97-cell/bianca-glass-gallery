@@ -132,10 +132,18 @@ export function AboutSection() {
 
             <div className="relative border-t border-border px-6 py-6 sm:px-10">
               <p className="meta mb-4 text-muted-foreground">ALGUMAS MARCAS COM QUE JÁ TRABALHEI</p>
-              <ul className="flex flex-nowrap items-center gap-2 overflow-x-auto pb-2">
-                {BRANDS.map((b) => <li key={b} className="flex h-12 min-w-20 flex-1 items-center justify-center rounded-2xl bg-paper px-3 shadow-glass"><ClientLogo name={b} /></li>)}
-                <li className="shrink-0"><EditorialTag tone="sun" solid>e muito mais</EditorialTag></li>
-              </ul>
+              <div className="flex items-center gap-4">
+                <div className="group relative min-w-0 flex-1 overflow-hidden [mask-image:linear-gradient(90deg,transparent,#000_8%,#000_92%,transparent)]">
+                  <div className="flex w-max animate-[marquee_32s_linear_infinite] group-hover:[animation-play-state:paused] motion-reduce:animate-none">
+                    {[0, 1].map((copy) => (
+                      <ul key={copy} aria-hidden={copy === 1 || undefined} className="flex shrink-0 items-center gap-12 pr-12">
+                        {BRANDS.map((b) => <li key={b} className="flex h-10 shrink-0 items-center opacity-80 transition-opacity hover:opacity-100"><ClientLogo name={b} className="!h-6 sm:!h-7" /></li>)}
+                      </ul>
+                    ))}
+                  </div>
+                </div>
+                <div className="shrink-0"><EditorialTag tone="sun" solid>e muito mais</EditorialTag></div>
+              </div>
             </div>
           </div>
         </Reveal>
