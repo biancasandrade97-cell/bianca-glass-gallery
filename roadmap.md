@@ -15,5 +15,5 @@
 - [x] Preencher a linha de skills do hero com a largura total do contêiner
 - [x] Apagar a anotação "processo > resultado ;)" do quadro do hero
 - [x] Apagar o link "Escolha um projeto" do quadro do hero
-- [ ] Colocar a faixa de áreas (ticker) como segundo bloco da home
+- [ ] Confirmar pedido sobre a faixa de áreas: ela já é o segundo bloco da home
 - [x] Revisar as páginas, rodar os testes e commitar
