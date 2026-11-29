@@ -16,11 +16,9 @@ import editorial from "@/assets/projects/editorial.jpg";
 import solar from "@/assets/projects/solar.jpg";
 import festival from "@/assets/projects/festival.jpg";
 import { site } from "@/config/site";
+import heroBg from "@/assets/brand/retrato-bianca-andrade-pb-fundo.png.asset.json";
 import { CATEGORIES } from "@/data/categories";
 import { EditorialTag } from "@/components/scrapbook/EditorialTag";
-import { Sticker } from "@/components/scrapbook/Sticker";
-import { DecorativeNote } from "@/components/scrapbook/DecorativeNote";
-import { BrandSymbol } from "@/components/scrapbook/BrandSymbol";
 import { cn } from "@/lib/utils";
 
 const word: Variants = {
@@ -101,46 +99,55 @@ export function HeroCollage() {
         <span className="meta text-muted-foreground">{site.location}</span>
       </motion.div>
 
-      <div className="relative grid gap-10 pt-10 lg:grid-cols-12 lg:gap-6 lg:pt-14">
-        <div className="relative z-10 lg:col-span-8">
-          <motion.h1
-            id="hero-title"
-            initial="hidden"
-            animate="show"
-            transition={{ staggerChildren: 0.09, delayChildren: 0.12 }}
-            className="font-display text-[clamp(2.48rem,7.2vw,7.2rem)] !leading-[0.94] lg:whitespace-nowrap"
-          >
-            <span className="block"><Word>Ideias</Word> <Word>que</Word></span>
-            <span className="block">
-              <Word>ganham</Word>{" "}
-              <span className="hero-highlight">
-                <motion.span
-                  aria-hidden
-                  className="hero-highlight-bg"
-                  initial={reduceMotion ? { opacity: 0 } : { scaleX: 0 }}
-                  animate={reduceMotion ? { opacity: 1 } : { scaleX: 1 }}
-                  transition={{ duration: reduceMotion ? 0.2 : 0.85, delay: reduceMotion ? 0 : 0.58, ease: [0.2, 0.8, 0.2, 1] }}
-                />
-                <Word>forma.</Word>
-              </span>
-            </span>
-            <span className="mt-[0.08em] block"><Word>Design</Word> <Word className="text-outline">que</Word> <Word className="text-outline">cria</Word></span>
-            <span className="relative inline-block"><Word>conexões.</Word></span>
-          </motion.h1>
-          <BrandSymbol name="espiral" tone="sun" className="absolute -top-8 right-2 w-12 sm:w-16 lg:right-6" />
-        </div>
+      <div className="relative mt-8 overflow-hidden rounded-[32px] border border-border lg:mt-10">
+        <img src={heroBg.url} alt="Retrato em preto e branco de Bianca Andrade" width={1672} height={941} className="absolute inset-0 h-full w-full object-cover object-[22%_center]" />
+        <div className="pointer-events-none absolute inset-0 bg-gradient-to-r from-background/30 via-background/40 to-background/85 max-lg:bg-background/70" aria-hidden />
+        <div className="relative grid min-h-[620px] grid-rows-[auto_1fr_auto] gap-8 p-6 sm:p-10 lg:min-h-[680px] lg:pl-[52%]">
+          <p className="justify-self-end text-sm text-foreground/80">processo &gt; resultado ;)</p>
 
-        <div className="relative h-[340px] sm:h-[420px] lg:col-span-4 lg:h-auto lg:min-h-[560px]" aria-label="Colagem com trabalhos demonstrativos" role="img">
-          <Cutout src={editorial} alt="" w={1024} h={1280} depth={0.8} mouseX={mouseX} mouseY={mouseY} scrollY={scrollY} className="right-2 top-0 w-[48%] lg:right-0 lg:w-[70%]" />
-          <Cutout src={festival} alt="" w={1280} h={960} depth={-0.65} mouseX={mouseX} mouseY={mouseY} scrollY={scrollY} className="bottom-2 left-0 w-[46%] lg:bottom-16 lg:left-0 lg:w-[62%]" />
-          <Cutout src={solar} alt="" w={1280} h={960} depth={1.25} mouseX={mouseX} mouseY={mouseY} scrollY={scrollY} className="bottom-0 right-[30%] hidden w-[38%] sm:block lg:bottom-0 lg:right-2 lg:w-[46%]" />
-          <BrandSymbol name="ziguezague" tone="bubblegum" className="absolute -top-4 left-[30%] w-28 lg:-left-10 lg:top-[2%] lg:w-36" />
-          <div className="absolute left-[38%] top-[8%] z-10 lg:left-[2%] lg:top-[10%]">
-            <Sticker tone="sun" size="md">feito com<br />intenção</Sticker>
+          <div className="relative z-10 self-center">
+            <p className="meta mb-6 text-foreground/80">[ 001 ] — DIREÇÃO DE ARTE</p>
+            <motion.h1
+              id="hero-title"
+              initial="hidden"
+              animate="show"
+              transition={{ staggerChildren: 0.09, delayChildren: 0.12 }}
+              className="hero-selection relative inline-block font-display text-[clamp(2.2rem,5.2vw,5.4rem)] !leading-[0.94]"
+            >
+              {["left-0 top-0", "right-0 top-0", "left-0 bottom-0", "right-0 bottom-0", "left-1/2 top-0", "left-1/2 bottom-0"].map((pos) => (
+                <span key={pos} aria-hidden className={cn("absolute size-2 -translate-x-1/2 -translate-y-1/2 border border-foreground bg-background", pos.includes("right-0") && "translate-x-1/2", pos.includes("bottom-0") && "translate-y-1/2", pos)} />
+              ))}
+              <span className="block"><Word>Ideias</Word> <Word>que</Word></span>
+              <span className="block">
+                <Word>ganham</Word>{" "}
+                <span className="hero-highlight">
+                  <motion.span
+                    aria-hidden
+                    className="hero-highlight-bg"
+                    initial={reduceMotion ? { opacity: 0 } : { scaleX: 0 }}
+                    animate={reduceMotion ? { opacity: 1 } : { scaleX: 1 }}
+                    transition={{ duration: reduceMotion ? 0.2 : 0.85, delay: reduceMotion ? 0 : 0.58, ease: [0.2, 0.8, 0.2, 1] }}
+                  />
+                  <Word>forma.</Word>
+                </span>
+              </span>
+              <span className="mt-[0.08em] block"><Word>Design</Word> <Word className="text-outline">que</Word> <Word className="text-outline">cria</Word></span>
+              <span className="block"><Word>conexões.</Word></span>
+            </motion.h1>
+            <p className="mt-5 max-w-sm text-base text-foreground/85">{site.role} — feito com intenção.</p>
           </div>
-          <BrandSymbol name="pedra" tone="electric" className="absolute bottom-[36%] right-[2%] z-10 w-14 lg:right-[-5%] lg:w-16" />
-          <BrandSymbol name="traco" tone="mint" className="absolute bottom-[6%] left-[42%] z-10 w-24 lg:bottom-[44%] lg:left-[50%]" />
-          <DecorativeNote className="absolute bottom-[-18px] left-[40%] z-10 hidden lg:inline-flex">processo &gt; resultado ;)</DecorativeNote>
+
+          <div className="flex flex-wrap items-end justify-between gap-6">
+            <div className="relative h-28 w-64 sm:h-32 sm:w-80" role="img" aria-label="Miniaturas de trabalhos demonstrativos">
+              <Cutout src={editorial} alt="" w={1024} h={1280} depth={0.5} mouseX={mouseX} mouseY={mouseY} scrollY={scrollY} className="left-0 top-0 w-[32%] !p-1" />
+              <Cutout src={festival} alt="" w={1280} h={960} depth={-0.4} mouseX={mouseX} mouseY={mouseY} scrollY={scrollY} className="left-[34%] top-0 w-[32%] !p-1" />
+              <Cutout src={solar} alt="" w={1280} h={960} depth={0.7} mouseX={mouseX} mouseY={mouseY} scrollY={scrollY} className="left-[68%] top-0 w-[32%] !p-1" />
+            </div>
+            <Link to="/cases" className="group inline-flex items-center gap-4 text-lg text-foreground">
+              Escolha um projeto
+              <span className="grid size-11 place-items-center rounded-full border-2 border-foreground transition-transform group-hover:translate-x-1"><ArrowRight className="size-5" aria-hidden /></span>
+            </Link>
+          </div>
         </div>
       </div>
 

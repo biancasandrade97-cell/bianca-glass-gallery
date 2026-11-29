@@ -599,3 +599,8 @@
     display: none;
   }
 }
+
+.hero-selection {
+  outline: 1px solid color-mix(in oklab, var(--foreground) 70%, transparent);
+  outline-offset: 0.12em;
+}
