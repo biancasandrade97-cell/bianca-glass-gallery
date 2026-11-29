@@ -148,7 +148,7 @@ export function HeroCollage() {
         initial={{ opacity: 0, y: 24 }}
         animate={{ opacity: 1, y: 0 }}
         transition={{ delay: 0.9, duration: 0.7 }}
-        className="relative mt-12 grid gap-8 border-t border-border pt-8 lg:mt-16 lg:grid-cols-12"
+        className="relative mt-[2.4rem] grid gap-8 border-t border-border pt-8 lg:mt-[3.2rem] lg:grid-cols-12"
       >
         <div className="flex flex-wrap content-start gap-2 lg:col-span-9">
           {CATEGORIES.map((c) => <EditorialTag key={c.id} tone={c.tone}>{c.label}</EditorialTag>)}
