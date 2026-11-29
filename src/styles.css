@@ -1,0 +1,292 @@
+/*
+ * Tailwind v4 entry: config lives here. Keep every @import at the top.
+ * Web fonts are loaded with <link> in src/routes/__root.tsx.
+ */
+@import "tailwindcss" source(none);
+@source "../src";
+@import "tw-animate-css";
+
+@custom-variant dark (&:is(.dark *));
+
+/*
+ * Creative Editorial Playground — design system.
+ * Yellow (sun) is the dominant recognition color; paper is the reading base;
+ * ink for text/structure; electric, bubblegum, mint and grape are accents only.
+ */
+
+@theme inline {
+  --font-display: "Anton", "Impact", "Arial Narrow", sans-serif;
+  --font-sans: "DM Sans", ui-sans-serif, system-ui, sans-serif;
+  --font-hand: "Caveat", "Segoe Print", cursive;
+  --font-mono: "Space Mono", ui-monospace, monospace;
+
+  --radius-sm: calc(var(--radius) - 4px);
+  --radius-md: calc(var(--radius) - 2px);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) + 4px);
+  --radius-2xl: calc(var(--radius) + 8px);
+  --radius-3xl: calc(var(--radius) + 12px);
+  --radius-4xl: calc(var(--radius) + 16px);
+
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-popover: var(--popover);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-destructive: var(--destructive);
+  --color-destructive-foreground: var(--destructive-foreground);
+  --color-border: var(--border);
+  --color-input: var(--input);
+  --color-ring: var(--ring);
+  --color-ring-offset-background: var(--background);
+
+  /* Brand palette */
+  --color-sun: var(--sun);
+  --color-sun-deep: var(--sun-deep);
+  --color-paper: var(--paper);
+  --color-paper-deep: var(--paper-deep);
+  --color-ink: var(--ink);
+  --color-ink-soft: var(--ink-soft);
+  --color-electric: var(--electric);
+  --color-bubblegum: var(--bubblegum);
+  --color-mint: var(--mint);
+  --color-grape: var(--grape);
+  --color-on-accent: var(--on-accent);
+  --color-tape: var(--tape);
+
+  --color-chart-1: var(--sun);
+  --color-chart-2: var(--electric);
+  --color-chart-3: var(--bubblegum);
+  --color-chart-4: var(--mint);
+  --color-chart-5: var(--grape);
+
+  --shadow-paper: var(--shadow-paper);
+  --shadow-lift: var(--shadow-lift);
+  --shadow-sticker: var(--shadow-sticker);
+  --shadow-hard: var(--shadow-hard);
+
+  --animate-rise: rise 0.6s cubic-bezier(0.2, 0.8, 0.2, 1) both;
+  --animate-float: float 6s ease-in-out infinite;
+  --animate-case-in: case-in 0.45s cubic-bezier(0.2, 0.8, 0.2, 1) both;
+}
+
+:root {
+  --radius: 1rem;
+
+  --sun: oklch(0.891 0.166 94.1); /* #FFD83D */
+  --sun-deep: oklch(0.82 0.17 88);
+  --paper: oklch(0.973 0.007 97.4); /* #F7F6F1 */
+  --paper-deep: oklch(0.94 0.012 95);
+  --ink: oklch(0.205 0 0); /* #171717 */
+  --ink-soft: oklch(0.42 0.005 90);
+  --electric: oklch(0.614 0.208 262); /* #387BFF */
+  --bubblegum: oklch(0.695 0.223 355.3); /* #FF4FA3 */
+  --mint: oklch(0.82 0.154 150.7); /* #70E08F */
+  --grape: oklch(0.598 0.254 298); /* #9747FF */
+  --on-accent: oklch(0.99 0.003 97);
+  --tape: oklch(0.93 0.09 95 / 0.72);
+  --rule: oklch(0.205 0 0 / 0.06);
+
+  --background: var(--paper);
+  --foreground: var(--ink);
+  --card: oklch(0.99 0.004 97);
+  --card-foreground: var(--ink);
+  --popover: var(--paper);
+  --popover-foreground: var(--ink);
+  --primary: var(--sun);
+  --primary-foreground: var(--ink);
+  --secondary: var(--ink);
+  --secondary-foreground: var(--paper);
+  --muted: var(--paper-deep);
+  --muted-foreground: var(--ink-soft);
+  --accent: var(--electric);
+  --accent-foreground: var(--on-accent);
+  --destructive: oklch(0.577 0.245 27.325);
+  --destructive-foreground: var(--on-accent);
+  --border: oklch(0.205 0 0 / 0.14);
+  --input: oklch(0.205 0 0 / 0.2);
+  --ring: var(--electric);
+
+  --shadow-paper: 0 1px 0 oklch(0.205 0 0 / 0.06), 0 12px 30px -18px oklch(0.205 0 0 / 0.35);
+  --shadow-lift: 0 2px 0 oklch(0.205 0 0 / 0.06), 0 24px 50px -24px oklch(0.205 0 0 / 0.45);
+  --shadow-sticker: 0 2px 0 oklch(0.205 0 0 / 0.12), 0 6px 14px -6px oklch(0.205 0 0 / 0.35);
+  --shadow-hard: 4px 4px 0 var(--ink);
+}
+
+@layer base {
+  * {
+    border-color: var(--color-border);
+  }
+
+  html {
+    scroll-behavior: smooth;
+  }
+
+  body {
+    background-color: var(--color-background);
+    color: var(--color-foreground);
+    font-family: var(--font-sans);
+    -webkit-font-smoothing: antialiased;
+    /* Notebook paper: faint horizontal rules + barely-there grain */
+    background-image:
+      repeating-linear-gradient(
+        to bottom,
+        transparent 0,
+        transparent 31px,
+        var(--rule) 31px,
+        var(--rule) 32px
+      ),
+      radial-gradient(oklch(0.205 0 0 / 0.025) 1px, transparent 1px);
+    background-size:
+      100% 32px,
+      5px 5px;
+  }
+
+  ::selection {
+    background: var(--sun);
+    color: var(--ink);
+  }
+
+  :focus-visible {
+    outline: 3px solid var(--electric);
+    outline-offset: 3px;
+    border-radius: 4px;
+  }
+}
+
+/* ---------- Editorial utilities ---------- */
+
+@utility font-display {
+  font-family: var(--font-display);
+  font-weight: 400;
+  text-transform: uppercase;
+  letter-spacing: -0.005em;
+  line-height: 0.88;
+}
+
+@utility font-hand {
+  font-family: var(--font-hand);
+  font-weight: 600;
+  line-height: 1;
+}
+
+@utility meta {
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+
+@utility paper-surface {
+  background-color: var(--paper);
+  background-image:
+    repeating-linear-gradient(
+      to bottom,
+      transparent 0,
+      transparent 31px,
+      var(--rule) 31px,
+      var(--rule) 32px
+    ),
+    radial-gradient(oklch(0.205 0 0 / 0.03) 1px, transparent 1px);
+  background-size:
+    100% 32px,
+    5px 5px;
+}
+
+/* Yellow highlighter swipe behind words */
+@utility highlight {
+  background-image: linear-gradient(
+    100deg,
+    transparent 0 2%,
+    var(--sun) 2% 97%,
+    transparent 97%
+  );
+  background-size: 100% 62%;
+  background-position: 0 70%;
+  background-repeat: no-repeat;
+  padding-inline: 0.08em;
+}
+
+/* Washi tape strip */
+@utility tape {
+  background:
+    repeating-linear-gradient(
+      90deg,
+      oklch(1 0 0 / 0.18) 0 6px,
+      transparent 6px 12px
+    ),
+    var(--tape);
+  box-shadow: 0 1px 2px oklch(0.205 0 0 / 0.12);
+  clip-path: polygon(2% 0, 98% 4%, 100% 50%, 97% 100%, 3% 96%, 0 50%);
+}
+
+@utility text-outline {
+  color: transparent;
+  -webkit-text-stroke: 2px var(--ink);
+}
+
+/* Slightly irregular paper-cut label shape */
+@utility cut-label {
+  clip-path: polygon(0 6%, 4% 0, 97% 3%, 100% 45%, 98% 100%, 3% 96%, 1% 55%);
+}
+
+@keyframes rise {
+  from {
+    opacity: 0;
+    transform: translateY(18px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes float {
+  0%,
+  100% {
+    transform: translateY(0) rotate(var(--r, 0deg));
+  }
+  50% {
+    transform: translateY(-8px) rotate(var(--r, 0deg));
+  }
+}
+
+@keyframes case-in {
+  from {
+    opacity: 0;
+    transform: translateY(12px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+@keyframes marquee {
+  from {
+    transform: translateX(0);
+  }
+  to {
+    transform: translateX(-50%);
+  }
+}

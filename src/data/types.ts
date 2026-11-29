@@ -1,0 +1,52 @@
+import type { CategoryId } from "./categories";
+
+export type Tone = "sun" | "electric" | "bubblegum" | "mint" | "grape" | "ink" | "paper";
+
+export interface CaseImage {
+  src: string;
+  alt: string;
+  width: number;
+  height: number;
+  caption?: string;
+  /** CSS object-position, used to crop the same photo in different ways */
+  position?: string;
+  /** Zoom factor for detail crops (1 = none) */
+  zoom?: number;
+}
+
+export type CaseBlock =
+  | { type: "text"; title?: string; body: string }
+  | { type: "facts"; items: { label: string; value: string }[] }
+  | { type: "image"; image: CaseImage; size?: "full" | "inset" }
+  | { type: "pair"; images: [CaseImage, CaseImage] }
+  | { type: "gallery"; images: CaseImage[] }
+  | { type: "detail"; image: CaseImage; note: string }
+  | { type: "note"; text: string };
+
+export type SectionKind = "contexto" | "conceito" | "processo" | "aplicacoes" | "resultado";
+
+export interface CaseSection {
+  id: string;
+  kind: SectionKind;
+  title: string;
+  blocks: CaseBlock[];
+}
+
+export interface Credit {
+  label: string;
+  value: string;
+}
+
+export interface Project {
+  id: string;
+  slug: string;
+  title: string;
+  year: number;
+  categories: CategoryId[];
+  thumbnail: CaseImage;
+  featured: boolean;
+  accent: Tone;
+  description: string;
+  sections: CaseSection[];
+  credits: Credit[];
+}

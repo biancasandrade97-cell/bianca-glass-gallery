@@ -1,0 +1,80 @@
+import { QueryClient } from "@tanstack/react-query";
+import { createRouter, rootRouteId } from "@tanstack/react-router";
+import { describe, expect, it } from "vitest";
+
+import { routeTree } from "@/routeTree.gen";
+import { site } from "@/config/site";
+import { PROJECTS, FEATURED_PROJECTS } from "@/data/projects";
+import {
+  ALL_FILTER,
+  CASES_ROWS,
+  FEATURED_ROWS,
+  computeMosaicLayout,
+  filterProjects,
+  getCaseNeighbors,
+} from "@/lib/projects";
+
+describe("portfolio rules", () => {
+  it("ships 12 demo projects with unique ids", () => {
+    expect(PROJECTS).toHaveLength(12);
+    expect(new Set(PROJECTS.map((p) => p.id)).size).toBe(12);
+  });
+
+  it("features between 4 and 6 projects on the Home", () => {
+    expect(FEATURED_PROJECTS.length).toBeGreaterThanOrEqual(4);
+    expect(FEATURED_PROJECTS.length).toBeLessThanOrEqual(6);
+  });
+
+  it("'Todos' restores the full list and a category only keeps its projects", () => {
+    expect(filterProjects(PROJECTS, ALL_FILTER)).toHaveLength(12);
+    const branding = filterProjects(PROJECTS, "branding");
+    expect(branding.length).toBeGreaterThan(0);
+    expect(branding.length).toBeLessThan(12);
+    expect(branding.every((p) => p.categories.includes("branding"))).toBe(true);
+  });
+
+  it("prev/next inside the modal stays within the filtered list", () => {
+    const list = filterProjects(PROJECTS, "design-digital");
+    const first = getCaseNeighbors(list, list[0]!.id);
+    expect(first.prev).toBeNull();
+    expect(first.next?.id).toBe(list[1]!.id);
+    const last = getCaseNeighbors(list, list[list.length - 1]!.id);
+    expect(last.next).toBeNull();
+    expect(list.map((p) => p.id)).toContain(last.prev?.id);
+  });
+
+  it("every desktop mosaic row fills exactly 12 columns, for any project count", () => {
+    for (const rows of [CASES_ROWS, FEATURED_ROWS]) {
+      for (let n = 1; n <= 30; n++) {
+        const slots = computeMosaicLayout(n, rows);
+        expect(slots).toHaveLength(n);
+        let sum = 0;
+        for (const s of slots) {
+          if (s.ratio !== null && sum !== 0) throw new Error(`row did not close at ${n}`);
+          sum += s.span;
+          if (sum === 12) sum = 0;
+        }
+        expect(sum).toBe(0);
+      }
+    }
+  });
+
+  it("contact channels are LinkedIn and WhatsApp — no Instagram, no Behance, no e-mail headline", () => {
+    expect(site.socials.map((s) => s.label)).toEqual(["LinkedIn", "WhatsApp"]);
+    expect(site.socials.find((s) => s.label === "LinkedIn")?.href).toBe("https://www.linkedin.com/in/biandrade/");
+    expect(site.socials.find((s) => s.label === "WhatsApp")?.href).toBe("https://wa.me/5511952855624");
+  });
+
+  it("the About contact row has a working e-mail address", () => {
+    expect(site.email).toBe("bianca.sandrade97@gmail.com");
+    expect(site.email).toMatch(/^[^@\s]+@[^@\s]+\.[a-z]{2,}$/i);
+  });
+
+  it("has exactly the three pages /, /cases and /contato", () => {
+    const router = createRouter({ routeTree, context: { queryClient: new QueryClient() } });
+    for (const path of ["/", "/cases", "/contato"]) {
+      expect(router.matchRoutes(path).at(-1)?.routeId).not.toBe(rootRouteId);
+    }
+    expect(router.matchRoutes("/cases/marca-solar").at(-1)?.routeId).not.toBe("/cases/$slug");
+  });
+});
