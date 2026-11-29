@@ -203,28 +203,30 @@
   line-height: 1.25;
 }
 
-/* Quadro do hero: laterais e topo derretendo no fundo, sem borda dura. */
+/* Dissolução progressiva da imagem, preservando o centro do retrato. */
 @utility hero-fade {
-  -webkit-mask-image: linear-gradient(to bottom, transparent, #000 14%, #000 94%, transparent),
-    linear-gradient(to right, transparent, #000 9%, #000 91%, transparent);
-  mask-image: linear-gradient(to bottom, transparent, #000 14%, #000 94%, transparent),
-    linear-gradient(to right, transparent, #000 9%, #000 91%, transparent);
+  -webkit-mask-image: linear-gradient(to bottom, transparent, rgb(0 0 0 / 45%) 5%, #000 15%, #000 68%, rgb(0 0 0 / 85%) 78%, rgb(0 0 0 / 35%) 90%, transparent),
+    linear-gradient(to right, transparent, rgb(0 0 0 / 45%) 4%, #000 13%, #000 82%, rgb(0 0 0 / 55%) 93%, transparent);
+  mask-image: linear-gradient(to bottom, transparent, rgb(0 0 0 / 45%) 5%, #000 15%, #000 68%, rgb(0 0 0 / 85%) 78%, rgb(0 0 0 / 35%) 90%, transparent),
+    linear-gradient(to right, transparent, rgb(0 0 0 / 45%) 4%, #000 13%, #000 82%, rgb(0 0 0 / 55%) 93%, transparent);
   -webkit-mask-composite: source-in;
   mask-composite: intersect;
 }
 
 /* Desfoque aplicado só na borda do quadro, para ele se integrar ao fundo. */
 @utility hero-rim-blur {
-  -webkit-backdrop-filter: blur(12px);
-  backdrop-filter: blur(12px);
-  -webkit-mask-image: radial-gradient(125% 125% at 50% 50%, transparent 78%, #000 100%);
-  mask-image: radial-gradient(125% 125% at 50% 50%, transparent 78%, #000 100%);
+  -webkit-backdrop-filter: blur(18px);
+  backdrop-filter: blur(18px);
+  -webkit-mask-image: linear-gradient(to bottom, rgb(0 0 0 / 60%), transparent 16%, transparent 70%, rgb(0 0 0 / 25%) 82%, #000),
+    linear-gradient(to right, #000, transparent 14%, transparent 86%, #000);
+  mask-image: linear-gradient(to bottom, rgb(0 0 0 / 60%), transparent 16%, transparent 70%, rgb(0 0 0 / 25%) 82%, #000),
+    linear-gradient(to right, #000, transparent 14%, transparent 86%, #000);
 }
 
 /* No celular, o retrato vira uma faixa no topo, dissolvendo antes do texto. */
 @utility hero-portrait-band {
-  -webkit-mask-image: linear-gradient(to bottom, #000 52%, transparent 94%);
-  mask-image: linear-gradient(to bottom, #000 52%, transparent 94%);
+  -webkit-mask-image: linear-gradient(to bottom, #000 50%, rgb(0 0 0 / 80%) 64%, rgb(0 0 0 / 30%) 80%, transparent 96%);
+  mask-image: linear-gradient(to bottom, #000 50%, rgb(0 0 0 / 80%) 64%, rgb(0 0 0 / 30%) 80%, transparent 96%);
 }
 
 @utility meta {
