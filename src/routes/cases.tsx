@@ -50,7 +50,7 @@ function CasesPage() {
             <div className="cases-cover-grid pointer-events-none absolute inset-0 -z-10" aria-hidden />
             <div className="cases-cover-orbit cases-cover-orbit-warm" aria-hidden />
             <div className="cases-cover-orbit cases-cover-orbit-cool" aria-hidden />
-            <h1 className="relative z-10 font-sans text-[88px] font-semibold leading-none tracking-normal text-foreground sm:text-[144px] lg:text-[208px]">
+            <h1 className="relative z-10 font-cases text-[88px] font-black leading-none tracking-normal text-foreground [font-kerning:normal] sm:text-[144px] lg:text-[208px]">
               cases
             </h1>
             <BrandSymbol name="espiral" tone="sun" rotate={-12} className="absolute right-[8%] top-[6%] w-16 sm:right-[12%] sm:w-24 lg:right-[10%] lg:top-[4%] lg:w-32" />

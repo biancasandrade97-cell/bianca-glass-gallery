@@ -8,8 +8,17 @@
 
 @custom-variant dark (&:is(.dark *));
 
+@font-face {
+  font-family: "Rogerex";
+  src: url("/__l5e/assets-v1/4b814c28-42c9-4fe7-959f-80fa651f8137/rogerex-black.ttf") format("truetype");
+  font-weight: 900;
+  font-style: normal;
+  font-display: swap;
+}
+
 @theme inline {
   --font-display: "Anton", "Impact", "Arial Narrow", sans-serif;
+  --font-cases: "Rogerex", "Lexend", ui-sans-serif, sans-serif;
   --font-sans: "Lexend", ui-sans-serif, system-ui, sans-serif;
   --font-hand: "Caveat", "Segoe Script", cursive;
   --font-mono: "Space Mono", ui-monospace, monospace;
