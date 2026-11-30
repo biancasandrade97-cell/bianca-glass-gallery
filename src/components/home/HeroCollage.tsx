@@ -4,7 +4,6 @@ import { ArrowDown, ArrowRight } from "lucide-react";
 import {
   motion,
   useMotionValue,
-  useReducedMotion,
   useScroll,
   useSpring,
   useTransform,
@@ -13,6 +12,9 @@ import {
 } from "framer-motion";
 
 import { PROJECTS } from "@/data/projects";
+import type { CaseImage } from "@/data/types";
+import { coverSrc } from "@/lib/cover";
+import { usePrefersReducedMotion } from "@/lib/use-prefers-reduced-motion";
 import { site } from "@/config/site";
 import heroBg from "@/assets/brand/retrato-bianca-andrade-pb-fundo.png.asset.json";
 import { Ticker } from "@/components/home/Ticker";
@@ -27,7 +29,7 @@ const word: Variants = {
 };
 
 function Word({ children, className }: { children: string; className?: string }) {
-  const reduceMotion = useReducedMotion();
+  const reduceMotion = usePrefersReducedMotion();
   const variants: Variants = reduceMotion
     ? { hidden: { opacity: 0 }, show: { opacity: 1, transition: { duration: 0.2 } } }
     : word;
@@ -35,19 +37,16 @@ function Word({ children, className }: { children: string; className?: string })
 }
 
 interface CutoutProps {
-  src: string;
-  alt: string;
+  image: CaseImage;
   className: string;
-  w: number;
-  h: number;
   depth: number;
   mouseX: MotionValue<number>;
   mouseY: MotionValue<number>;
   scrollY: MotionValue<number>;
 }
 
-function Cutout({ src, alt, className, w, h, depth, mouseX, mouseY, scrollY }: CutoutProps) {
-  const reduceMotion = useReducedMotion();
+function Cutout({ image, className, depth, mouseX, mouseY, scrollY }: CutoutProps) {
+  const reduceMotion = usePrefersReducedMotion();
   const x = useTransform(mouseX, (value) => value * depth);
   const y = useTransform(() => (mouseY.get() + scrollY.get()) * 0.08);
   return (
@@ -58,7 +57,7 @@ function Cutout({ src, alt, className, w, h, depth, mouseX, mouseY, scrollY }: C
       animate={{ opacity: 1, scale: 1, filter: "blur(0px)" }}
       transition={{ duration: reduceMotion ? 0.2 : 0.9, delay: reduceMotion ? 0 : 0.45 + depth * 0.08 }}
     >
-      <img src={src} alt={alt} width={w} height={h} className="aspect-[4/5] w-full rounded-lg object-cover" />
+      <img src={coverSrc(image, reduceMotion)} alt={image.alt} width={image.width} height={image.height} className="aspect-[4/5] w-full rounded-lg object-cover" />
       <div className="pointer-events-none absolute inset-1 rounded-lg bg-gradient-to-t from-ink/45 to-transparent" aria-hidden />
     </motion.figure>
   );
@@ -66,7 +65,7 @@ function Cutout({ src, alt, className, w, h, depth, mouseX, mouseY, scrollY }: C
 
 export function HeroCollage() {
   const sectionRef = useRef<HTMLElement>(null);
-  const reduceMotion = useReducedMotion();
+  const reduceMotion = usePrefersReducedMotion();
   const rawX = useMotionValue(0);
   const rawY = useMotionValue(0);
   const mouseX = useSpring(rawX, { stiffness: 70, damping: 24 });
@@ -132,7 +131,7 @@ export function HeroCollage() {
 
           <div className="grid w-full grid-cols-5 items-start gap-2 sm:gap-3" role="group" aria-label="Miniaturas de trabalhos demonstrativos">
             {heroProjects.map((project, index) => (
-              <Cutout key={project.id} src={project.thumbnail.src} alt={project.title} w={project.thumbnail.width} h={project.thumbnail.height} depth={index % 2 === 0 ? 0.5 : -0.4} mouseX={mouseX} mouseY={mouseY} scrollY={scrollY} className="w-full" />
+              <Cutout key={project.id} image={project.thumbnail} depth={index % 2 === 0 ? 0.5 : -0.4} mouseX={mouseX} mouseY={mouseY} scrollY={scrollY} className="w-full" />
             ))}
           </div>
         </div>

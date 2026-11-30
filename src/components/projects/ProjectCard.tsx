@@ -1,10 +1,12 @@
 import { useRef, type CSSProperties, type PointerEvent } from "react";
 import { ArrowUpRight } from "lucide-react";
-import { motion, useMotionTemplate, useMotionValue, useReducedMotion, useSpring, type MotionStyle } from "framer-motion";
+import { motion, useMotionTemplate, useMotionValue, useSpring, type MotionStyle } from "framer-motion";
 
 import { categoryLabel } from "@/data/categories";
 import type { Project } from "@/data/types";
 import type { MosaicSlot } from "@/lib/projects";
+import { coverSrc } from "@/lib/cover";
+import { usePrefersReducedMotion } from "@/lib/use-prefers-reduced-motion";
 import { cn } from "@/lib/utils";
 import { EditorialTag } from "@/components/scrapbook/EditorialTag";
 
@@ -20,7 +22,7 @@ export function ProjectCard({ project, index, slot, onOpen }: ProjectCardProps) 
   const lead = slot.ratio !== null;
   const number = String(index + 1).padStart(2, "0");
   const cardRef = useRef<HTMLButtonElement>(null);
-  const reduceMotion = useReducedMotion();
+  const reduceMotion = usePrefersReducedMotion();
   const rawRotateX = useMotionValue(0);
   const rawRotateY = useMotionValue(0);
   const rotateX = useSpring(rawRotateX, { stiffness: 180, damping: 22 });
@@ -76,7 +78,7 @@ export function ProjectCard({ project, index, slot, onOpen }: ProjectCardProps) 
             )}
           >
             <img
-              src={project.thumbnail.src}
+              src={coverSrc(project.thumbnail, reduceMotion)}
               alt={project.thumbnail.alt}
               width={project.thumbnail.width}
               height={project.thumbnail.height}

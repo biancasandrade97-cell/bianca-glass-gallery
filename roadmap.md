@@ -28,3 +28,9 @@
 
 - [x] Substituir o segundo case pelo conteúdo real de Dueto e suas 16 imagens
 - [x] Conferir ordem das aplicações, leitura no modal e testes
+
+# Capa animada em GIF
+
+- [x] Suportar GIF como capa de case, com quadro fixo para movimento reduzido
+- [x] Baixar o GIF do Drive de Bianca e usar como abertura de Dueto
+- [x] Ler a preferência de movimento reduzido no cliente, depois da hidratação

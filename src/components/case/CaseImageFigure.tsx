@@ -1,10 +1,13 @@
 import { motion } from "framer-motion";
 
 import type { CaseImage } from "@/data/types";
+import { coverSrc } from "@/lib/cover";
+import { usePrefersReducedMotion } from "@/lib/use-prefers-reduced-motion";
 import { cn } from "@/lib/utils";
 
 /** Image with caption. Zoom + position allow detail crops of one photo. */
 export function CaseImageFigure({ image, className, frame = "aspect-[4/3]", layoutId }: { image: CaseImage; className?: string | undefined; frame?: string; layoutId?: string }) {
+  const reduceMotion = usePrefersReducedMotion();
   return (
     <figure className={cn("relative", className)}>
       <motion.div
@@ -13,7 +16,7 @@ export function CaseImageFigure({ image, className, frame = "aspect-[4/3]", layo
         className={cn("glass relative overflow-hidden rounded-[24px]", frame)}
       >
         <img
-          src={image.src}
+          src={coverSrc(image, reduceMotion)}
           alt={image.alt}
           width={image.width}
           height={image.height}

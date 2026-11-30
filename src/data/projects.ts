@@ -14,14 +14,16 @@ import livraria from "@/assets/projects/livraria.jpg";
 import prisma from "@/assets/projects/prisma.jpg";
 import site from "@/assets/projects/site.jpg";
 import campanha from "@/assets/projects/campanha.jpg";
-import vinil from "@/assets/projects/vinil.jpg";
 import mercado from "@/assets/projects/mercado.jpg";
 import sketches from "@/assets/process/sketches.jpg";
 import swatches from "@/assets/process/swatches.jpg";
 import typeSpecimen from "@/assets/process/type.jpg";
 import showreelDemo from "@/assets/demo/showreel-demo.mp4.asset.json";
 import showreelDemoPoster from "@/assets/demo/showreel-demo-poster.jpg.asset.json";
+import seloVinilCover from "@/assets/demo/selo-vinil-cover.gif.asset.json";
+import seloVinilPoster from "@/assets/demo/selo-vinil-cover-poster.jpg.asset.json";
 import duetoCover from "@/assets/projects/dueto/01-capa.png.asset.json";
+import duetoAberturaGif from "@/assets/projects/dueto/dueto-abertura.gif.asset.json";
 import duetoLogo from "@/assets/projects/dueto/03-conceito-01.png.asset.json";
 import duetoNapkins from "@/assets/projects/dueto/03-conceito-02.png.asset.json";
 import duetoSpoons from "@/assets/projects/dueto/03-conceito-03.png.asset.json";
@@ -46,7 +48,7 @@ interface Seed {
   title: string;
   year: number;
   categories: CategoryId[];
-  cover: { src: string; width: number; height: number };
+  cover: { src: string; width: number; height: number; animated?: boolean; poster?: string };
   featured?: boolean;
   accent: Tone;
   description: string;
@@ -179,7 +181,7 @@ const SEEDS: Seed[] = [
     title: "Selo Vinil",
     year: 2024,
     categories: ["design-grafico"],
-    cover: { src: vinil, ...SQUARE },
+    cover: { src: seloVinilCover.url, width: 512, height: 640, animated: true, poster: seloVinilPoster.url },
     accent: "bubblegum",
     description: "Capa e encarte demonstrativos para um disco com texturas de serigrafia.",
     idea: "Manchas e granulação de impressão como linguagem — o erro vira assinatura.",
@@ -352,7 +354,15 @@ const DUETO: Project = {
   title: "Dueto — Identidade Visual",
   year: 2026,
   categories: ["design-grafico"],
-  thumbnail: duetoImage(duetoCover, 1670, 941, "Identidade Dueto aplicada em embalagens, uniforme e utensílios em terracota, oliva e linho"),
+  thumbnail: {
+    src: duetoAberturaGif.url,
+    width: 640,
+    height: 360,
+    alt: "Identidade Dueto aplicada em embalagens, uniforme e utensílios em terracota, oliva e linho",
+    fit: "contain",
+    animated: true,
+    poster: duetoCover.url,
+  },
   featured: false,
   demo: false,
   accent: "red",

@@ -1,9 +1,11 @@
 import { useEffect, useState } from "react";
-import { motion, useMotionValue, useReducedMotion, useSpring } from "framer-motion";
+import { motion, useMotionValue, useSpring } from "framer-motion";
+
+import { usePrefersReducedMotion } from "@/lib/use-prefers-reduced-motion";
 
 function CursorGlow() {
   const [mounted, setMounted] = useState(false);
-  const reduceMotion = useReducedMotion();
+  const reduceMotion = usePrefersReducedMotion();
   const x = useMotionValue(-400);
   const y = useMotionValue(-400);
   const smoothX = useSpring(x, { stiffness: 90, damping: 24, mass: 0.7 });

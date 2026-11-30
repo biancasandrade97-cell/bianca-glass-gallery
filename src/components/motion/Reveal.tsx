@@ -1,5 +1,7 @@
 import type { ReactNode } from "react";
-import { motion, useReducedMotion } from "framer-motion";
+import { motion } from "framer-motion";
+
+import { usePrefersReducedMotion } from "@/lib/use-prefers-reduced-motion";
 
 interface RevealProps {
   children: ReactNode;
@@ -9,7 +11,7 @@ interface RevealProps {
 
 /** Consistent scroll reveal: transform, opacity and blur only. */
 export function Reveal({ children, className, delay = 0 }: RevealProps) {
-  const reduceMotion = useReducedMotion();
+  const reduceMotion = usePrefersReducedMotion();
   return (
     <motion.div
       className={className}

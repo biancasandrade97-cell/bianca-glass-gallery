@@ -1,7 +1,8 @@
-import { motion, useReducedMotion } from "framer-motion";
+import { motion } from "framer-motion";
 import { useEffect, useRef } from "react";
 
 import type { CaseVideo } from "@/data/types";
+import { usePrefersReducedMotion } from "@/lib/use-prefers-reduced-motion";
 import { cn } from "@/lib/utils";
 
 /** Vídeo em moldura de vidro, com poster, controles nativos e legenda. */
@@ -15,7 +16,7 @@ export function CaseVideoFigure({
   frame?: string;
 }) {
   const ref = useRef<HTMLVideoElement>(null);
-  const reduced = useReducedMotion();
+  const reduced = usePrefersReducedMotion();
   /** Loop silencioso só toca sozinho quando o usuário não pediu menos movimento. */
   const autoplay = Boolean(video.loop) && !reduced;
 

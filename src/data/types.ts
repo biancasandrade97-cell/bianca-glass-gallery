@@ -14,6 +14,10 @@ export interface CaseImage {
   zoom?: number;
   /** Preserve the complete artwork instead of cropping it to the frame. */
   fit?: "contain" | "cover";
+  /** Capa animada (GIF): o quadro em movimento é o próprio arquivo. */
+  animated?: boolean;
+  /** Frame fixo exibido quando o visitante pediu menos movimento. */
+  poster?: string;
 }
 
 export interface CaseVideo {

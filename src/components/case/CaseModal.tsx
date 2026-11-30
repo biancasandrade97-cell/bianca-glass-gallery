@@ -1,8 +1,9 @@
 import { useEffect, useRef, useState, type KeyboardEvent, type MouseEvent } from "react";
 import * as Dialog from "@radix-ui/react-dialog";
 import { X } from "lucide-react";
-import { motion, useReducedMotion, type Variants } from "framer-motion";
+import { motion, type Variants } from "framer-motion";
 
+import { usePrefersReducedMotion } from "@/lib/use-prefers-reduced-motion";
 import { categoryLabel } from "@/data/categories";
 import { CaseBlockView, CaseSection } from "./CaseSection";
 import { CaseNavigation } from "./CaseNavigation";
@@ -40,7 +41,7 @@ export function CaseModal({ viewer }: { viewer: CaseViewer }) {
   const { project: activeProject, index: activeIndex, total: activeTotal, prev: activePrev, next: activeNext, close, goPrev, goNext, restoreFocus } = viewer;
   const scrollRef = useRef<HTMLDivElement>(null);
   const closeRef = useRef<HTMLButtonElement>(null);
-  const reduceMotion = useReducedMotion();
+  const reduceMotion = usePrefersReducedMotion();
   const [present, setPresent] = useState(false);
   const lastProject = useRef(activeProject);
   const lastIndex = useRef(activeIndex);

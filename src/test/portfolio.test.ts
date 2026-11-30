@@ -4,6 +4,7 @@ import { describe, expect, it } from "vitest";
 
 import { routeTree } from "@/routeTree.gen";
 import { site } from "@/config/site";
+import { coverSrc } from "@/lib/cover";
 import { PROJECTS, FEATURED_PROJECTS } from "@/data/projects";
 import {
   ALL_FILTER,
@@ -122,6 +123,19 @@ describe("portfolio rules", () => {
       expect(v.video.width).toBeGreaterThan(0);
       expect(v.video.height).toBeGreaterThan(0);
       expect(v.video.src.length).toBeGreaterThan(0);
+    }
+  });
+
+  it("gives every animated cover a GIF source and a static poster for reduced motion", () => {
+    const animated = PROJECTS.filter((p) => p.thumbnail.animated);
+    expect(animated.map((p) => p.id)).toContain("selo-vinil");
+    for (const project of animated) {
+      expect(project.thumbnail.src).toMatch(/\.gif$/);
+      expect(project.thumbnail.poster).toMatch(/^\/__l5e\/assets-v1\//);
+      expect(project.thumbnail.poster).not.toBe(project.thumbnail.src);
+      expect(coverSrc(project.thumbnail, true)).toBe(project.thumbnail.poster);
+      expect(coverSrc(project.thumbnail, false)).toBe(project.thumbnail.src);
+      expect(coverSrc(project.thumbnail, null)).toBe(project.thumbnail.src);
     }
   });
 });
