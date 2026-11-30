@@ -463,6 +463,38 @@
 
 /* ---------- Component-specific finish ---------- */
 
+.cases-cover-grid {
+  background-image: linear-gradient(var(--glass) 1px, transparent 1px), linear-gradient(90deg, var(--glass) 1px, transparent 1px);
+  background-size: 128px 128px;
+  mask-image: linear-gradient(transparent, var(--foreground) 20%, var(--foreground) 75%, transparent);
+}
+
+.cases-cover-orbit {
+  position: absolute;
+  z-index: -1;
+  width: 130%;
+  height: 85%;
+  border: 1px solid;
+  border-radius: 50%;
+  pointer-events: none;
+}
+
+.cases-cover-orbit-warm {
+  top: 30%;
+  left: -15%;
+  transform: rotate(-18deg);
+  border-color: color-mix(in oklab, var(--sun) 45%, transparent);
+  box-shadow: 0 -12px 36px -20px var(--red), inset 0 10px 30px -22px var(--sun);
+}
+
+.cases-cover-orbit-cool {
+  top: 10%;
+  left: -12%;
+  transform: rotate(22deg);
+  border-color: color-mix(in oklab, var(--electric) 25%, transparent);
+  box-shadow: 0 12px 38px -24px var(--electric);
+}
+
 .hero-highlight {
   position: relative;
   isolation: isolate;

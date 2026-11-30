@@ -34,3 +34,9 @@
 - [x] Suportar GIF como capa de case, com quadro fixo para movimento reduzido
 - [x] Baixar o GIF do Drive de Bianca e usar como abertura de Dueto
 - [x] Ler a preferência de movimento reduzido no cliente, depois da hidratação
+
+# Capa da página de cases
+
+- [x] Reorganizar a abertura com título central e símbolos conforme a referência, preservando o fundo preto
+- [x] Conferir leitura, filtros e abertura de Dueto em desktop e celular
+- [x] Reduzir a altura da abertura mantendo título e símbolos legíveis

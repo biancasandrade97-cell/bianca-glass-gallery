@@ -9,8 +9,6 @@ import { CaseModal } from "@/components/case/CaseModal";
 import { useCaseViewer } from "@/components/case/useCaseViewer";
 import { ProjectFilters } from "@/components/projects/ProjectFilters";
 import { ProjectMosaic } from "@/components/projects/ProjectMosaic";
-import { DecorativeNote } from "@/components/scrapbook/DecorativeNote";
-import { Sticker } from "@/components/scrapbook/Sticker";
 import { BrandSymbol } from "@/components/scrapbook/BrandSymbol";
 import { Reveal } from "@/components/motion/Reveal";
 
@@ -42,27 +40,27 @@ function CasesPage() {
 
   return (
     <div className="relative">
-      <BrandSymbol name="espiral" tone="bubblegum" className="absolute -right-14 top-20 hidden w-44 md:block" />
       <div className="relative mx-auto max-w-[1400px] px-4 pb-10 pt-10 sm:px-6 lg:px-10 lg:pt-16">
         <Reveal>
-          <div className="flex flex-wrap items-center justify-between gap-3 border-b border-border pb-4">
+          <div className="flex flex-wrap items-center justify-between gap-3 pb-4">
             <span className="meta text-sun">[ 02 ] Cases</span>
             <span className="meta text-muted-foreground">Arquivo em construção</span>
           </div>
-          <header className="relative grid gap-8 pt-10 lg:grid-cols-12 lg:pt-14">
-            <h1 className="font-display text-[clamp(3.4rem,11vw,10rem)] lg:col-span-9">
-              <span className="block">Arquivo de</span>
-              <span className="block"><span className="highlight">projetos</span>.</span>
+          <header className="cases-cover relative isolate -mx-4 flex h-[270px] items-center justify-center overflow-hidden sm:-mx-6 sm:h-[345px] lg:-mx-10 lg:h-[420px]">
+            <div className="cases-cover-grid pointer-events-none absolute inset-0 -z-10" aria-hidden />
+            <div className="cases-cover-orbit cases-cover-orbit-warm" aria-hidden />
+            <div className="cases-cover-orbit cases-cover-orbit-cool" aria-hidden />
+            <h1 className="relative z-10 font-sans text-[88px] font-semibold leading-none tracking-normal text-foreground sm:text-[144px] lg:text-[208px]">
+              cases
             </h1>
-            <div className="relative flex items-end gap-6 lg:col-span-3 lg:flex-col lg:items-end lg:justify-end">
-              <BrandSymbol name="arco" tone="electric" className="absolute -left-4 top-0 hidden w-20 lg:block" />
-              <Sticker tone="sun" size="md">{String(PROJECTS.length).padStart(2, "0")}<br />cases</Sticker>
-              <DecorativeNote>escolha uma etiqueta ↓</DecorativeNote>
-            </div>
+            <BrandSymbol name="espiral" tone="sun" rotate={-12} className="absolute right-[8%] top-[6%] w-16 sm:right-[12%] sm:w-24 lg:right-[10%] lg:top-[4%] lg:w-32" />
+            <BrandSymbol name="ziguezague" tone="bubblegum" rotate={-22} className="absolute bottom-[9%] left-[5%] w-16 sm:left-[9%] sm:w-20 lg:bottom-[7%] lg:left-[8%] lg:w-28" />
+            <BrandSymbol name="arco" tone="electric" rotate={18} className="absolute bottom-[8%] right-[10%] w-10 sm:right-[9%] sm:w-16 lg:bottom-[7%] lg:right-[10%] lg:w-20" />
+            <span className="absolute bottom-4 left-1/2 -translate-x-1/2 font-mono text-xs text-muted-foreground tabular-nums">{String(PROJECTS.length).padStart(2, "0")} projetos</span>
           </header>
         </Reveal>
 
-        <div className="sticky top-20 z-30 -mx-4 mt-10 px-4 py-4 sm:-mx-6 sm:px-6 lg:-mx-10 lg:px-10">
+        <div className="sticky top-20 z-30 -mx-4 mt-6 px-4 py-4 sm:-mx-6 sm:px-6 lg:-mx-10 lg:px-10">
           <div className="glass-strong flex flex-col gap-4 rounded-3xl p-4 md:flex-row md:items-center md:justify-between">
             <ProjectFilters active={active} counts={counts} onChange={setFilter} />
             <p className="meta shrink-0 text-muted-foreground" aria-live="polite">
