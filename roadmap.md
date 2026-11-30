@@ -40,3 +40,9 @@
 - [x] Reorganizar a abertura com título central e símbolos conforme a referência, preservando o fundo preto
 - [x] Conferir leitura, filtros e abertura de Dueto em desktop e celular
 - [x] Reduzir a altura da abertura mantendo título e símbolos legíveis
+
+# Projetos do Behance
+
+- [x] Consultar os projetos públicos de https://www.behance.net/biancaandrade2
+- [x] Vincular os 22 trabalhos reais aos cases com capas e links para as publicações, preservando Dueto e os cases existentes
+- [x] Conferir links, apresentação em computador/celular, navegação e 14 testes

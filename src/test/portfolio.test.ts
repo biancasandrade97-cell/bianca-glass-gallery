@@ -16,9 +16,25 @@ import {
 } from "@/lib/projects";
 
 describe("portfolio rules", () => {
-  it("ships 12 projects with unique ids", () => {
-    expect(PROJECTS).toHaveLength(12);
-    expect(new Set(PROJECTS.map((p) => p.id)).size).toBe(12);
+  it("keeps the 12 existing cases and adds 22 unique Behance projects", () => {
+    expect(PROJECTS).toHaveLength(34);
+    expect(new Set(PROJECTS.map((p) => p.id)).size).toBe(34);
+  });
+
+  it("links Behance cases to their verified original gallery without demo narratives", () => {
+    const linked = PROJECTS.filter((project) => project.sourceUrl);
+    expect(linked).toHaveLength(22);
+    expect(linked.find((project) => project.id === "behance-223430571")?.sourceUrl).toBe("https://www.behance.net/gallery/223430571/Plataforma-de-Cursos-On-line");
+    expect(linked.find((project) => project.id === "behance-107430127")?.sourceUrl).toBe("https://www.behance.net/gallery/107430127/Ilustracoes-em-Fotos-Procreate");
+    for (const project of linked) {
+      expect(project.sourceUrl).toMatch(/^https:\/\/www\.behance\.net\/gallery\/\d+\//);
+      expect(project.demo).toBe(false);
+      expect(project.thumbnail.src).toMatch(/^\/__l5e\/assets-v1\//);
+      expect(project.thumbnail.fit).toBe("contain");
+      expect(project.sections).toEqual([]);
+      expect(project.credits).toEqual([]);
+      expect(project.year).toBeUndefined();
+    }
   });
 
   it("places the real Dueto case second, dated 2026, in Branding & Identidade Visual", () => {
@@ -52,10 +68,10 @@ describe("portfolio rules", () => {
   });
 
   it("'Todos' restores the full list and a category only keeps its projects", () => {
-    expect(filterProjects(PROJECTS, ALL_FILTER)).toHaveLength(12);
+    expect(filterProjects(PROJECTS, ALL_FILTER)).toHaveLength(34);
     const branding = filterProjects(PROJECTS, "branding");
     expect(branding.length).toBeGreaterThan(0);
-    expect(branding.length).toBeLessThan(12);
+    expect(branding.length).toBeLessThan(PROJECTS.length);
     expect(branding.every((p) => p.categories.includes("branding"))).toBe(true);
   });
 

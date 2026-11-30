@@ -33,6 +33,7 @@ use the editor.
 
 - All projects come from `src/data/projects.ts` (typed in `src/data/types.ts`); categories from `src/data/categories.ts`. Pages never hardcode project cards — single source keeps Home, Cases and the modal in sync.
 - Real cases use explicit typed project objects in the shared project list, with `demo: false` to hide demo-only labels and `fit: "contain"` when artwork must remain uncropped — supplied content must not inherit generated placeholder sections.
+- Behance-linked cases store their verified gallery URL in `Project.sourceUrl` and omit unknown years, descriptions and credits; the modal links to the complete original without inventing a local narrative.
 - Personal info (brand, e-mail, socials) lives in `src/config/site.ts`; empty values render visible placeholders, never fake links.
 - Cases open in `CaseModal` (Radix Dialog) driven by `useCaseViewer(list)`; pass the list currently on screen so prev/next follows the active filter. No per-project routes.
 - Case media is a typed `CaseBlock` union in `src/data/types.ts`, rendered only by the figure components in `src/components/case/`. Add a new media kind as a union member plus its own figure component and a `CaseBlockView` case — never as raw JSX inside a page or a seed. A looping video plays muted and only when the user has not asked for reduced motion.

@@ -61,13 +61,15 @@ export interface Project {
   id: string;
   slug: string;
   title: string;
-  year: number;
+  year?: number;
   categories: CategoryId[];
   thumbnail: CaseImage;
   featured: boolean;
   accent: Tone;
   description: string;
   demo?: boolean;
+  /** Verified original publication for externally linked projects. */
+  sourceUrl?: string;
   sections: CaseSection[];
   credits: Credit[];
 }

@@ -84,7 +84,7 @@ export function ProjectCard({ project, index, slot, onOpen }: ProjectCardProps) 
               height={project.thumbnail.height}
               loading="lazy"
               decoding="async"
-              className="absolute inset-0 h-full w-full object-cover transition-transform duration-700 ease-out group-hover:scale-[1.055]"
+              className={cn("absolute inset-0 h-full w-full transition-transform duration-700 ease-out group-hover:scale-[1.055]", project.thumbnail.fit === "contain" ? "object-contain" : "object-cover")}
             />
             <span className="absolute inset-0 bg-gradient-to-t from-ink/75 via-transparent to-transparent" aria-hidden />
             <motion.span className="pointer-events-none absolute inset-0 opacity-0 transition-opacity duration-500 group-hover:opacity-100" style={{ background: glow }} aria-hidden />

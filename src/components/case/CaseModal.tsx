@@ -1,6 +1,6 @@
 import { useEffect, useRef, useState, type KeyboardEvent, type MouseEvent } from "react";
 import * as Dialog from "@radix-ui/react-dialog";
-import { X } from "lucide-react";
+import { ArrowUpRight, X } from "lucide-react";
 import { motion, type Variants } from "framer-motion";
 
 import { usePrefersReducedMotion } from "@/lib/use-prefers-reduced-motion";
@@ -13,6 +13,7 @@ import { EditorialTag } from "@/components/scrapbook/EditorialTag";
 import { DecorativeNote } from "@/components/scrapbook/DecorativeNote";
 import { Sticker } from "@/components/scrapbook/Sticker";
 import { BrandSymbol, SYMBOL_NAMES } from "@/components/scrapbook/BrandSymbol";
+import { Button } from "@/components/ui/button";
 
 const articleVariants: Variants = {
   enter: (direction: number) => ({ opacity: 0, x: direction * 70 }),
@@ -160,7 +161,14 @@ export function CaseModal({ viewer }: { viewer: CaseViewer }) {
                             {project.categories.map((category, i) => <EditorialTag key={category} tone={i === 0 ? project.accent : "paper"} solid={i === 0}>{categoryLabel(category)}</EditorialTag>)}
                             {project.demo !== false && <EditorialTag tone="paper" size="sm">Demo</EditorialTag>}
                           </div>
-                          <Dialog.Description className="mt-6 max-w-2xl font-light leading-relaxed text-muted-foreground">{project.description}</Dialog.Description>
+                          <Dialog.Description className={project.description ? "mt-6 max-w-2xl font-light leading-relaxed text-muted-foreground" : "sr-only"}>{project.description || project.title}</Dialog.Description>
+                          {project.sourceUrl && (
+                            <Button asChild className="mt-6 rounded-full" size="lg">
+                              <a href={project.sourceUrl} target="_blank" rel="noopener noreferrer">
+                                Ver projeto no Behance <ArrowUpRight aria-hidden />
+                              </a>
+                            </Button>
+                          )}
                           <div className="relative mt-10">
                             <div className="absolute -right-3 -top-8 z-10 hidden sm:block"><Sticker tone={project.accent} size="md">case<br />{String(index + 1).padStart(2, "0")}</Sticker></div>
                             <CaseImageFigure image={project.thumbnail} frame="aspect-[16/10]" layoutId={`case-image-${project.id}`} />
