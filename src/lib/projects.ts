@@ -49,8 +49,8 @@ export const CASES_ROWS: Row[] = [
 ];
 
 export const FEATURED_ROWS: Row[] = [
-  [{ span: 7, ratio: "3 / 2" }, { span: 5 }],
-  [{ span: 4, ratio: "4 / 5" }, { span: 4 }, { span: 4 }],
+  [{ span: 7, ratio: "16 / 9" }, { span: 5 }],
+  [{ span: 4, ratio: "4 / 3" }, { span: 4 }, { span: 4 }],
   [{ span: 5, ratio: "1 / 1" }, { span: 7 }],
 ];
 

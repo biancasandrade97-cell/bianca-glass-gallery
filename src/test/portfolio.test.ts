@@ -62,9 +62,10 @@ describe("portfolio rules", () => {
     expect(allImages.every((image) => image.fit === "contain")).toBe(true);
   });
 
-  it("features between 4 and 6 projects on the Home", () => {
-    expect(FEATURED_PROJECTS.length).toBeGreaterThanOrEqual(4);
-    expect(FEATURED_PROJECTS.length).toBeLessThanOrEqual(6);
+  it("highlights exactly five real projects on the Home, with Dueto among them", () => {
+    expect(FEATURED_PROJECTS).toHaveLength(5);
+    expect(FEATURED_PROJECTS.map((project) => project.id)).toContain("dueto");
+    expect(FEATURED_PROJECTS.every((project) => project.demo === false)).toBe(true);
   });
 
   it("'Todos' restores the full list and a category only keeps its projects", () => {

@@ -88,7 +88,7 @@ export function ProjectCard({ project, index, slot, onOpen }: ProjectCardProps) 
             />
             <span className="absolute inset-0 bg-gradient-to-t from-ink/75 via-transparent to-transparent" aria-hidden />
             <motion.span className="pointer-events-none absolute inset-0 opacity-0 transition-opacity duration-500 group-hover:opacity-100" style={{ background: glow }} aria-hidden />
-            <span className="absolute left-4 top-4"><EditorialTag tone="paper" size="sm">Nº {number}</EditorialTag></span>
+            <span className="absolute left-4 top-4"><EditorialTag tone="paper" size="sm" solid>Nº {number}</EditorialTag></span>
             <span className="absolute right-4 top-4 grid size-10 place-items-center rounded-full bg-sun text-on-accent shadow-sticker transition-transform duration-300 group-hover:rotate-45">
               <ArrowUpRight className="size-4" aria-hidden />
             </span>

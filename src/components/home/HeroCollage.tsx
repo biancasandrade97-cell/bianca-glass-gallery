@@ -11,7 +11,7 @@ import {
   type Variants,
 } from "framer-motion";
 
-import { PROJECTS } from "@/data/projects";
+import { FEATURED_PROJECTS } from "@/data/projects";
 import type { CaseImage } from "@/data/types";
 import { coverSrc } from "@/lib/cover";
 import { usePrefersReducedMotion } from "@/lib/use-prefers-reduced-motion";
@@ -20,8 +20,7 @@ import heroBg from "@/assets/brand/retrato-bianca-andrade-pb-fundo.png.asset.jso
 import { Ticker } from "@/components/home/Ticker";
 import { cn } from "@/lib/utils";
 
-const heroProjects = ["editorial-verao", "festival-onda", "marca-solar", "cafe-ruido", "revista-margem"]
-  .flatMap((slug) => PROJECTS.filter((project) => project.slug === slug));
+const heroProjects = FEATURED_PROJECTS;
 
 const word: Variants = {
   hidden: { opacity: 0, y: 28, filter: "blur(12px)" },
@@ -47,6 +46,8 @@ interface CutoutProps {
 
 function Cutout({ image, className, depth, mouseX, mouseY, scrollY }: CutoutProps) {
   const reduceMotion = usePrefersReducedMotion();
+  // Na faixa pequena do hero, a capa animada abriria com quadros quase vazios: usa o quadro fixo.
+  const src = image.poster ?? coverSrc(image, reduceMotion);
   const x = useTransform(mouseX, (value) => value * depth);
   const y = useTransform(() => (mouseY.get() + scrollY.get()) * 0.08);
   return (
@@ -57,7 +58,14 @@ function Cutout({ image, className, depth, mouseX, mouseY, scrollY }: CutoutProp
       animate={{ opacity: 1, scale: 1, filter: "blur(0px)" }}
       transition={{ duration: reduceMotion ? 0.2 : 0.9, delay: reduceMotion ? 0 : 0.45 + depth * 0.08 }}
     >
-      <img src={coverSrc(image, reduceMotion)} alt={image.alt} width={image.width} height={image.height} className="aspect-[4/5] w-full rounded-lg object-cover" />
+      <img
+        src={src}
+        alt={image.alt}
+        width={image.width}
+        height={image.height}
+        style={{ aspectRatio: `${image.width} / ${image.height}` }}
+        className="h-full w-auto rounded-lg object-contain"
+      />
       <div className="pointer-events-none absolute inset-1 rounded-lg bg-gradient-to-t from-ink/45 to-transparent" aria-hidden />
     </motion.figure>
   );
@@ -129,9 +137,9 @@ export function HeroCollage() {
             <p className="mt-5 font-hand text-[1.4rem] leading-snug text-foreground/90 sm:text-[1.6rem]">feito com intenção, do começo ao fim.</p>
           </div>
 
-          <div className="grid w-full grid-cols-5 items-start gap-2 sm:gap-3" role="group" aria-label="Miniaturas de trabalhos demonstrativos">
+          <div className="no-scrollbar flex w-full items-center gap-2 overflow-x-auto sm:justify-between sm:gap-3" role="group" aria-label="Miniaturas dos projetos em destaque">
             {heroProjects.map((project, index) => (
-              <Cutout key={project.id} image={project.thumbnail} depth={index % 2 === 0 ? 0.5 : -0.4} mouseX={mouseX} mouseY={mouseY} scrollY={scrollY} className="w-full" />
+              <Cutout key={project.id} image={project.thumbnail} depth={index % 2 === 0 ? 0.5 : -0.4} mouseX={mouseX} mouseY={mouseY} scrollY={scrollY} className="h-16 flex-none lg:h-[72px]" />
             ))}
           </div>
         </div>

@@ -46,3 +46,8 @@
 - [x] Consultar os projetos públicos de https://www.behance.net/biancaandrade2
 - [x] Vincular os 22 trabalhos reais aos cases com capas e links para as publicações, preservando Dueto e os cases existentes
 - [x] Conferir links, apresentação em computador/celular, navegação e 14 testes
+
+# Destaques da home
+
+- [x] Destacar 5 projetos reais na home, com Dueto entre eles
+- [x] Conferir faixa de miniaturas do hero, mosaico, numeração e abertura de Dueto em desktop e celular
