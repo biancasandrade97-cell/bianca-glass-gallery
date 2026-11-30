@@ -3,10 +3,9 @@
  * Para adicionar um case, inclua um novo item em SEEDS — ou escreva um
  * `Project` completo com suas próprias seções. O layout se ajusta sozinho.
  *
- * Todo o conteúdo abaixo é DEMONSTRATIVO: substitua textos e imagens.
+ * Dueto é um case real enviado por Bianca; os demais são demonstrativos.
  */
 import solar from "@/assets/projects/solar.jpg";
-import cafe from "@/assets/projects/cafe.jpg";
 import festival from "@/assets/projects/festival.jpg";
 import revista from "@/assets/projects/revista.jpg";
 import app from "@/assets/projects/app.jpg";
@@ -22,6 +21,22 @@ import swatches from "@/assets/process/swatches.jpg";
 import typeSpecimen from "@/assets/process/type.jpg";
 import showreelDemo from "@/assets/demo/showreel-demo.mp4.asset.json";
 import showreelDemoPoster from "@/assets/demo/showreel-demo-poster.jpg.asset.json";
+import duetoCover from "@/assets/projects/dueto/01-capa.png.asset.json";
+import duetoLogo from "@/assets/projects/dueto/03-conceito-01.png.asset.json";
+import duetoNapkins from "@/assets/projects/dueto/03-conceito-02.png.asset.json";
+import duetoSpoons from "@/assets/projects/dueto/03-conceito-03.png.asset.json";
+import duetoStudy1 from "@/assets/projects/dueto/04-estudo-01.png.asset.json";
+import duetoStudy2 from "@/assets/projects/dueto/04-estudo-02.png.asset.json";
+import duetoStudy3 from "@/assets/projects/dueto/04-estudo-03.png.asset.json";
+import duetoStudy4 from "@/assets/projects/dueto/04-estudo-04.png.asset.json";
+import duetoApplication1 from "@/assets/projects/dueto/05-aplicacao-01.png.asset.json";
+import duetoApplication2 from "@/assets/projects/dueto/05-aplicacao-02.png.asset.json";
+import duetoApplication3 from "@/assets/projects/dueto/05-aplicacao-03.png.asset.json";
+import duetoApplication4 from "@/assets/projects/dueto/05-aplicacao-04.png.asset.json";
+import duetoApplication5 from "@/assets/projects/dueto/05-aplicacao-05.png.asset.json";
+import duetoApplication6 from "@/assets/projects/dueto/05-aplicacao-06.png.asset.json";
+import duetoApplication7 from "@/assets/projects/dueto/05-aplicacao-07.png.asset.json";
+import duetoApplication8 from "@/assets/projects/dueto/05-aplicacao-08.png.asset.json";
 
 import { categoryLabel, type CategoryId } from "./categories";
 import type { CaseBlock, CaseImage, CaseSection, CaseVideo, Project, SectionKind, Tone } from "./types";
@@ -68,17 +83,6 @@ const SEEDS: Seed[] = [
       caption: "Showreel demonstrativo — troque pelo vídeo real",
       loop: true,
     },
-  },
-  {
-    slug: "cafe-ruido",
-    title: "Café Ruído",
-    year: 2025,
-    categories: ["identidade-visual", "design-grafico"],
-    cover: { src: cafe, ...PORTRAIT },
-    accent: "bubblegum",
-    description: "Identidade demonstrativa para uma cafeteria com embalagens de formas fluidas.",
-    idea: "Ondas gráficas que remetem ao vapor e ao barulho bom de um balcão cheio.",
-    layout: "b",
   },
   {
     slug: "festival-onda",
@@ -338,6 +342,84 @@ function buildProject(seed: Seed): Project {
   };
 }
 
-export const PROJECTS: Project[] = SEEDS.map(buildProject);
+function duetoImage(asset: { url: string }, width: number, height: number, alt: string): CaseImage {
+  return { src: asset.url, width, height, alt, fit: "contain" };
+}
+
+const DUETO: Project = {
+  id: "dueto",
+  slug: "dueto",
+  title: "Dueto — Identidade Visual",
+  year: 2026,
+  categories: ["design-grafico"],
+  thumbnail: duetoImage(duetoCover, 1670, 941, "Identidade Dueto aplicada em embalagens, uniforme e utensílios em terracota, oliva e linho"),
+  featured: false,
+  demo: false,
+  accent: "red",
+  description: "Identidade visual da Dueto, gelato premium com proteína e zero açúcar, feito para todas as idades. O conceito parte do nome: prazer e cuidado como duas vozes que soam melhor juntas. Desenvolvi o logotipo, a tipografia de apoio, os grafismos e as aplicações da marca.",
+  sections: [
+    {
+      id: "dueto-contexto", kind: "contexto", title: "Contexto",
+      blocks: [
+        { type: "text", title: "Apresentação", body: "A Dueto é um gelato premium com 11–12 g de proteína a cada 100 g, sem açúcar, aditivos ou corantes. Vai ser vendida em lojas próprias, empórios premium e delivery. O público são adultos de 30 a 60 anos que leem o rótulo antes de provar e compram para a família inteira." },
+        { type: "facts", items: [
+          { label: "Desafio", value: "Fazer a marca ser desejada pelo sabor, e só depois mostrar tudo o que o gelato tem de bom. Ela não podia parecer produto de academia nem falar de dieta. Também precisava ser bem distinta da Duo Gelatto, uma rede que já existe, e funcionar além do sorvete, em cookies, brownies e outros produtos." },
+          { label: "Objetivo", value: "Mostrar que o que é gostoso e o que faz bem cabem no mesmo pote. A marca precisava sustentar o preço premium na prateleira e conversar com todas as idades, da criança à avó." },
+        ] },
+      ],
+    },
+    {
+      id: "dueto-conceito", kind: "conceito", title: "Conceito",
+      blocks: [
+        { type: "text", title: "Ideia central", body: "Gostoso e faz bem, na mesma colherada. Um dueto é feito de duas vozes que soam melhor juntas: o prazer e o cuidado, sem que uma cale a outra. A essência da marca é \"Tudo fica melhor junto\"." },
+        { type: "text", title: "Estratégia & direção visual", body: "Um visual calmo, minimalista e caloroso, em que o humor da marca fica nas palavras e não no visual. A paleta usa cores de terra e papel: Linho #EDE3D1, Casca #3B2A26, Areia #D8C3A0, Terracota #B5583B e Oliva #6E7448. Terracota e oliva formam o par principal, uma tradução do nome em cor. O logotipo vem acompanhado de uma tipografia sem serifa, legível para informação, rótulo e QR code." },
+        { type: "image", size: "full", image: duetoImage(duetoLogo, 3000, 1600, "Logotipo Dueto sobre fundo linho") },
+        { type: "image", size: "full", image: duetoImage(duetoNapkins, 1582, 941, "Logotipo e tipografia de apoio aplicados em guardanapos Dueto") },
+        { type: "image", size: "full", image: duetoImage(duetoSpoons, 1672, 941, "Logotipo Dueto gravado em colheres") },
+      ],
+    },
+    {
+      id: "dueto-processo", kind: "processo", title: "Processo",
+      blocks: [
+        { type: "text", title: "Exploração & desenvolvimento", body: "O projeto começou com 4 propostas de marca, 2 por designer. Fui a Designer 1 e criei a Proposta 1, com paleta definida no briefing, e a Proposta 2, com paleta livre. Cada proposta testou quatro opções de assinatura junto ao logotipo e foi aplicada em pote, copo e sacola. Depois da escolha do cliente, o logotipo foi refinado e o sistema foi desenvolvido na paleta terracota e oliva, com a assinatura \"É bom e faz bem\"." },
+        { type: "pair", images: [
+          duetoImage(duetoStudy1, 1254, 1254, "Estudo de embalagens Dueto em cobalto e amarelo"),
+          duetoImage(duetoStudy2, 1254, 1254, "Estudo de cartaz com o logotipo Dueto ampliado"),
+        ] },
+        { type: "image", size: "full", image: duetoImage(duetoStudy3, 1672, 941, "Exploração da identidade Dueto em paleta pastel com vinho") },
+        { type: "image", size: "full", image: duetoImage(duetoStudy4, 1672, 941, "Exploração da identidade Dueto com listras e paleta pastel com vinho") },
+      ],
+    },
+    {
+      id: "dueto-aplicacoes", kind: "aplicacoes", title: "Aplicações",
+      blocks: [
+        { type: "image", size: "full", image: duetoImage(duetoApplication1, 1672, 941, "Fachada sofisticada da gelateria Dueto") },
+        { type: "image", size: "full", image: duetoImage(duetoApplication2, 1670, 941, "Fachada Dueto com sorvetes saudáveis") },
+        { type: "image", size: "full", image: duetoImage(duetoApplication3, 1582, 941, "Embalagens Dueto em terracota e oliva") },
+        { type: "image", size: "full", image: duetoImage(duetoApplication4, 1672, 941, "Mockup premium de gelato Dueto") },
+        { type: "image", size: "full", image: duetoImage(duetoApplication5, 1672, 941, "Gelato premium Dueto em paleta terrosa") },
+        { type: "image", size: "full", image: duetoImage(duetoApplication6, 1671, 941, "Mockup da gelateria Dueto com sorvetes saudáveis") },
+        { type: "image", size: "full", image: duetoImage(duetoApplication7, 1672, 941, "Aplicação do logotipo Dueto em camiseta") },
+        { type: "image", size: "full", image: duetoImage(duetoApplication8, 1672, 941, "Aplicação da identidade Dueto em avental") },
+        { type: "text", body: "Cenas de aplicação geradas e compostas com IA." },
+      ],
+    },
+    {
+      id: "dueto-resultado", kind: "resultado", title: "Resultado",
+      blocks: [{ type: "text", title: "Conclusão", body: "A marca escolhida foi desenvolvida em sistema: logotipo, tipografia, paleta, grafismos e aplicações em embalagens, uniforme, utensílios e fachada. A Dueto fala de prazer primeiro e de saúde depois, com um visual premium e caloroso, longe do universo fitness." }],
+    },
+  ],
+  credits: [
+    { label: "Cliente", value: "Dueto — gelato premium com proteína e sem açúcar" },
+    { label: "Atuação", value: "Design de logotipo, tipografia de apoio, grafismos e aplicações" },
+    { label: "Responsabilidade", value: "Designer 1. Criou as Propostas 1 e 2 na exploração e desenvolveu o sistema da marca escolhida (logotipo, tipografia de apoio, grafismos e aplicações)." },
+  ],
+};
+
+export const PROJECTS: Project[] = [
+  ...SEEDS.slice(0, 1).map(buildProject),
+  DUETO,
+  ...SEEDS.slice(1).map(buildProject),
+];
 
 export const FEATURED_PROJECTS: Project[] = PROJECTS.filter((p) => p.featured);

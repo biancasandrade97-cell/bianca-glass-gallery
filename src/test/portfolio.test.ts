@@ -15,9 +15,34 @@ import {
 } from "@/lib/projects";
 
 describe("portfolio rules", () => {
-  it("ships 12 demo projects with unique ids", () => {
+  it("ships 12 projects with unique ids", () => {
     expect(PROJECTS).toHaveLength(12);
     expect(new Set(PROJECTS.map((p) => p.id)).size).toBe(12);
+  });
+
+  it("places the real Dueto case second, dated 2026, in Branding & Identidade Visual", () => {
+    expect(PROJECTS[1]?.id).toBe("dueto");
+    expect(PROJECTS[1]?.year).toBe(2026);
+    expect(PROJECTS[1]?.demo).toBe(false);
+    expect(PROJECTS[1]?.categories).toEqual(["design-grafico"]);
+    expect(PROJECTS.some((project) => project.id === "cafe-ruido")).toBe(false);
+  });
+
+  it("keeps Dueto applications 01 through 08 in order without repeating the concept images", () => {
+    const dueto = PROJECTS.find((project) => project.id === "dueto");
+    expect(dueto).toBeDefined();
+    const applications = dueto?.sections.find((section) => section.kind === "aplicacoes");
+    const images = applications?.blocks.flatMap((block) => block.type === "image" ? [block.image] : []) ?? [];
+    expect(images).toHaveLength(8);
+    expect(images.map((image) => image.src.split("/").at(-1))).toEqual(
+      Array.from({ length: 8 }, (_, i) => `dueto-05-aplicacao-${String(i + 1).padStart(2, "0")}.png`),
+    );
+    const allImages = dueto?.sections.flatMap((section) => section.blocks.flatMap((block) =>
+      block.type === "image" ? [block.image] : block.type === "pair" ? block.images : []
+    )) ?? [];
+    expect(allImages).toHaveLength(15);
+    expect(new Set(allImages.map((image) => image.src)).size).toBe(15);
+    expect(allImages.every((image) => image.fit === "contain")).toBe(true);
   });
 
   it("features between 4 and 6 projects on the Home", () => {

@@ -12,6 +12,8 @@ export interface CaseImage {
   position?: string;
   /** Zoom factor for detail crops (1 = none) */
   zoom?: number;
+  /** Preserve the complete artwork instead of cropping it to the frame. */
+  fit?: "contain" | "cover";
 }
 
 export interface CaseVideo {
@@ -61,6 +63,7 @@ export interface Project {
   featured: boolean;
   accent: Tone;
   description: string;
+  demo?: boolean;
   sections: CaseSection[];
   credits: Credit[];
 }

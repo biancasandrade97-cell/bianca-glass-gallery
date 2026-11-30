@@ -153,18 +153,18 @@ export function CaseModal({ viewer }: { viewer: CaseViewer }) {
                           </div>
                           <div className="relative">
                             <Dialog.Title id="case-title" className="font-display text-6xl sm:text-8xl">{project.title}</Dialog.Title>
-                            <BrandSymbol name={SYMBOL_NAMES[index % SYMBOL_NAMES.length]!} tone={project.accent === "sun" ? "bubblegum" : project.accent} className="absolute -right-2 -top-2 hidden w-16 sm:block" />
+                            {project.demo !== false && <BrandSymbol name={SYMBOL_NAMES[index % SYMBOL_NAMES.length] ?? "espiral"} tone={project.accent === "sun" ? "bubblegum" : project.accent} className="absolute -right-2 -top-2 hidden w-16 sm:block" />}
                           </div>
                           <div className="mt-6 flex flex-wrap items-center gap-2">
                             {project.categories.map((category, i) => <EditorialTag key={category} tone={i === 0 ? project.accent : "paper"} solid={i === 0}>{categoryLabel(category)}</EditorialTag>)}
-                            <EditorialTag tone="paper" size="sm">Demo</EditorialTag>
+                            {project.demo !== false && <EditorialTag tone="paper" size="sm">Demo</EditorialTag>}
                           </div>
                           <Dialog.Description className="mt-6 max-w-2xl font-light leading-relaxed text-muted-foreground">{project.description}</Dialog.Description>
                           <div className="relative mt-10">
                             <div className="absolute -right-3 -top-8 z-10 hidden sm:block"><Sticker tone={project.accent} size="md">case<br />{String(index + 1).padStart(2, "0")}</Sticker></div>
                             <CaseImageFigure image={project.thumbnail} frame="aspect-[16/10]" layoutId={`case-image-${project.id}`} />
                           </div>
-                          <DecorativeNote className="mt-4" arrow="left">imagem principal — troque pela sua</DecorativeNote>
+                          {project.demo !== false && <DecorativeNote className="mt-4" arrow="left">imagem principal — troque pela sua</DecorativeNote>}
                         </motion.section>
 
                         {project.sections.filter((section) => section.blocks.length > 0).map((section) => (

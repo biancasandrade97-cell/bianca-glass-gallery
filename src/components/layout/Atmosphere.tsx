@@ -1,7 +1,8 @@
-import { useEffect } from "react";
+import { useEffect, useState } from "react";
 import { motion, useMotionValue, useReducedMotion, useSpring } from "framer-motion";
 
 function CursorGlow() {
+  const [mounted, setMounted] = useState(false);
   const reduceMotion = useReducedMotion();
   const x = useMotionValue(-400);
   const y = useMotionValue(-400);
@@ -9,6 +10,7 @@ function CursorGlow() {
   const smoothY = useSpring(y, { stiffness: 90, damping: 24, mass: 0.7 });
 
   useEffect(() => {
+    setMounted(true);
     if (reduceMotion) return;
     const move = (event: PointerEvent) => {
       x.set(event.clientX);
@@ -18,7 +20,7 @@ function CursorGlow() {
     return () => window.removeEventListener("pointermove", move);
   }, [reduceMotion, x, y]);
 
-  if (reduceMotion) return null;
+  if (!mounted || reduceMotion) return null;
   return <motion.div aria-hidden className="cursor-glow" style={{ x: smoothX, y: smoothY }} />;
 }
 
