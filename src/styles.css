@@ -678,3 +678,46 @@
   -webkit-background-clip: text;
   color: transparent;
 }
+
+.cursor-dot {
+  position: fixed;
+  z-index: 90;
+  top: 0;
+  left: 0;
+  width: 0;
+  height: 0;
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity 0.2s ease;
+}
+.cursor-dot[data-visible="true"] { opacity: 1; }
+.cursor-dot-inner {
+  position: absolute;
+  left: 0;
+  top: 0;
+  display: grid;
+  place-items: center;
+  width: 14px;
+  height: 14px;
+  border-radius: 999px;
+  background: var(--sun);
+  box-shadow: 0 0 0 2px color-mix(in oklab, var(--sun) 35%, transparent), 0 0 14px 3px color-mix(in oklab, var(--sun) 75%, transparent), 0 0 32px 8px color-mix(in oklab, var(--sun) 35%, transparent);
+  transform: translate(-50%, -50%);
+  transition: width 0.28s cubic-bezier(.2,.8,.2,1), height 0.28s cubic-bezier(.2,.8,.2,1);
+}
+.cursor-dot-arrow {
+  width: 22px;
+  height: 22px;
+  color: #1d1d1b;
+  opacity: 0;
+  transform: scale(0.4) rotate(-45deg);
+  transition: opacity 0.2s ease, transform 0.28s cubic-bezier(.2,.8,.2,1);
+}
+.cursor-dot[data-active="true"] .cursor-dot-inner { width: 56px; height: 56px; }
+.cursor-dot[data-active="true"] .cursor-dot-arrow { opacity: 1; transform: none; }
+@media (hover: hover) and (pointer: fine) {
+  html.has-custom-cursor, html.has-custom-cursor * { cursor: none !important; }
+}
+@media (pointer: coarse), (prefers-reduced-motion: reduce) {
+  .cursor-dot { display: none; }
+}
