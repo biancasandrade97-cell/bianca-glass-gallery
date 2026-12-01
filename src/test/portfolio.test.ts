@@ -16,32 +16,16 @@ import {
 } from "@/lib/projects";
 
 describe("portfolio rules", () => {
-  it("keeps the 12 existing cases and adds 22 unique Behance projects", () => {
-    expect(PROJECTS).toHaveLength(34);
-    expect(new Set(PROJECTS.map((p) => p.id)).size).toBe(34);
+  it("shows only real cases without Behance links", () => {
+    expect(PROJECTS.map(p => p.id)).toEqual(["dueto"]);
+    expect(PROJECTS.every(p => !p.demo && !p.sourceUrl)).toBe(true);
   });
 
-  it("links Behance cases to their verified original gallery without demo narratives", () => {
-    const linked = PROJECTS.filter((project) => project.sourceUrl);
-    expect(linked).toHaveLength(22);
-    expect(linked.find((project) => project.id === "behance-223430571")?.sourceUrl).toBe("https://www.behance.net/gallery/223430571/Plataforma-de-Cursos-On-line");
-    expect(linked.find((project) => project.id === "behance-107430127")?.sourceUrl).toBe("https://www.behance.net/gallery/107430127/Ilustracoes-em-Fotos-Procreate");
-    for (const project of linked) {
-      expect(project.sourceUrl).toMatch(/^https:\/\/www\.behance\.net\/gallery\/\d+\//);
-      expect(project.demo).toBe(false);
-      expect(project.thumbnail.src).toMatch(/^\/__l5e\/assets-v1\//);
-      expect(project.thumbnail.fit).toBe("contain");
-      expect(project.sections).toEqual([]);
-      expect(project.credits).toEqual([]);
-      expect(project.year).toBeUndefined();
-    }
-  });
-
-  it("places the real Dueto case second, dated 2026, in Branding & Identidade Visual", () => {
-    expect(PROJECTS[1]?.id).toBe("dueto");
-    expect(PROJECTS[1]?.year).toBe(2026);
-    expect(PROJECTS[1]?.demo).toBe(false);
-    expect(PROJECTS[1]?.categories).toEqual(["design-grafico"]);
+  it("places the real Dueto case first, dated 2026, in Branding & Identidade Visual", () => {
+    expect(PROJECTS[0]?.id).toBe("dueto");
+    expect(PROJECTS[0]?.year).toBe(2026);
+    expect(PROJECTS[0]?.demo).toBe(false);
+    expect(PROJECTS[0]?.categories).toEqual(["design-grafico"]);
     expect(PROJECTS.some((project) => project.id === "cafe-ruido")).toBe(false);
   });
 
@@ -62,28 +46,24 @@ describe("portfolio rules", () => {
     expect(allImages.every((image) => image.fit === "contain")).toBe(true);
   });
 
-  it("highlights exactly five real projects on the Home, with Dueto among them", () => {
-    expect(FEATURED_PROJECTS).toHaveLength(5);
+  it("highlights only real projects on the Home, with Dueto among them", () => {
+    expect(FEATURED_PROJECTS.length).toBeGreaterThan(0);
     expect(FEATURED_PROJECTS.map((project) => project.id)).toContain("dueto");
     expect(FEATURED_PROJECTS.every((project) => project.demo === false)).toBe(true);
   });
 
   it("'Todos' restores the full list and a category only keeps its projects", () => {
-    expect(filterProjects(PROJECTS, ALL_FILTER)).toHaveLength(34);
-    const branding = filterProjects(PROJECTS, "branding");
+    expect(filterProjects(PROJECTS, ALL_FILTER)).toHaveLength(PROJECTS.length);
+    const branding = filterProjects(PROJECTS, "design-grafico");
     expect(branding.length).toBeGreaterThan(0);
-    expect(branding.length).toBeLessThan(PROJECTS.length);
-    expect(branding.every((p) => p.categories.includes("branding"))).toBe(true);
+    expect(filterProjects(PROJECTS, "design-digital")).toHaveLength(0);
+    expect(branding.every((p) => p.categories.includes("design-grafico"))).toBe(true);
   });
 
-  it("prev/next inside the modal stays within the filtered list", () => {
-    const list = filterProjects(PROJECTS, "design-digital");
-    const first = getCaseNeighbors(list, list[0]!.id);
-    expect(first.prev).toBeNull();
-    expect(first.next?.id).toBe(list[1]!.id);
-    const last = getCaseNeighbors(list, list[list.length - 1]!.id);
-    expect(last.next).toBeNull();
-    expect(list.map((p) => p.id)).toContain(last.prev?.id);
+  it("single case navigation has no neighbors", () => {
+    const neighbors = getCaseNeighbors(PROJECTS, PROJECTS[0]!.id);
+    expect(neighbors.prev).toBeNull();
+    expect(neighbors.next).toBeNull();
   });
 
   it("every desktop mosaic row fills exactly 12 columns, for any project count", () => {
@@ -121,31 +101,8 @@ describe("portfolio rules", () => {
     expect(router.matchRoutes("/cases/marca-solar").at(-1)?.routeId).not.toBe("/cases/$slug");
   });
 
-  it("plays a video block inside the case, with a real source and dimensions", () => {
-    const solar = PROJECTS.find((p) => p.id === "marca-solar")!;
-    const apps = solar.sections.find((s) => s.kind === "aplicacoes")!;
-    const block = apps.blocks[0]!;
-    expect(block.type).toBe("video");
-    if (block.type !== "video") return;
-    expect(block.video.src).toContain("/__l5e/assets-v1/");
-    expect(block.video.loop).toBe(true);
-    expect(block.video.width).toBe(1280);
-    expect(block.video.height).toBe(720);
-    expect(block.video.alt.length).toBeGreaterThan(10);
-
-    const videos = PROJECTS.flatMap((p) => p.sections.flatMap((s) => s.blocks)).filter((b) => b.type === "video");
-    expect(videos.length).toBeGreaterThanOrEqual(1);
-    for (const v of videos) {
-      if (v.type !== "video") continue;
-      expect(v.video.width).toBeGreaterThan(0);
-      expect(v.video.height).toBeGreaterThan(0);
-      expect(v.video.src.length).toBeGreaterThan(0);
-    }
-  });
-
   it("gives every animated cover a GIF source and a static poster for reduced motion", () => {
     const animated = PROJECTS.filter((p) => p.thumbnail.animated);
-    expect(animated.map((p) => p.id)).toContain("selo-vinil");
     for (const project of animated) {
       expect(project.thumbnail.src).toMatch(/\.gif$/);
       expect(project.thumbnail.poster).toMatch(/^\/__l5e\/assets-v1\//);
