@@ -761,11 +761,15 @@ const BEHANCE_PROJECTS: Project[] = [
   },
 ];
 
+/** Manter os dados antigos para permitir reversão sem exibi-los no portfólio. */
+const SHOW_BEHANCE = false;
+const SHOW_DEMOS = false;
+
 export const PROJECTS: Project[] = [
-  ...SEEDS.slice(0, 1).map(buildProject),
+  ...(SHOW_DEMOS ? SEEDS.slice(0, 1).map(buildProject) : []),
   DUETO,
-  ...BEHANCE_PROJECTS,
-  ...SEEDS.slice(1).map(buildProject),
+  ...(SHOW_BEHANCE ? BEHANCE_PROJECTS : []),
+  ...(SHOW_DEMOS ? SEEDS.slice(1).map(buildProject) : []),
 ];
 
 export const FEATURED_PROJECTS: Project[] = PROJECTS.filter((p) => p.featured);
