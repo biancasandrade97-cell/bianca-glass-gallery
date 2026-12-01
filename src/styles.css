@@ -721,3 +721,16 @@
 @media (pointer: coarse), (prefers-reduced-motion: reduce) {
   .cursor-dot { display: none; }
 }
+
+.symbol-drift {
+  animation: symbol-drift 16s ease-in-out infinite;
+  will-change: transform;
+}
+@keyframes symbol-drift {
+  0%, 100% { transform: translate3d(0, 0, 0) rotate(0deg); }
+  33% { transform: translate3d(18px, -26px, 0) rotate(8deg); }
+  66% { transform: translate3d(-14px, 14px, 0) rotate(-6deg); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .symbol-drift { animation: none; }
+}

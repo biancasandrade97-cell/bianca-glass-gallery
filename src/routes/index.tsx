@@ -4,6 +4,7 @@ import { site } from "@/config/site";
 import { HeroCollage } from "@/components/home/HeroCollage";
 import { AboutSection } from "@/components/home/AboutSection";
 import { FeaturedProjects } from "@/components/home/FeaturedProjects";
+import { FloatingSymbols } from "@/components/home/FloatingSymbols";
 
 export const Route = createFileRoute("/")({
   head: () => ({
@@ -27,10 +28,13 @@ export const Route = createFileRoute("/")({
 
 function Home() {
   return (
-    <>
-      <HeroCollage />
-      <AboutSection />
-      <FeaturedProjects />
-    </>
+    <div className="relative">
+      <FloatingSymbols />
+      <div className="relative z-10">
+        <HeroCollage />
+        <AboutSection />
+        <FeaturedProjects />
+      </div>
+    </div>
   );
 }
