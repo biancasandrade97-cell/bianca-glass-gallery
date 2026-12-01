@@ -41,6 +41,19 @@ import duetoApplication6 from "@/assets/projects/dueto/05-aplicacao-06.png.asset
 import duetoApplication7 from "@/assets/projects/dueto/05-aplicacao-07.png.asset.json";
 import duetoApplication8 from "@/assets/projects/dueto/05-aplicacao-08.png.asset.json";
 
+import tofCapa from "@/assets/projects/torresmofest/00-capa.webp";
+import tofHero from "@/assets/projects/torresmofest/01-hero.webp";
+import tofIdentidade from "@/assets/projects/torresmofest/02-identidade.webp";
+import tofSabor from "@/assets/projects/torresmofest/03-sabor-em-destaque.webp";
+import tofAplicacoes from "@/assets/projects/torresmofest/04-aplicacoes.webp";
+import tofSocial from "@/assets/projects/torresmofest/05-social-media.webp";
+import tofExperiencia from "@/assets/projects/torresmofest/06-experiencia-da-marca.webp";
+import tofTeste1 from "@/assets/projects/torresmofest/07-teste-01.webp";
+import tofTeste2 from "@/assets/projects/torresmofest/07-teste-02.webp";
+import tofTeste3 from "@/assets/projects/torresmofest/07-teste-03.webp";
+import tofTeste4 from "@/assets/projects/torresmofest/07-teste-04.webp";
+import tofTeste5 from "@/assets/projects/torresmofest/07-teste-05.webp";
+
 import behance223430571 from "@/assets/projects/behance/223430571.webp.asset.json";
 import behance217516425 from "@/assets/projects/behance/217516425.webp.asset.json";
 import behance217516055 from "@/assets/projects/behance/217516055.webp.asset.json";
@@ -450,6 +463,115 @@ const DUETO: Project = {
   ],
 };
 
+
+/* ---------- TorresmoFest ---------- */
+
+const TOF_BOARD = (src: string, width: number, height: number, alt: string, caption?: string): CaseImage => ({
+  src, width, height, alt, fit: "contain", ...(caption ? { caption } : {}),
+});
+
+const TOF_TESTE = (src: string, n: number): CaseImage =>
+  TOF_BOARD(src, 1122, 1402, `Prancha de teste ${n} da identidade TorresmoFest, com variações de logo, paleta, embalagens e peças do festival`);
+
+const TORRESMOFEST: Project = {
+  id: "torresmofest",
+  slug: "torresmofest",
+  title: "TorresmoFest",
+  year: 2023,
+  categories: ["design-grafico", "branding"],
+  thumbnail: {
+    src: tofCapa,
+    width: 955,
+    height: 718,
+    alt: "Torresmo pururuca em close, com a espiral laranja da identidade TorresmoFest",
+  },
+  hero: TOF_BOARD(tofHero, 1920, 718, "Abertura do case: logo TorresmoFest, título \"O festival do torresmo que reúne pessoas\" e torresmo em close"),
+  featured: true,
+  demo: false,
+  accent: "sun",
+  description: "O festival do torresmo que reúne pessoas. Identidade visual para um festival que celebra o torresmo e a cultura da boa comida, com personalidade, leveza e brasilidade.",
+  sections: [
+    {
+      id: "torresmofest-contexto", kind: "contexto", title: "Contexto",
+      blocks: [
+        { type: "facts", items: [
+          { label: "Cliente", value: "TorresmoFest — O original festival do torresmo, desde 2019" },
+          { label: "Agência", value: "V4 Company" },
+          { label: "Meu papel", value: "Designer principal" },
+          { label: "Entregas", value: "Identidade visual, símbolo, sistema gráfico, aplicações, social media" },
+        ] },
+        { type: "text", title: "Um festival que nasceu da mesa de bar", body: "Desde 2019, o TorresmoFest leva o torresmo, um clássico da comida de boteco brasileira, para o centro de um festival com música, chope e muita gente reunida." },
+        { type: "facts", items: [
+          { label: "Desafio", value: "Dar ao festival uma marca à altura dessa energia. A identidade precisava funcionar em todos os pontos de contato — do food truck ao feed — e ser reconhecível de longe, em meio à movimentação do evento." },
+          { label: "Objetivo", value: "Criar uma marca contemporânea, festiva e cheia de sabor, que transformasse a tradição do torresmo em experiência e desse consistência à comunicação do festival." },
+        ] },
+      ],
+    },
+    {
+      id: "torresmofest-conceito", kind: "conceito", title: "Conceito",
+      blocks: [
+        { type: "text", title: "O \"O\" que vira rabinho de porco", body: "A ideia central nasce do próprio nome. A letra \"O\" de TorresMO ganha vida e vira a cauda enrolada do porco: um gesto simples que conecta o nome ao universo da marca e dá ao logo um movimento festivo, quase de brinde." },
+        { type: "text", body: "O lettering desenhado à mão, com traço rústico, traz o calor do boteco e da comida feita na hora. O laranja intenso lembra o torresmo pururuca e a fritura no ponto; o preto dá contraste e presença à noite, quando o festival acontece." },
+        { type: "image", size: "natural", image: TOF_BOARD(tofIdentidade, 1920, 661, "Prancha de identidade TorresmoFest: conceito do O que vira cauda de porco, variações oficiais do logo, avatares, paleta, tipografia e elementos de apoio", "Símbolo, variações oficiais e avatares para redes sociais") },
+      ],
+    },
+    {
+      id: "torresmofest-processo", kind: "processo", title: "Processo",
+      blocks: [
+        { type: "text", title: "Do símbolo ao sistema", body: "Com o símbolo definido, a marca virou um sistema visual completo, pensado para ser aplicado com rapidez em dezenas de peças." },
+        { type: "facts", items: [
+          { label: "01 · Símbolo e lettering", value: "O \"O\" em espiral foi refinado até funcionar sozinho, como ícone, e dentro do logo." },
+          { label: "02 · Paleta", value: "Quatro cores tiradas do próprio torresmo e do ambiente do festival: Laranja #FF5A00, Preto #1A1A1A, Creme #FFF2E4 e Marrom #8B4F2E." },
+          { label: "03 · Tipografia", value: "Hansief Rough nos títulos e destaques, pelo traço manual e expressivo; Acumin nos textos, apoios e aplicações, pela leitura limpa." },
+          { label: "04 · Elementos de apoio", value: "Swooshes, raios de \"brilho\" e o porco em silhueta dão ritmo às peças e conectam todas as aplicações." },
+        ] },
+        { type: "image", size: "natural", image: TOF_BOARD(tofSabor, 1920, 563, "Prancha Sabor em destaque: torresmo em diferentes ângulos, com limão, molho e chope", "O produto sempre como protagonista") },
+      ],
+    },
+    {
+      id: "torresmofest-aplicacoes", kind: "aplicacoes", title: "Aplicações",
+      blocks: [
+        { type: "text", title: "A marca em todos os pontos de contato", body: "A marca ganha vida em diferentes pontos de contato, criando uma experiência completa, consistente e memorável. Do food truck ao copo de chope, cada peça foi pensada para chamar atenção no meio do festival e virar foto." },
+        { type: "image", size: "natural", image: TOF_BOARD(tofAplicacoes, 1920, 732, "Aplicações TorresmoFest: food truck, caixa para viagem, bandeja, copo, guardanapo, ecobag, avental, boné, adesivos, wind banner e placa", "Food truck, embalagens, uniforme, brindes e sinalização") },
+        { type: "text", title: "Social media", body: "Uma linguagem digital que dá água na boca, engaja o público e amplia a experiência do festival. Títulos grandes na Hansief Rough, fotos de produto em close e chamadas bem-humoradas aproximam a marca do público antes, durante e depois do evento." },
+        { type: "image", size: "natural", image: TOF_BOARD(tofSocial, 1920, 377, "Posts de social media do TorresmoFest com torresmo em close, chope e chamadas em lettering", "Humor, apetite e convite para a próxima edição") },
+      ],
+    },
+    {
+      id: "torresmofest-resultado", kind: "resultado", title: "Resultado",
+      blocks: [
+        { type: "text", title: "Mais que um festival, uma experiência de marca", body: "O TorresmoFest ganhou uma identidade própria, reconhecível do food truck ao feed. O sistema visual deu à equipe agilidade para produzir peças com consistência e transformou o festival em uma celebração da boa comida, do encontro entre pessoas e da cultura do torresmo." },
+        { type: "image", size: "natural", image: TOF_BOARD(tofExperiencia, 1920, 359, "Público no festival TorresmoFest à noite, com wind banner e pórtico de entrada com a marca", "O festival como ponto de encontro: comida, música e gente") },
+      ],
+    },
+  ],
+  credits: [
+    { label: "Design principal", value: "Bianca Andrade" },
+    { label: "Direção de arte / criação", value: "Bianca Andrade" },
+    { label: "Social media e conteúdo", value: "Bianca Andrade" },
+    { label: "Agência", value: "V4 Company" },
+    { label: "Cliente", value: "TorresmoFest" },
+    { label: "Fotografia", value: "Fotos reais de live marketing e mockups de produto" },
+    { label: "Ano", value: "2023" },
+  ],
+  appendix: [
+    {
+      id: "torresmofest-aplicacoes-teste", kind: "extra", title: "Aplicações teste solicitadas pelo cliente",
+      blocks: [
+        { type: "text", body: "Pranchas de teste pedidas pelo cliente para ver a identidade em outros contextos: fundos claros e escuros, novas combinações de paleta e tipografia, embalagens, uniformes e peças digitais." },
+        { type: "boards", images: [
+          TOF_TESTE(tofTeste1, 1),
+          TOF_TESTE(tofTeste2, 2),
+          TOF_TESTE(tofTeste3, 3),
+          TOF_TESTE(tofTeste4, 4),
+          TOF_TESTE(tofTeste5, 5),
+        ] },
+      ],
+    },
+  ],
+  cta: { title: "Gostou deste projeto? Vamos conversar sobre a sua marca.", label: "Fale comigo", href: "/contato" },
+};
+
 const BEHANCE_PROJECTS: Project[] = [
   {
     id: "behance-223430571",
@@ -761,11 +883,17 @@ const BEHANCE_PROJECTS: Project[] = [
   },
 ];
 
+/** Projetos do Behance ficam fora do site. Mude para true para exibi-los de novo. */
+const SHOW_BEHANCE = false;
+/** Prévia de portfólio profissional: ocultar demos sem apagar seus dados. */
+const SHOW_DEMOS = false;
+
 export const PROJECTS: Project[] = [
-  ...SEEDS.slice(0, 1).map(buildProject),
+  ...(SHOW_DEMOS ? SEEDS.slice(0, 1).map(buildProject) : []),
   DUETO,
-  ...BEHANCE_PROJECTS,
-  ...SEEDS.slice(1).map(buildProject),
+  TORRESMOFEST,
+  ...(SHOW_BEHANCE ? BEHANCE_PROJECTS : []),
+  ...(SHOW_DEMOS ? SEEDS.slice(1).map(buildProject) : []),
 ];
 
 export const FEATURED_PROJECTS: Project[] = PROJECTS.filter((p) => p.featured);

@@ -171,7 +171,11 @@ export function CaseModal({ viewer }: { viewer: CaseViewer }) {
                           )}
                           <div className="relative mt-10">
                             <div className="absolute -right-3 -top-8 z-10 hidden sm:block"><Sticker tone={project.accent} size="md">case<br />{String(index + 1).padStart(2, "0")}</Sticker></div>
-                            <CaseImageFigure image={project.thumbnail} frame="aspect-[16/10]" layoutId={`case-image-${project.id}`} />
+                            {project.hero ? (
+                              <CaseImageFigure image={project.hero} natural layoutId={`case-image-${project.id}`} />
+                            ) : (
+                              <CaseImageFigure image={project.thumbnail} frame="aspect-[16/10]" layoutId={`case-image-${project.id}`} />
+                            )}
                           </div>
                           {project.demo !== false && <DecorativeNote className="mt-4" arrow="left">imagem principal — troque pela sua</DecorativeNote>}
                         </motion.section>
@@ -197,6 +201,25 @@ export function CaseModal({ viewer }: { viewer: CaseViewer }) {
                               </dl>
                             </CaseSection>
                           </motion.div>
+                        )}
+
+                        {(project.appendix ?? []).filter((section) => section.blocks.length > 0).map((section) => (
+                          <motion.div variants={reduceMotion ? reducedItemVariants : itemVariants} key={section.id}>
+                            <CaseSection id={`${section.id}-t`} number={step++} title={section.title}>
+                              {section.blocks.map((block, i) => <CaseBlockView key={i} block={block} index={i} />)}
+                            </CaseSection>
+                          </motion.div>
+                        ))}
+
+                        {project.cta && (
+                          <motion.section variants={reduceMotion ? reducedItemVariants : itemVariants} className="glass flex flex-col items-start gap-6 rounded-[28px] border border-border p-8 sm:flex-row sm:items-center sm:justify-between sm:p-10">
+                            <p className="font-display text-4xl sm:text-5xl">{project.cta.title}</p>
+                            <Button asChild className="shrink-0 rounded-full" size="lg">
+                              <a href={project.cta.href}>
+                                {project.cta.label} <ArrowUpRight aria-hidden />
+                              </a>
+                            </Button>
+                          </motion.section>
                         )}
 
                         <motion.div variants={reduceMotion ? reducedItemVariants : itemVariants}>

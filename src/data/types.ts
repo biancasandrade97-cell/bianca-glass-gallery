@@ -36,14 +36,17 @@ export interface CaseVideo {
 export type CaseBlock =
   | { type: "text"; title?: string; body: string }
   | { type: "facts"; items: { label: string; value: string }[] }
-  | { type: "image"; image: CaseImage; size?: "full" | "inset" }
+  /** "natural" mostra a imagem inteira na proporção original (pranchas largas). */
+  | { type: "image"; image: CaseImage; size?: "full" | "inset" | "natural" }
   | { type: "video"; video: CaseVideo }
   | { type: "pair"; images: [CaseImage, CaseImage] }
   | { type: "gallery"; images: CaseImage[] }
   | { type: "detail"; image: CaseImage; note: string }
-  | { type: "note"; text: string };
+  | { type: "note"; text: string }
+  /** Pranchas inteiras, na proporção original, em grade de 2 colunas. */
+  | { type: "boards"; images: CaseImage[] };
 
-export type SectionKind = "contexto" | "conceito" | "processo" | "aplicacoes" | "resultado";
+export type SectionKind = "contexto" | "conceito" | "processo" | "aplicacoes" | "resultado" | "extra";
 
 export interface CaseSection {
   id: string;
@@ -72,4 +75,10 @@ export interface Project {
   sourceUrl?: string;
   sections: CaseSection[];
   credits: Credit[];
+  /** Imagem da abertura do case, exibida inteira. Sem ela, a abertura usa a capa. */
+  hero?: CaseImage;
+  /** Seções exibidas depois dos créditos, logo antes do CTA. */
+  appendix?: CaseSection[];
+  /** Chamada de fechamento do case. */
+  cta?: { title: string; label: string; href: string };
 }

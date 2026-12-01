@@ -49,6 +49,7 @@ export function CaseBlockView({ block, index }: { block: CaseBlock; index: numbe
         </dl>
       );
     case "image":
+      if (block.size === "natural") return <CaseImageFigure image={block.image} natural />;
       return block.size === "inset" ? (
         <div className="relative mx-auto w-full max-w-md"><CaseImageFigure image={block.image} frame="aspect-[4/5]" /></div>
       ) : (
@@ -73,6 +74,15 @@ export function CaseBlockView({ block, index }: { block: CaseBlock; index: numbe
         <div className="grid items-center gap-6 md:grid-cols-12">
           <div className="relative md:col-span-7"><CaseImageFigure image={block.image} frame="aspect-[3/2]" /></div>
           <div className="md:col-span-5"><DecorativeNote className="rounded-3xl px-5 py-4 text-sm normal-case tracking-normal">{block.note}</DecorativeNote></div>
+        </div>
+      );
+    case "boards":
+      return (
+        <div className="grid gap-5 sm:grid-cols-2">
+          {block.images.map((image, i) => {
+            const lonelyLast = block.images.length % 2 === 1 && i === block.images.length - 1;
+            return <CaseImageFigure key={i} image={image} natural className={lonelyLast ? "sm:col-span-2 sm:mx-auto sm:w-1/2" : undefined} />;
+          })}
         </div>
       );
     case "note":

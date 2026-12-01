@@ -6,14 +6,15 @@ import { usePrefersReducedMotion } from "@/lib/use-prefers-reduced-motion";
 import { cn } from "@/lib/utils";
 
 /** Image with caption. Zoom + position allow detail crops of one photo. */
-export function CaseImageFigure({ image, className, frame = "aspect-[4/3]", layoutId }: { image: CaseImage; className?: string | undefined; frame?: string; layoutId?: string }) {
+export function CaseImageFigure({ image, className, frame = "aspect-[4/3]", layoutId, natural = false }: { image: CaseImage; className?: string | undefined; frame?: string; layoutId?: string; natural?: boolean }) {
   const reduceMotion = usePrefersReducedMotion();
   return (
     <figure className={cn("relative", className)}>
       <motion.div
         {...(layoutId ? { layoutId } : {})}
         transition={{ type: "spring", duration: 0.6, bounce: 0.12 }}
-        className={cn("glass relative overflow-hidden rounded-[24px]", frame)}
+        className={cn("glass relative overflow-hidden rounded-[24px]", natural ? undefined : frame)}
+        style={natural ? { aspectRatio: `${image.width} / ${image.height}` } : undefined}
       >
         <img
           src={coverSrc(image, reduceMotion)}
