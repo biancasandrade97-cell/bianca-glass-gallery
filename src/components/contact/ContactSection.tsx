@@ -18,7 +18,7 @@ export function ContactSection() {
     <div className="relative">
       <BrandSymbol name="espiral" tone="sun" className="absolute -right-24 top-24 w-56 opacity-80 sm:w-72 lg:-right-20" />
       <BrandSymbol name="broto" tone="mint" className="absolute -left-12 bottom-24 hidden w-40 lg:block" />
-      <section aria-labelledby="contato-title" className="relative mx-auto max-w-[1400px] px-4 pb-10 pt-10 sm:px-6 lg:px-10 lg:pt-16">
+      <section aria-labelledby="contato-title" className="relative mx-auto max-w-none px-4 pb-10 pt-10 sm:px-6 lg:px-10 lg:pt-16">
         <Reveal>
           <div className="flex flex-wrap items-center justify-between gap-3 border-b border-border pb-4">
             <span className="meta text-sun">[ 03 ] Contato</span>

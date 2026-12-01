@@ -49,7 +49,7 @@ const FACTS = [
 export function AboutSection() {
   return (
     <div className="relative">
-      <section id="sobre" aria-labelledby="sobre-title" className="relative mx-auto max-w-[1400px] scroll-mt-28 px-4 pb-10 pt-20 sm:px-6 lg:px-10 lg:pb-14 lg:pt-28">
+      <section id="sobre" aria-labelledby="sobre-title" className="relative mx-auto max-w-none scroll-mt-28 px-4 pb-10 pt-20 sm:px-6 lg:px-10 lg:pb-14 lg:pt-28">
         <Reveal>
           <div className="relative overflow-hidden rounded-[32px] border border-border bg-ink shadow-lift">
             <div className="grid lg:grid-cols-12">

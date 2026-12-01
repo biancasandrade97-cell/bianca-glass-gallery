@@ -25,7 +25,7 @@ export function Header() {
     <header className={cn("fixed inset-x-0 top-0 z-40 px-3 transition-all duration-500 sm:px-5", scrolled ? "pt-2" : "pt-4")}>
       <div
         className={cn(
-          "glass mx-auto flex max-w-[1360px] items-center justify-between gap-3 rounded-full px-4 transition-all duration-500 sm:px-5",
+          "glass mx-auto flex max-w-none items-center justify-between gap-3 rounded-full px-4 transition-all duration-500 sm:px-5",
           scrolled ? "h-14 bg-card/75 shadow-lift backdrop-blur-2xl" : "h-16",
         )}
       >

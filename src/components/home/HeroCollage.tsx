@@ -94,7 +94,7 @@ export function HeroCollage() {
       onPointerMove={onPointerMove}
       onPointerLeave={() => { rawX.set(0); rawY.set(0); }}
       aria-labelledby="hero-title"
-      className="relative mx-auto max-w-[1400px] px-3 pb-16 pt-6 sm:px-4 lg:px-6 lg:pt-10"
+      className="relative mx-auto max-w-none px-3 pb-16 pt-6 sm:px-4 lg:px-6 lg:pt-10"
     >
       <motion.div
         initial={{ opacity: 0 }}

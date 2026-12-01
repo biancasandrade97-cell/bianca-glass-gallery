@@ -40,7 +40,7 @@ function CasesPage() {
 
   return (
     <div className="relative">
-      <div className="relative mx-auto max-w-[1400px] px-4 pb-10 pt-10 sm:px-6 lg:px-10 lg:pt-16">
+      <div className="relative mx-auto max-w-none px-4 pb-10 pt-10 sm:px-6 lg:px-10 lg:pt-16">
         <Reveal>
           <div className="flex flex-wrap items-center justify-between gap-3 pb-4">
             <span className="meta text-sun">[ 02 ] Cases</span>

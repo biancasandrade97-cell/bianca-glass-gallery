@@ -12,7 +12,7 @@ export function Footer() {
       <BrandSymbol name="espiral" tone="sun" className="absolute -right-10 -top-14 w-36 opacity-70 sm:w-44" />
       <BrandSymbol name="ziguezague" tone="bubblegum" className="absolute -bottom-10 right-[34%] hidden w-36 opacity-50 md:block" />
       <BrandSymbol name="broto" tone="mint" className="absolute -top-8 left-[42%] hidden w-28 opacity-60 lg:block" />
-      <div className="relative mx-auto flex max-w-[1400px] flex-col gap-10 px-4 py-14 sm:px-6 md:flex-row md:items-end md:justify-between lg:px-10">
+      <div className="relative mx-auto flex max-w-none flex-col gap-10 px-4 py-14 sm:px-6 md:flex-row md:items-end md:justify-between lg:px-10">
         <div>
           <img src={logoBranco.url} alt={site.brand} width={600} height={268} loading="lazy" className="h-20 w-auto sm:h-24" />
           <p className="meta mt-5 text-muted-foreground">

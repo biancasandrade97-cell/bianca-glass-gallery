@@ -18,7 +18,7 @@ export function FeaturedProjects() {
     <div className="relative">
       <BrandSymbol name="serpente" tone="electric" className="absolute -right-8 top-2 hidden w-40 md:block" />
       <BrandSymbol name="folhagem" tone="mint" className="absolute -left-14 -bottom-6 hidden w-44 lg:block" />
-      <section aria-labelledby="destaques-title" className="relative mx-auto max-w-[1400px] px-4 py-20 sm:px-6 lg:px-10">
+      <section aria-labelledby="destaques-title" className="relative mx-auto max-w-none px-4 py-20 sm:px-6 lg:px-10">
         <Reveal>
           <div className="mb-12 flex flex-col gap-6 lg:flex-row lg:items-end lg:justify-between">
             <SectionHeading number="02" kicker="CASES" id="destaques-title" title="Projetos em destaque" className="flex-1" />
