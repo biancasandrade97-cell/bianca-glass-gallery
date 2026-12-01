@@ -481,9 +481,9 @@ const TORRESMOFEST: Project = {
   categories: ["design-grafico", "branding"],
   thumbnail: {
     src: tofCapa,
-    width: 955,
-    height: 718,
-    alt: "Torresmo pururuca em close, com a espiral laranja da identidade TorresmoFest",
+    width: 2513,
+    height: 1495,
+    alt: "Logo TorresmoFest sobre fundo escuro, com torresmo, chope e limão em destaque",
   },
   hero: TOF_BOARD(tofHero, 1920, 718, "Abertura do case: logo TorresmoFest, título \"O festival do torresmo que reúne pessoas\" e torresmo em close"),
   featured: true,
