@@ -15,7 +15,7 @@ export const site = {
   /** Selo do hero. Deixe vazio para escondê-lo. */
   availability: "Disponível para projetos freelance e CLT · remoto ou híbrido",
   /** Link do currículo em PDF (ex.: "/cv/bianca-andrade-cv.pdf" dentro de public/). Vazio mostra um placeholder. */
-  cvUrl: "",
+  cvUrl: "/cv/Bianca_Andrade_Curriculo_2026.pdf",
   socials: [
     { label: "LinkedIn", href: "https://www.linkedin.com/in/biandrade/", icon: "linkedin" },
     { label: "WhatsApp", href: "https://wa.me/5511952855624", icon: "whatsapp" },
