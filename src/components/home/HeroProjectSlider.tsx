@@ -67,7 +67,7 @@ export function HeroProjectSlider() {
             transition={{ duration: reduceMotion ? 0.2 : 0.8, ease: [0.2, 0.8, 0.2, 1] }}
           />
         </span>
-        <span className="min-w-0" aria-live="polite">
+        <span className="min-w-[7rem] flex-1" aria-live="polite">
           <span className="flex items-center gap-2">
             {project.categories[0] && (
               <span className="meta truncate rounded-full bg-sun px-2 py-0.5 !text-[0.6rem] text-on-accent">
@@ -85,9 +85,9 @@ export function HeroProjectSlider() {
       </button>
 
       <div className="flex flex-none items-center gap-2 sm:gap-3">
-        <span className="meta hidden tabular-nums sm:inline">{pad(index + 1)}</span>
+        <span className="meta hidden tabular-nums sm:inline lg:hidden xl:inline">{pad(index + 1)}</span>
         <span
-          className="relative hidden h-0.5 w-16 overflow-hidden rounded-full bg-border sm:block"
+          className="relative hidden h-0.5 w-16 overflow-hidden rounded-full bg-border sm:block lg:hidden xl:block"
           aria-hidden
         >
           <motion.span
@@ -98,7 +98,7 @@ export function HeroProjectSlider() {
             transition={{ duration: autoplay ? SLIDE_MS / 1000 : 0, ease: "linear" }}
           />
         </span>
-        <span className="meta hidden tabular-nums text-muted-foreground sm:inline">
+        <span className="meta hidden tabular-nums text-muted-foreground sm:inline lg:hidden xl:inline">
           {pad(total)}
         </span>
         <button
