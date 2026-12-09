@@ -25,23 +25,33 @@ function Field({
 const visible = (items: CareerItem[]) =>
   SHOW_PLACEHOLDERS ? items : items.filter((item) => item.org);
 
-function Row({ item, wide }: { item: CareerItem; wide?: boolean }) {
+/** Linha editorial: ano numa coluna estreita, empresa em destaque, cargo em tom suave. */
+function Row({ item, compact }: { item: CareerItem; compact?: boolean }) {
   return (
     <li
       className={cn(
-        "grid gap-1 border-b border-border py-5 last:border-b-0",
-        wide && "sm:grid-cols-[140px_1fr] sm:gap-6",
+        "grid grid-cols-[96px_1fr] gap-4 border-t border-border py-5 sm:gap-8",
+        compact ? "sm:grid-cols-[110px_1fr]" : "sm:grid-cols-[150px_1fr] sm:py-6",
       )}
     >
-      {wide && (
-        <Field value={item.period} placeholder="ano" className="meta pt-2 text-muted-foreground" />
-      )}
-      <div>
-        <Field value={item.org} placeholder="empresa" className="block font-display text-3xl" />
+      <Field
+        value={item.period}
+        placeholder="ano"
+        className="pt-1 text-sm font-light tabular-nums text-muted-foreground sm:text-base"
+      />
+      <div className="min-w-0">
+        <Field
+          value={item.org}
+          placeholder="empresa"
+          className={cn(
+            "block font-medium leading-tight text-foreground",
+            compact ? "text-xl" : "text-xl sm:text-[1.65rem]",
+          )}
+        />
         <Field
           value={item.role}
           placeholder="cargo"
-          className="mt-1.5 block text-[0.95rem] text-muted-foreground"
+          className="mt-1.5 block text-[0.95rem] font-light text-muted-foreground sm:text-base"
         />
       </div>
     </li>
@@ -65,26 +75,26 @@ export function CareerSection() {
             number="03"
             kicker="TRAJETÓRIA"
             id="trajetoria-title"
-            title="Experiência & formação"
+            title="Trajetória & formação"
             className="mb-10"
           />
-          <div className="glass grid gap-12 rounded-[32px] p-7 sm:p-10 lg:grid-cols-[1.15fr_0.85fr] lg:gap-16 lg:p-14">
+          <div className="glass grid gap-14 rounded-[32px] p-7 sm:p-10 lg:grid-cols-[1.35fr_0.65fr] lg:gap-16 lg:p-14">
             <div>
-              <p className="meta mb-2 text-sun">Experiência</p>
-              <ul>
+              <p className="meta mb-5 text-sun">Trajetória</p>
+              <ul className="border-b border-border">
                 {visible(EXPERIENCE).map((item, i) => (
-                  <Row key={i} item={item} wide />
-                ))}
-              </ul>
-            </div>
-            <div className="flex flex-col">
-              <p className="meta mb-2 text-electric">Formação</p>
-              <ul>
-                {visible(EDUCATION).map((item, i) => (
                   <Row key={i} item={item} />
                 ))}
               </ul>
-              <dl className="mt-auto flex gap-10 pt-10">
+            </div>
+            <div className="flex flex-col lg:sticky lg:top-28 lg:self-start">
+              <p className="meta mb-5 text-electric">Formação</p>
+              <ul className="border-b border-border">
+                {visible(EDUCATION).map((item, i) => (
+                  <Row key={i} item={item} compact />
+                ))}
+              </ul>
+              <dl className="flex gap-10 pt-10">
                 {CAREER_FACTS.map((fact, i) => (
                   <div key={fact.label}>
                     <dd
