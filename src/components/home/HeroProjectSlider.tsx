@@ -1,6 +1,6 @@
 import { useEffect, useState } from "react";
 import { ArrowLeft, ArrowRight } from "lucide-react";
-import { AnimatePresence, motion } from "framer-motion";
+import { motion } from "framer-motion";
 
 import { FEATURED_PROJECTS } from "@/data/projects";
 import { categoryLabel } from "@/data/categories";
@@ -57,18 +57,15 @@ export function HeroProjectSlider() {
         className="group flex min-w-0 flex-1 cursor-pointer items-center gap-3 text-left sm:gap-4"
       >
         <span className="relative block h-16 w-20 flex-none overflow-hidden rounded-2xl sm:h-[72px] sm:w-24">
-          <AnimatePresence initial={false} mode="popLayout">
-            <motion.img
-              key={project.id}
-              src={thumb}
-              alt=""
-              className="absolute inset-0 h-full w-full object-cover transition-transform duration-700 group-hover:scale-105"
-              initial={reduceMotion ? { opacity: 0 } : { opacity: 0, scale: 1.08 }}
-              animate={{ opacity: 1, scale: 1 }}
-              exit={{ opacity: 0 }}
-              transition={{ duration: reduceMotion ? 0.2 : 0.8, ease: [0.2, 0.8, 0.2, 1] }}
-            />
-          </AnimatePresence>
+          <motion.img
+            key={project.id}
+            src={thumb}
+            alt=""
+            className="absolute inset-0 h-full w-full object-cover transition-transform duration-700 group-hover:scale-105"
+            initial={reduceMotion ? { opacity: 0 } : { opacity: 0, scale: 1.08 }}
+            animate={{ opacity: 1, scale: 1 }}
+            transition={{ duration: reduceMotion ? 0.2 : 0.8, ease: [0.2, 0.8, 0.2, 1] }}
+          />
         </span>
         <span className="min-w-0" aria-live="polite">
           <span className="flex items-center gap-2">
@@ -82,7 +79,7 @@ export function HeroProjectSlider() {
             </span>
           </span>
           <span className="mt-1.5 block truncate font-display text-2xl transition-colors group-hover:text-sun">
-            {project.title}
+            {project.title.split(" — ")[0]}
           </span>
         </span>
       </button>
