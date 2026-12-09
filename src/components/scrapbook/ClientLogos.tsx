@@ -3,7 +3,7 @@ import logoBoticario from "@/assets/brands/logo-grupo-boticario-branco.png.asset
 import logoIfood from "@/assets/brands/logo-ifood-branco.png.asset.json";
 import logoHeineken from "@/assets/brands/logo-heineken-branco.png.asset.json";
 import logoBmg from "@/assets/brands/logo-banco-bmg-branco.png.asset.json";
-import logoMercadoPago from "@/assets/brands/logo-mercado-pago-branco.png.asset.json";
+import logoMercadoPago from "@/assets/brands/logo-mercado-pago-branco-v2.png.asset.json";
 import logoSamsung from "@/assets/brands/logo-samsung-branco.png.asset.json";
 import logoSantander from "@/assets/brands/logo-santander-branco.png.asset.json";
 import logoV4Company from "@/assets/brands/logo-v4-company-branco.png.asset.json";

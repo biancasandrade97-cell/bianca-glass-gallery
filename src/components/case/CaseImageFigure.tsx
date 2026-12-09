@@ -14,7 +14,7 @@ export function CaseImageFigure({ image, className, frame = "aspect-[4/3]", layo
         {...(layoutId ? { layoutId } : {})}
         transition={{ type: "spring", duration: 0.6, bounce: 0.12 }}
         className={cn("glass relative overflow-hidden rounded-[24px]", natural ? undefined : frame)}
-        style={natural ? { aspectRatio: `${image.width} / ${image.height}` } : undefined}
+        {...(natural ? { style: { aspectRatio: `${image.width} / ${image.height}` } } : {})}
       >
         <img
           src={coverSrc(image, reduceMotion)}

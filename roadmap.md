@@ -51,3 +51,8 @@
 
 - [x] Destacar 5 projetos reais na home, com Dueto entre eles
 - [x] Conferir faixa de miniaturas do hero, mosaico, numeração e abertura de Dueto em desktop e celular
+
+# Troca do logo do Mercado Pago
+
+- [x] Enviar a imagem branca enviada por Bianca e substituir o logo atual na faixa de marcas
+- [x] Corrigir o erro de build do modal de cases (prop de estilo opcional)
