@@ -73,14 +73,14 @@ export function CareerSection() {
         <Reveal>
           <SectionHeading
             number="03"
-            kicker="TRAJETÓRIA"
+            kicker="CARREIRA"
             id="trajetoria-title"
             title="Trajetória & formação"
             className="mb-10"
           />
           <div className="glass grid gap-14 rounded-[32px] p-7 sm:p-10 lg:grid-cols-[1.35fr_0.65fr] lg:gap-16 lg:p-14">
             <div>
-              <p className="meta mb-5 text-sun">Trajetória</p>
+              <p className="meta mb-5 text-sun">Onde atuei</p>
               <ul className="border-b border-border">
                 {visible(EXPERIENCE).map((item, i) => (
                   <Row key={i} item={item} />
@@ -88,7 +88,7 @@ export function CareerSection() {
               </ul>
             </div>
             <div className="flex flex-col lg:sticky lg:top-28 lg:self-start">
-              <p className="meta mb-5 text-electric">Formação</p>
+              <p className="meta mb-5 text-electric">Onde estudei</p>
               <ul className="border-b border-border">
                 {visible(EDUCATION).map((item, i) => (
                   <Row key={i} item={item} compact />
