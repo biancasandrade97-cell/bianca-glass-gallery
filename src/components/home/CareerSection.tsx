@@ -30,14 +30,14 @@ function Row({ item, compact }: { item: CareerItem; compact?: boolean }) {
   return (
     <li
       className={cn(
-        "grid grid-cols-[96px_1fr] gap-4 border-t border-border py-5 sm:gap-8",
-        compact ? "sm:grid-cols-[110px_1fr]" : "sm:grid-cols-[150px_1fr] sm:py-6",
+        "grid grid-cols-[88px_1fr] items-baseline gap-4 border-t border-border py-3 sm:gap-6",
+        compact ? "sm:grid-cols-[100px_1fr]" : "sm:grid-cols-[120px_1fr] sm:py-3.5",
       )}
     >
       <Field
         value={item.period}
         placeholder="ano"
-        className="pt-1 text-sm font-light tabular-nums text-muted-foreground sm:text-base"
+        className="text-sm font-light tabular-nums text-muted-foreground"
       />
       <div className="min-w-0">
         <Field
@@ -45,13 +45,13 @@ function Row({ item, compact }: { item: CareerItem; compact?: boolean }) {
           placeholder="empresa"
           className={cn(
             "block font-medium leading-tight text-foreground",
-            compact ? "text-xl" : "text-xl sm:text-[1.65rem]",
+            compact ? "text-lg" : "text-lg sm:text-xl",
           )}
         />
         <Field
           value={item.role}
           placeholder="cargo"
-          className="mt-1.5 block text-[0.95rem] font-light text-muted-foreground sm:text-base"
+          className="mt-0.5 block text-sm font-light text-muted-foreground"
         />
       </div>
     </li>
@@ -68,7 +68,7 @@ export function CareerSection() {
       />
       <section
         aria-labelledby="trajetoria-title"
-        className="relative mx-auto max-w-none px-4 py-16 sm:px-6 lg:px-10 lg:py-20"
+        className="relative mx-auto max-w-none px-4 py-12 sm:px-6 lg:px-10 lg:py-14"
       >
         <Reveal>
           <SectionHeading
@@ -76,11 +76,11 @@ export function CareerSection() {
             kicker="CARREIRA"
             id="trajetoria-title"
             title="Trajetória & formação"
-            className="mb-10"
+            className="mb-8"
           />
-          <div className="glass grid gap-14 rounded-[32px] p-7 sm:p-10 lg:grid-cols-[1.35fr_0.65fr] lg:gap-16 lg:p-14">
+          <div className="glass grid gap-10 rounded-[32px] p-6 sm:p-8 lg:grid-cols-[1.35fr_0.65fr] lg:gap-14 lg:p-10">
             <div>
-              <p className="meta mb-5 text-sun">Onde atuei</p>
+              <p className="meta mb-3 text-sun">Onde atuei</p>
               <ul className="border-b border-border">
                 {visible(EXPERIENCE).map((item, i) => (
                   <Row key={i} item={item} />
@@ -88,18 +88,18 @@ export function CareerSection() {
               </ul>
             </div>
             <div className="flex flex-col lg:sticky lg:top-28 lg:self-start">
-              <p className="meta mb-5 text-electric">Onde estudei</p>
+              <p className="meta mb-3 text-electric">Onde estudei</p>
               <ul className="border-b border-border">
                 {visible(EDUCATION).map((item, i) => (
                   <Row key={i} item={item} compact />
                 ))}
               </ul>
-              <dl className="flex gap-10 pt-10">
+              <dl className="flex gap-10 pt-8">
                 {CAREER_FACTS.map((fact, i) => (
                   <div key={fact.label}>
                     <dd
                       className={cn(
-                        "font-display text-6xl",
+                        "font-display text-5xl",
                         i === 0 ? "text-sun" : "text-electric",
                       )}
                     >
