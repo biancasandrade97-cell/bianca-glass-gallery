@@ -23,23 +23,26 @@ import showreelDemo from "@/assets/demo/showreel-demo.mp4.asset.json";
 import showreelDemoPoster from "@/assets/demo/showreel-demo-poster.jpg.asset.json";
 import seloVinilCover from "@/assets/demo/selo-vinil-cover.gif.asset.json";
 import seloVinilPoster from "@/assets/demo/selo-vinil-cover-poster.jpg.asset.json";
-import duetoCover from "@/assets/projects/dueto/01-capa.png.asset.json";
-import duetoAberturaGif from "@/assets/projects/dueto/dueto-abertura.gif.asset.json";
+import duetoCapaGif from "@/assets/projects/dueto/dueto-capa.gif";
+import duetoCapaPoster from "@/assets/projects/dueto/dueto-capa-poster.webp";
 import duetoLogo from "@/assets/projects/dueto/03-conceito-01.png.asset.json";
-import duetoNapkins from "@/assets/projects/dueto/03-conceito-02.png.asset.json";
-import duetoSpoons from "@/assets/projects/dueto/03-conceito-03.png.asset.json";
 import duetoStudy1 from "@/assets/projects/dueto/04-estudo-01.png.asset.json";
 import duetoStudy2 from "@/assets/projects/dueto/04-estudo-02.png.asset.json";
 import duetoStudy3 from "@/assets/projects/dueto/04-estudo-03.png.asset.json";
 import duetoStudy4 from "@/assets/projects/dueto/04-estudo-04.png.asset.json";
-import duetoApplication1 from "@/assets/projects/dueto/05-aplicacao-01.png.asset.json";
-import duetoApplication2 from "@/assets/projects/dueto/05-aplicacao-02.png.asset.json";
-import duetoApplication3 from "@/assets/projects/dueto/05-aplicacao-03.png.asset.json";
-import duetoApplication4 from "@/assets/projects/dueto/05-aplicacao-04.png.asset.json";
-import duetoApplication5 from "@/assets/projects/dueto/05-aplicacao-05.png.asset.json";
-import duetoApplication6 from "@/assets/projects/dueto/05-aplicacao-06.png.asset.json";
-import duetoApplication7 from "@/assets/projects/dueto/05-aplicacao-07.png.asset.json";
-import duetoApplication8 from "@/assets/projects/dueto/05-aplicacao-08.png.asset.json";
+import duetoFachadaExterna from "@/assets/projects/dueto/01-fachada-externa.webp";
+import duetoFachadaInterna from "@/assets/projects/dueto/02-fachada-interna.webp";
+import duetoEmbalagens from "@/assets/projects/dueto/03-embalagens.webp";
+import duetoColheres from "@/assets/projects/dueto/04-colheres.webp";
+import duetoGuardanapo from "@/assets/projects/dueto/05-guardanapo.webp";
+import duetoCamisetaFrente from "@/assets/projects/dueto/06-camiseta-frente.webp";
+import duetoCamisetaVerso from "@/assets/projects/dueto/07-camiseta-verso.webp";
+import duetoAvental from "@/assets/projects/dueto/08-avental.webp";
+import duetoFachada from "@/assets/projects/dueto/09-fachada.webp";
+import duetoKitMarca from "@/assets/projects/dueto/10-kit-marca.webp";
+import duetoDelivery from "@/assets/projects/dueto/11-embalagens-delivery.webp";
+import duetoVitrine from "@/assets/projects/dueto/12-vitrine.webp";
+import duetoPotes from "@/assets/projects/dueto/13-potes.webp";
 
 import tofCapa from "@/assets/projects/torresmofest/00-capa.webp";
 import tofHero from "@/assets/projects/torresmofest/01-hero.webp";
@@ -381,8 +384,8 @@ function buildProject(seed: Seed): Project {
   };
 }
 
-function duetoImage(asset: { url: string }, width: number, height: number, alt: string): CaseImage {
-  return { src: asset.url, width, height, alt, fit: "contain" };
+function duetoImage(asset: string | { url: string }, width: number, height: number, alt: string): CaseImage {
+  return { src: typeof asset === "string" ? asset : asset.url, width, height, alt, fit: "contain" };
 }
 
 const DUETO: Project = {
@@ -392,13 +395,13 @@ const DUETO: Project = {
   year: 2026,
   categories: ["design-grafico"],
   thumbnail: {
-    src: duetoAberturaGif.url,
-    width: 640,
-    height: 360,
-    alt: "Identidade Dueto aplicada em embalagens, uniforme e utensílios em terracota, oliva e linho",
+    src: duetoCapaGif,
+    width: 720,
+    height: 405,
+    alt: "Identidade Dueto aplicada em guardanapos, camiseta e utensílios em terracota, oliva e linho",
     fit: "contain",
     animated: true,
-    poster: duetoCover.url,
+    poster: duetoCapaPoster,
   },
   featured: true,
   demo: false,
@@ -421,8 +424,8 @@ const DUETO: Project = {
         { type: "text", title: "Ideia central", body: "Gostoso e faz bem, na mesma colherada. Um dueto é feito de duas vozes que soam melhor juntas: o prazer e o cuidado, sem que uma cale a outra. A essência da marca é \"Tudo fica melhor junto\"." },
         { type: "text", title: "Estratégia & direção visual", body: "Um visual calmo, minimalista e caloroso, em que o humor da marca fica nas palavras e não no visual. A paleta usa cores de terra e papel: Linho #EDE3D1, Casca #3B2A26, Areia #D8C3A0, Terracota #B5583B e Oliva #6E7448. Terracota e oliva formam o par principal, uma tradução do nome em cor. O logotipo vem acompanhado de uma tipografia sem serifa, legível para informação, rótulo e QR code." },
         { type: "image", size: "full", image: duetoImage(duetoLogo, 3000, 1600, "Logotipo Dueto sobre fundo linho") },
-        { type: "image", size: "full", image: duetoImage(duetoNapkins, 1582, 941, "Logotipo e tipografia de apoio aplicados em guardanapos Dueto") },
-        { type: "image", size: "full", image: duetoImage(duetoSpoons, 1672, 941, "Logotipo Dueto gravado em colheres") },
+        { type: "image", size: "full", image: duetoImage(duetoGuardanapo, 1536, 864, "Logotipo e tipografia de apoio aplicados em guardanapos Dueto") },
+        { type: "image", size: "full", image: duetoImage(duetoColheres, 1536, 864, "Logotipo Dueto gravado em colheres") },
       ],
     },
     {
@@ -440,14 +443,17 @@ const DUETO: Project = {
     {
       id: "dueto-aplicacoes", kind: "aplicacoes", title: "Aplicações",
       blocks: [
-        { type: "image", size: "full", image: duetoImage(duetoApplication1, 1672, 941, "Fachada sofisticada da gelateria Dueto") },
-        { type: "image", size: "full", image: duetoImage(duetoApplication2, 1670, 941, "Fachada Dueto com sorvetes saudáveis") },
-        { type: "image", size: "full", image: duetoImage(duetoApplication3, 1582, 941, "Embalagens Dueto em terracota e oliva") },
-        { type: "image", size: "full", image: duetoImage(duetoApplication4, 1672, 941, "Mockup premium de gelato Dueto") },
-        { type: "image", size: "full", image: duetoImage(duetoApplication5, 1672, 941, "Gelato premium Dueto em paleta terrosa") },
-        { type: "image", size: "full", image: duetoImage(duetoApplication6, 1671, 941, "Mockup da gelateria Dueto com sorvetes saudáveis") },
-        { type: "image", size: "full", image: duetoImage(duetoApplication7, 1672, 941, "Aplicação do logotipo Dueto em camiseta") },
-        { type: "image", size: "full", image: duetoImage(duetoApplication8, 1672, 941, "Aplicação da identidade Dueto em avental") },
+        { type: "image", size: "full", image: duetoImage(duetoFachadaExterna, 1304, 673, "Fachada externa da gelateria Dueto em terracota e oliva, com toldo e vitrine de gelatos") },
+        { type: "image", size: "full", image: duetoImage(duetoFachadaInterna, 1536, 864, "Interior da Dueto com o logotipo na parede oliva e balcão de gelatos em terracota") },
+        { type: "image", size: "full", image: duetoImage(duetoEmbalagens, 1536, 864, "Potes e sacola Dueto em terracota, oliva e linho ao lado de bolas de gelato") },
+        { type: "image", size: "full", image: duetoImage(duetoCamisetaFrente, 1536, 864, "Camiseta Dueto em linho com o logotipo no peito") },
+        { type: "image", size: "full", image: duetoImage(duetoCamisetaVerso, 1536, 864, "Camiseta Dueto em terracota com o logotipo nas costas") },
+        { type: "image", size: "full", image: duetoImage(duetoAvental, 1536, 864, "Avental oliva com o logotipo Dueto") },
+        { type: "image", size: "full", image: duetoImage(duetoFachada, 1536, 864, "Fachada da Dueto com toldo listrado, letreiro e mesas na calçada") },
+        { type: "image", size: "full", image: duetoImage(duetoKitMarca, 1536, 864, "Kit da marca Dueto com camiseta, avental, potes, guardanapo e colher") },
+        { type: "image", size: "full", image: duetoImage(duetoDelivery, 1536, 864, "Embalagens de delivery Dueto: sacola, potes, caixa e talheres de madeira") },
+        { type: "image", size: "full", image: duetoImage(duetoVitrine, 1536, 864, "Vitrine da Dueto com o logotipo e a assinatura É bom e faz bem") },
+        { type: "image", size: "full", image: duetoImage(duetoPotes, 1536, 864, "Potes Dueto em terracota, oliva e linho com colher de madeira") },
         { type: "text", body: "Cenas de aplicação geradas e compostas com IA." },
       ],
     },

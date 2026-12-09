@@ -35,20 +35,20 @@ describe("portfolio rules", () => {
     expect(PROJECTS.some((project) => project.id === "cafe-ruido")).toBe(false);
   });
 
-  it("keeps Dueto applications 01 through 08 in order without repeating the concept images", () => {
+  it("keeps the 11 updated Dueto applications in order without repeating the concept images", () => {
     const dueto = PROJECTS.find((project) => project.id === "dueto");
     expect(dueto).toBeDefined();
     const applications = dueto?.sections.find((section) => section.kind === "aplicacoes");
     const images = applications?.blocks.flatMap((block) => block.type === "image" ? [block.image] : []) ?? [];
-    expect(images).toHaveLength(8);
-    expect(images.map((image) => image.src.split("/").at(-1))).toEqual(
-      Array.from({ length: 8 }, (_, i) => `dueto-05-aplicacao-${String(i + 1).padStart(2, "0")}.png`),
+    expect(images).toHaveLength(11);
+    expect(images.map((image) => image.src.split("/").at(-1)?.slice(0, 2))).toEqual(
+      ["01", "02", "03", "06", "07", "08", "09", "10", "11", "12", "13"],
     );
     const allImages = dueto?.sections.flatMap((section) => section.blocks.flatMap((block) =>
       block.type === "image" ? [block.image] : block.type === "pair" ? block.images : []
     )) ?? [];
-    expect(allImages).toHaveLength(15);
-    expect(new Set(allImages.map((image) => image.src)).size).toBe(15);
+    expect(allImages).toHaveLength(18);
+    expect(new Set(allImages.map((image) => image.src)).size).toBe(18);
     expect(allImages.every((image) => image.fit === "contain")).toBe(true);
   });
 
@@ -126,7 +126,7 @@ describe("portfolio rules", () => {
     expect(animated.map((p) => p.id)).not.toContain("selo-vinil");
     for (const project of animated) {
       expect(project.thumbnail.src).toMatch(/\.gif$/);
-      expect(project.thumbnail.poster).toMatch(/^\/__l5e\/assets-v1\//);
+      expect(project.thumbnail.poster).toMatch(/\.(webp|jpg)$|^\/__l5e\/assets-v1\//);
       expect(project.thumbnail.poster).not.toBe(project.thumbnail.src);
       expect(coverSrc(project.thumbnail, true)).toBe(project.thumbnail.poster);
       expect(coverSrc(project.thumbnail, false)).toBe(project.thumbnail.src);
