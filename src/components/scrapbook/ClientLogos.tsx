@@ -1,9 +1,9 @@
 import logoDasa from "@/assets/brands/logo-dasa-branco.png.asset.json";
-import logoBoticario from "@/assets/brands/logo-grupo-boticario-branco.png.asset.json";
+import logoBoticario from "@/assets/brands/logo-grupo-boticario-branco-v2.png";
 import logoIfood from "@/assets/brands/logo-ifood-branco.png.asset.json";
 import logoHeineken from "@/assets/brands/logo-heineken-branco.png.asset.json";
 import logoBmg from "@/assets/brands/logo-banco-bmg-branco.png.asset.json";
-import logoMercadoPago from "@/assets/brands/logo-mercado-pago-branco-v2.png.asset.json";
+import logoMercadoPago from "@/assets/brands/logo-mercado-pago-branco-v3.png";
 import logoSamsung from "@/assets/brands/logo-samsung-branco.png.asset.json";
 import logoSantander from "@/assets/brands/logo-santander-branco.png.asset.json";
 import logoV4Company from "@/assets/brands/logo-v4-company-branco.png.asset.json";
@@ -24,8 +24,8 @@ export type ClientName =
   | "v4-company";
 
 const CLIENT_LOGOS: Record<ClientName, { src: string; label: string }> = {
-  "mercado-pago": { src: logoMercadoPago.url, label: "Mercado Pago" },
-  boticario: { src: logoBoticario.url, label: "Grupo Boticário" },
+  "mercado-pago": { src: logoMercadoPago, label: "Mercado Pago" },
+  boticario: { src: logoBoticario, label: "Grupo Boticário" },
   samsung: { src: logoSamsung.url, label: "Samsung" },
   ifood: { src: logoIfood.url, label: "iFood" },
   heineken: { src: logoHeineken.url, label: "Heineken" },
