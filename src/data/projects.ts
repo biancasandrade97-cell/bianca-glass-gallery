@@ -427,7 +427,7 @@ const DUETO: Project = {
     {
       id: "dueto-processo", kind: "processo", title: "Processo",
       blocks: [
-        { type: "text", title: "Exploração & desenvolvimento", body: "O projeto começou com 4 propostas de marca, 2 por designer. Fui a Designer 1 e criei a Proposta 1, com paleta definida no briefing, e a Proposta 2, com paleta livre. Cada proposta testou quatro opções de assinatura junto ao logotipo e foi aplicada em pote, copo e sacola. Depois da escolha do cliente, o logotipo foi refinado e o sistema foi desenvolvido na paleta terracota e oliva, com a assinatura \"É bom e faz bem\"." },
+        { type: "text", title: "Exploração & desenvolvimento", body: "O projeto começou com 4 propostas de marca. Criei a Proposta 1, com paleta definida no briefing. Cada proposta testou quatro opções de assinatura junto ao logotipo e foi aplicada em pote, copo e sacola. Depois da escolha do cliente, o logotipo foi refinado e o sistema foi desenvolvido na paleta terracota e oliva, com a assinatura \"É bom e faz bem\"." },
       ],
     },
     {
@@ -455,7 +455,7 @@ const DUETO: Project = {
   credits: [
     { label: "Cliente", value: "Dueto — gelato premium com proteína e sem açúcar" },
     { label: "Atuação", value: "Design de logotipo, tipografia de apoio, grafismos e aplicações" },
-    { label: "Responsabilidade", value: "Designer 1. Criou as Propostas 1 e 2 na exploração e desenvolveu o sistema da marca escolhida (logotipo, tipografia de apoio, grafismos e aplicações)." },
+    { label: "Responsabilidade", value: "Desenvolvimento do sistema da marca escolhida (logotipo, tipografia de apoio, grafismos e aplicações)." },
   ],
 };
 
