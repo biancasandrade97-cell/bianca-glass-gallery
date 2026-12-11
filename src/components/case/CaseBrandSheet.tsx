@@ -9,7 +9,20 @@ function isDark(hex: string) {
 }
 
 /** Folha de marca no estilo "ficha técnica": paleta à esquerda, tipografia à direita. */
-export function CaseBrandSheet({ palette, fonts }: { palette: BrandSwatch[]; fonts: BrandFont[] }) {
+export function CaseBrandSheet({ palette, fonts, compact = false }: { palette: BrandSwatch[]; fonts: BrandFont[]; compact?: boolean }) {
+  if (compact) return (
+    <figure className="mx-auto w-full max-w-3xl rounded-2xl border border-border px-4 py-5 sm:px-7 sm:py-6">
+      <ul className="grid grid-cols-3 gap-x-3 gap-y-4 sm:grid-cols-6 sm:gap-x-4 sm:gap-y-5">
+        {palette.map(swatch => (
+          <li key={swatch.hex} className="min-w-0">
+            <span aria-hidden className="block h-12 rounded-lg ring-1 ring-inset ring-border sm:h-14" style={{backgroundColor: swatch.hex}} />
+            <span className="mt-1.5 block text-[11px] font-medium leading-tight">{swatch.name}</span>
+            <span className="block font-mono text-[10px] leading-tight text-muted-foreground">{swatch.hex.toUpperCase()}</span>
+          </li>
+        ))}
+      </ul>
+    </figure>
+  );
   const lead = palette[0]?.hex ?? "#111111";
   const hasFonts = fonts.length > 0;
   return (
