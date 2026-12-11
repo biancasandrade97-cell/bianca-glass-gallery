@@ -478,7 +478,16 @@ const DUETO: Project = {
       id: "dueto-conceito", kind: "conceito", title: "Conceito",
       blocks: [
         { type: "text", title: "Ideia central", body: "Gostoso e faz bem, na mesma colherada. Um dueto é feito de duas vozes que soam melhor juntas: o prazer e o cuidado, sem que uma cale a outra. A essência da marca é \"Tudo fica melhor junto\"." },
-        { type: "text", title: "Estratégia & direção visual", body: "Um visual calmo, minimalista e caloroso, em que o humor da marca fica nas palavras e não no visual. A paleta usa cores de terra e papel: Linho #EDE3D1, Casca #3B2A26, Areia #D8C3A0, Terracota #B5583B e Oliva #6E7448. Terracota e oliva formam o par principal, uma tradução do nome em cor. O logotipo vem acompanhado de uma tipografia sem serifa, legível para informação, rótulo e QR code." },
+        { type: "text", title: "Estratégia & direção visual", body: "Um visual calmo, minimalista e caloroso, em que o humor da marca fica nas palavras e não no visual. Terracota e oliva formam o par principal, uma tradução do nome em cor." },
+        { type: "brand",
+          palette: [
+            { name: "Linho", hex: "#EDE3D1" },
+            { name: "Casca", hex: "#3B2A26" },
+            { name: "Areia", hex: "#D8C3A0" },
+            { name: "Terracota", hex: "#B5583B" },
+            { name: "Oliva", hex: "#6E7448" },
+          ],
+          fonts: [] },
         { type: "image", size: "full", image: { ...duetoImage(duetoCapaGif, 720, 405, "Identidade Dueto aplicada em guardanapos, camiseta e utensílios em terracota, oliva e linho"), animated: true, poster: duetoCapaPoster } },
         { type: "image", size: "full", image: duetoImage(duetoGuardanapo, 1536, 864, "Logotipo e tipografia de apoio aplicados em guardanapos Dueto") },
         { type: "image", size: "full", image: duetoImage(duetoColheres, 1536, 864, "Logotipo Dueto gravado em colheres") },
