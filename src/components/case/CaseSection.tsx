@@ -1,4 +1,5 @@
 import type { ReactNode } from "react";
+import coolveticaUrl from "@/assets/projects/anduno/Coolvetica Rg.otf?url";
 
 import type { CaseBlock } from "@/data/types";
 import { cn } from "@/lib/utils";
@@ -101,7 +102,23 @@ export function CaseBlockView({ block, index }: { block: CaseBlock; index: numbe
         </div>
       );
     case "anduno-specimens":
-      return <div className="grid gap-4 sm:grid-cols-2">{block.fonts.map(font => <div key={font.name} className="glass rounded-3xl border border-border p-6 sm:p-8"><p className="meta text-muted-foreground">{font.role}</p><p className="mt-5 break-words text-4xl font-bold sm:text-5xl" style={{fontFamily: font.name === "Coolvetica" ? "Coolvetica, Arial, sans-serif" : "\"TAN Tangkiwood Display\", Impact, sans-serif"}}>{font.sample}</p><p className="mt-6 text-sm font-medium">{font.name}</p><p className="mt-2 break-all text-sm text-muted-foreground">ABCDEFGHIJKLMNOPQRSTUVWXYZ<br/>abcdefghijklmnopqrstuvwxyz<br/>0123456789</p></div>)}</div>;
+      return (
+        <div className="grid gap-4 sm:grid-cols-2">
+          <style>{`@font-face { font-family: "Anduno Coolvetica"; src: url("${coolveticaUrl}") format("opentype"); font-style: normal; font-weight: 400; font-display: swap; }`}</style>
+          {block.fonts.map(font => {
+            const primary = font.name === "Coolvetica";
+            const family = primary ? '"Anduno Coolvetica", Arial, sans-serif' : '"TAN Tangkiwood Display", Impact, sans-serif';
+            return (
+              <div key={font.name} className="glass rounded-3xl border border-border p-6 sm:p-8">
+                <p className="meta text-muted-foreground">{font.role}</p>
+                <p className="mt-5 break-words text-4xl sm:text-5xl" style={{fontFamily: family, fontWeight: primary ? 400 : 700, fontSynthesis: primary ? "none" : undefined}}>{font.sample}</p>
+                <p className="mt-6 text-sm font-medium">{font.name}{primary ? " Regular" : ""}</p>
+                <p className="mt-2 break-all text-sm text-muted-foreground" style={{fontFamily: family, fontWeight: 400, fontSynthesis: primary ? "none" : undefined}}>ABCDEFGHIJKLMNOPQRSTUVWXYZ<br/>abcdefghijklmnopqrstuvwxyz<br/>0123456789</p>
+              </div>
+            );
+          })}
+        </div>
+      );
     case "icon-grid":
       return <div className="grid grid-cols-3 gap-3 sm:grid-cols-6">{block.items.map(item => <div key={item.label} className="min-w-0"><div className="grid aspect-square place-items-center overflow-hidden rounded-2xl bg-[#fdfdfd] ring-1 ring-inset ring-border"><svg role="img" aria-label={item.label} viewBox={`${item.x} ${item.y} ${item.w} ${item.h}`} className="h-[84%] w-[84%]"><image href={block.src} width="960" height="540" /></svg></div><span className="meta mt-2 block text-center text-muted-foreground">{item.label}</span></div>)}</div>;
     case "brand":
