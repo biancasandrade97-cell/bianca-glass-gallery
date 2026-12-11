@@ -105,7 +105,7 @@ export function CaseBlockView({ block, index }: { block: CaseBlock; index: numbe
     case "icon-grid":
       return <div className="grid grid-cols-3 gap-3 sm:grid-cols-6">{block.items.map(item => <div key={item.label} className="min-w-0"><div className="grid aspect-square place-items-center overflow-hidden rounded-2xl bg-[#fdfdfd] ring-1 ring-inset ring-border"><svg role="img" aria-label={item.label} viewBox={`${item.x} ${item.y} ${item.w} ${item.h}`} className="h-[84%] w-[84%]"><image href={block.src} width="960" height="540" /></svg></div><span className="meta mt-2 block text-center text-muted-foreground">{item.label}</span></div>)}</div>;
     case "brand":
-      return <CaseBrandSheet palette={block.palette} fonts={block.fonts} />;
+      return <CaseBrandSheet palette={block.palette} fonts={block.fonts} compact={block.compact} />;
     case "social":
       return (
         <div className="grid grid-cols-2 gap-3 sm:grid-cols-3 sm:gap-4">
