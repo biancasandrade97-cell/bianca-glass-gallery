@@ -101,14 +101,8 @@ export const ESPRO: Project = {
           "title": "Avaliação de Desempenho | Impulse Up",
           "body": "Explorações de key visual para a comunicação da avaliação de desempenho. As alternativas articulam retratos, setas, formas orgânicas e diferentes hierarquias tipográficas para dar visibilidade à iniciativa."
         },
-        {
-          "type": "boards",
-          "images": [
-            ES_IMG(es2, 1920, 1080, "KV Avaliação de Desempenho com retrato masculino e formas geométricas"),
-            ES_IMG(es4, 1920, 1080, "KV Avaliação de Desempenho com retrato feminino e grafismos verdes"),
-            ES_IMG(es3, 1920, 1080, "KV Avaliação de Desempenho com retrato masculino e elementos amarelos")
-          ]
-        },
+        { "type": "image", "size": "natural", "image": ES_IMG(es2, 1920, 1080, "KV Avaliação de Desempenho com retrato masculino e formas geométricas") },
+        { "type": "boards", "images": [ES_IMG(es4, 1920, 1080, "KV Avaliação de Desempenho com retrato feminino e grafismos verdes"), ES_IMG(es3, 1920, 1080, "KV Avaliação de Desempenho com retrato masculino e elementos amarelos")] },
         {
           "type": "text",
           "title": "Gestores do Futuro",
@@ -166,6 +160,8 @@ export const ESPRO: Project = {
         },
         {
           "type": "boards",
+          "columns": 4,
+          "mockup": "feed",
           "images": [
             ES_IMG(es10, 1080, 1350, "Grupo de Diálogos, apresentação do programa"),
             ES_IMG(es11, 1080, 1350, "Grupo de Diálogos, explicação da iniciativa"),
@@ -180,6 +176,8 @@ export const ESPRO: Project = {
         },
         {
           "type": "boards",
+          "columns": 3,
+          "mockup": "feed",
           "images": [
             ES_IMG(es18, 1080, 1350, "Captação de recursos, card 1"),
             ES_IMG(es16, 1080, 1350, "Captação de recursos, card 2"),
@@ -193,6 +191,8 @@ export const ESPRO: Project = {
         },
         {
           "type": "boards",
+          "columns": 4,
+          "mockup": "story",
           "images": [
             ES_IMG(es19, 1080, 1920, "Story Jovens Embaixadores Espro"),
             ES_IMG(es12, 1080, 1920, "Peça vertical Semana da Educação e Jovens Embaixadores, primeira versão"),
@@ -207,6 +207,7 @@ export const ESPRO: Project = {
         },
         {
           "type": "boards",
+          "columns": 3,
           "images": [
             ES_IMG(es21, 600, 2237, "E-mail Espresso, versão 1"),
             ES_IMG(es23, 600, 1819, "E-mail Espresso, versão 2"),
