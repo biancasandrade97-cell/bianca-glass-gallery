@@ -25,7 +25,8 @@ import seloVinilCover from "@/assets/demo/selo-vinil-cover.gif.asset.json";
 import seloVinilPoster from "@/assets/demo/selo-vinil-cover-poster.jpg.asset.json";
 import duetoCapaGif from "@/assets/projects/dueto/dueto-capa.gif";
 import duetoCapaPoster from "@/assets/projects/dueto/dueto-capa-poster.webp";
-import duetoLogo from "@/assets/projects/dueto/03-conceito-01.png.asset.json";
+import duetoCapaVideo from "@/assets/projects/dueto/dueto-capa-video.webp";
+import duetoCapaVideoPoster from "@/assets/projects/dueto/dueto-capa-video-poster.webp";
 import duetoFachadaExterna from "@/assets/projects/dueto/01-fachada-externa.webp";
 import duetoFachadaInterna from "@/assets/projects/dueto/02-fachada-interna.webp";
 import duetoEmbalagens from "@/assets/projects/dueto/03-embalagens.webp";
@@ -443,13 +444,13 @@ const DUETO: Project = {
   year: 2026,
   categories: ["design-grafico"],
   thumbnail: {
-    src: duetoCapaGif,
-    width: 720,
-    height: 405,
-    alt: "Identidade Dueto aplicada em guardanapos, camiseta e utensílios em terracota, oliva e linho",
+    src: duetoCapaVideo,
+    width: 700,
+    height: 394,
+    alt: "Logotipo Dueto em linho sobre casquinha de gelato de pistache, chocolate e creme em fundo terracota",
     fit: "contain",
     animated: true,
-    poster: duetoCapaPoster,
+    poster: duetoCapaVideoPoster,
   },
   featured: true,
   demo: false,
@@ -471,7 +472,7 @@ const DUETO: Project = {
       blocks: [
         { type: "text", title: "Ideia central", body: "Gostoso e faz bem, na mesma colherada. Um dueto é feito de duas vozes que soam melhor juntas: o prazer e o cuidado, sem que uma cale a outra. A essência da marca é \"Tudo fica melhor junto\"." },
         { type: "text", title: "Estratégia & direção visual", body: "Um visual calmo, minimalista e caloroso, em que o humor da marca fica nas palavras e não no visual. A paleta usa cores de terra e papel: Linho #EDE3D1, Casca #3B2A26, Areia #D8C3A0, Terracota #B5583B e Oliva #6E7448. Terracota e oliva formam o par principal, uma tradução do nome em cor. O logotipo vem acompanhado de uma tipografia sem serifa, legível para informação, rótulo e QR code." },
-        { type: "image", size: "full", image: duetoImage(duetoLogo, 3000, 1600, "Logotipo Dueto sobre fundo linho") },
+        { type: "image", size: "full", image: { ...duetoImage(duetoCapaGif, 720, 405, "Identidade Dueto aplicada em guardanapos, camiseta e utensílios em terracota, oliva e linho"), animated: true, poster: duetoCapaPoster } },
         { type: "image", size: "full", image: duetoImage(duetoGuardanapo, 1536, 864, "Logotipo e tipografia de apoio aplicados em guardanapos Dueto") },
         { type: "image", size: "full", image: duetoImage(duetoColheres, 1536, 864, "Logotipo Dueto gravado em colheres") },
       ],

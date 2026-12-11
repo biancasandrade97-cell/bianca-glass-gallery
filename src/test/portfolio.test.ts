@@ -125,11 +125,11 @@ describe("portfolio rules", () => {
     expect(project.cta?.href).toBe("/contato");
   });
 
-  it("gives every animated cover a GIF source and a static poster for reduced motion", () => {
+  it("gives every animated cover a GIF or animated WebP source and a static poster for reduced motion", () => {
     const animated = PROJECTS.filter((p) => p.thumbnail.animated);
     expect(animated.map((p) => p.id)).not.toContain("selo-vinil");
     for (const project of animated) {
-      expect(project.thumbnail.src).toMatch(/\.gif$/);
+      expect(project.thumbnail.src).toMatch(/\.(gif|webp)$/);
       expect(project.thumbnail.poster).toMatch(/\.(webp|jpg)$|^\/__l5e\/assets-v1\//);
       expect(project.thumbnail.poster).not.toBe(project.thumbnail.src);
       expect(coverSrc(project.thumbnail, true)).toBe(project.thumbnail.poster);
