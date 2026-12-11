@@ -797,7 +797,7 @@ const KIM: Project = {
   title: "Kim — Social Media",
   year: 2026,
   categories: ["branding", "design-digital"],
-  thumbnail: KIM_IMG(kimCard, "Logo Kim em amarelo sobre fundo vermelho", undefined, 1600, 900),
+  thumbnail: KIM_IMG(kimCard, "Logo Kim em amarelo com contorno vermelho e branco sobre fundo vermelho em degradê", undefined, 1382, 746),
   hero: KIM_IMG(kimHero, "Abertura do case: hambúrguer no Brioche Nobre com as camadas suspensas no ar, barbecue escorrendo e fundo marrom"),
   featured: true,
   demo: false,
