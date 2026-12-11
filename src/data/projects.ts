@@ -67,6 +67,9 @@ import lsPdv from "@/assets/projects/la-serenissima/12-pdv.webp";
 import kimCard from "@/assets/projects/kim/00-card.webp";
 import kimHero from "@/assets/projects/kim/01-hero.webp";
 import kimPaleta from "@/assets/projects/kim/02-paleta.webp";
+import kimTipografia from "@/assets/projects/kim/02b-tipografia.webp";
+import kimFeed from "@/assets/projects/kim/02c-feed.webp";
+import kimRefinamento from "@/assets/projects/kim/11b-refinamento.webp";
 import kimBrioche from "@/assets/projects/kim/03-posts-brioche-nobre.webp";
 import kimFotoHotdog from "@/assets/projects/kim/04-foto-hotdog.webp";
 import kimKimzinho from "@/assets/projects/kim/05-carrossel-kimzinho.webp";
@@ -718,49 +721,64 @@ const KIM: Project = {
           { label: "Entregas", value: "12 posts de feed: estáticos, carrosséis e motion" },
           { label: "Produtos", value: "Brioche Nobre, Pão de Forma Nobre, Pão para Hot-dog, Bisnaguinha, Minibolos Kimzinho, Bolo Mesclado e Wrap Pra Já" },
         ] },
-        { type: "text", title: "Um mês de feed sem sessão de fotos", body: "A pauta pedia cenas específicas para cada produto: o hambúrguer montado em 45 graus, as camadas suspensas no ar, a mesa do café, a noite do hot-dog. Em vez de produzir uma sessão de fotos para cada post, todas as imagens foram geradas com IA a partir das embalagens oficiais." },
+        { type: "text", title: "Dá água na boca.", body: "12 posts de pães, bolos e lanches em que a comida é a estrela: textura, brilho e calda escorrendo, tudo gerado com IA a partir das embalagens oficiais. Em vez de produzir uma sessão de fotos para cada post, a direção de arte de cada cena foi construída sobre a embalagem aprovada." },
+        { type: "text", title: "Um feed, 12 vontades", body: "Posts estáticos, carrosséis e um vídeo curto distribuídos ao longo do mês. Cada produto ganhou a cor da sua embalagem, e o feed fecha como uma mesa farta e colorida." },
+        { type: "image", size: "natural", image: KIM_IMG(kimFeed, "Os 12 posts do mês lado a lado: bolo mesclado, motion do wrap, carrossel do Pão de Forma, hot-dog, lista de compras, café, Bisnaguinha, Kimzinho, Dia do Cliente e três posts do Brioche Nobre", "O feed do mês: 8 estáticos, 2 carrosséis, 1 motion e 1 data comemorativa") },
       ],
     },
     {
       id: "kim-conceito", kind: "conceito", title: "Conceito",
       blocks: [
-        { type: "text", title: "A comida é a estrela", body: "A direção de arte partiu do appetite appeal: textura, brilho, queijo derretendo e calda escorrendo em primeiro plano, com a embalagem sempre legível na cena. Cada produto ganhou a cor da própria embalagem, e o feed fecha como uma mesa farta e colorida." },
+        { type: "text", title: "A comida é a estrela", body: "A direção de arte partiu do appetite appeal: textura, brilho, queijo derretendo e calda escorrendo em primeiro plano, com a embalagem sempre legível na cena. A paleta saiu das próprias embalagens, e a Baloo, arredondada como o logo da Kim, assina os títulos e o lettering dos posts." },
         { type: "image", size: "natural", image: KIM_IMG(kimPaleta, "Paleta do case em oito cores tiradas das embalagens Kim: amarelo, vermelho, azul, laranja, marrom, caramelo, roxo e creme, com os códigos hexadecimais", "Oito cores tiradas das embalagens", 1600, 900) },
-        { type: "image", size: "natural", image: KIM_IMG(kimBrioche, "Três posts do Brioche Nobre sobre fundo marrom: hambúrguer clássico, camadas suspensas e lanche de frango", "Brioche Nobre: sabor em cada camada") },
+        { type: "image", size: "natural", image: KIM_IMG(kimTipografia, "Tipografia do case: Baloo no título Dá água na boca sobre vermelho e Lexend em texto de apoio sobre marrom", "Baloo nos títulos, Lexend no apoio", 1600, 900) },
+        { type: "text", title: "Sabor em cada camada", body: "Pão de Hambúrguer Brioche Nobre. Uma sequência para o mesmo pão: o clássico montado, as camadas suspensas no ar e uma combinação nova com frango." },
+        { type: "image", size: "natural", image: KIM_IMG(kimBrioche, "Três posts do Brioche Nobre sobre fundo marrom: hambúrguer clássico, camadas suspensas e lanche de frango", "Brioche Nobre: clássico, camadas suspensas e nova combinação") },
       ],
     },
     {
       id: "kim-processo", kind: "processo", title: "Processo",
       blocks: [
-        { type: "text", title: "Da embalagem à cena", body: "A embalagem oficial entrou como referência e a IA construiu a cena descrita na pauta: ângulo, ingredientes, cenário e luz. Cada imagem passou por variações de ângulo e correção do rótulo até ficar fiel ao produto, e a tipografia entrou por último, já no layout do post." },
+        { type: "text", title: "Da embalagem à cena", body: "A embalagem oficial entra como referência e a IA constrói a cena da pauta: ângulo, ingredientes, cenário e luz, com o rótulo sempre legível. A tipografia entra por último, já no layout do post." },
         { type: "facts", items: [
           { label: "01 · Embalagem oficial", value: "O mockup aprovado como única referência de cor, rótulo e proporção." },
-          { label: "02 · Cena com IA", value: "Geração das cenas em Magnific e Freepik a partir da descrição de cada post da pauta." },
-          { label: "03 · Refinamento", value: "Variações de ângulo, correção do rótulo e ajuste de cor para conversar com o resto do feed." },
-          { label: "04 · Direção de arte do post", value: "Tipografia, composição e cor aplicadas no layout final." },
+          { label: "02 · Cena com IA", value: "Geração das cenas a partir da descrição de cada post da pauta." },
+          { label: "03 · Post final", value: "Tipografia, composição e cor aplicadas no layout." },
+          { label: "Ferramentas", value: "Magnific · Freepik · Adobe Firefly · Photoshop" },
         ] },
-        { type: "image", size: "natural", image: KIM_IMG(kimProcesso, "Sequência do processo: embalagem do Brioche Nobre, cena do hambúrguer gerada com IA e post final", "Embalagem oficial, cena gerada com IA e post final") },
+        { type: "image", size: "natural", image: KIM_IMG(kimProcesso, "Sequência do processo: embalagem do Brioche Nobre, cena do hambúrguer gerada com IA e post final", "1 · embalagem  →  2 · gerada com IA  →  3 · post final") },
+        { type: "text", title: "Gerar é só o começo", body: "Cada cena passou por variações de ângulo, correção do rótulo e ajustes de cor até ficar fiel à embalagem e conversar com o resto do feed." },
+        { type: "image", size: "natural", image: KIM_IMG(kimRefinamento, "Três versões da cena do bolo mesclado: primeira geração com o rótulo distorcido, rótulo corrigido e post final com louça e toalha nas cores da marca", "Rótulo distorcido  →  rótulo fiel  →  cores da marca") },
       ],
     },
     {
       id: "kim-aplicacoes", kind: "aplicacoes", title: "Aplicações",
       blocks: [
-        { type: "text", title: "Doze vontades em um feed", body: "Posts estáticos, dois carrosséis e um vídeo curto distribuídos ao longo do mês, cada produto no seu momento de consumo." },
-        { type: "image", size: "natural", image: KIM_IMG(kimFotoHotdog, "Mãos montando hot-dogs com queijo, milho e batata palha, imagem gerada com IA", "Noite do hot-dog") },
-        { type: "image", size: "natural", image: KIM_IMG(kimKimzinho, "Carrossel dos Minibolos Kimzinho: capa com o personagem e embalagens sobre fundos de papel recortado", "Carrossel Kimzinho: cinco sabores, cada um com a cor da embalagem") },
-        { type: "image", size: "natural", image: KIM_IMG(kimKimzinho2, "Mais três cards do carrossel Kimzinho: baunilha, chocolate e baunilha, e chocolate") },
-        { type: "image", size: "natural", image: KIM_IMG(kimPaoDeForma, "Carrossel do Pão de Forma Nobre em quatro cards: capa, café da manhã, lanche da tarde e minipizza à noite", "Um pão, três momentos: mesma mesa, mesma luz, só o preparo muda") },
+        { type: "text", title: "Cinco sabores. Qual é o seu?", body: "Carrossel dos Minibolos Kimzinho. Cada sabor ganhou um fundo de papel recortado na cor da embalagem, puxando o lado lúdico do personagem. A capa convida a escolher o favorito." },
+        { type: "image", size: "natural", image: KIM_IMG(kimKimzinho, "Carrossel dos Minibolos Kimzinho: capa com o personagem e embalagens sobre fundos de papel recortado", "Capa, baunilha e chocolate, baunilha e morango") },
+        { type: "image", size: "natural", image: KIM_IMG(kimKimzinho2, "Mais três cards do carrossel Kimzinho: baunilha, chocolate e baunilha, e chocolate", "Baunilha, chocolate e baunilha, chocolate") },
+        { type: "text", title: "Um pão, três momentos", body: "Carrossel do Pão de Forma Nobre. Mesma mesa, mesma luz e mesmo ângulo de cima, trocando só o preparo: café da manhã, lanche da tarde e minipizza à noite. Manter a consistência entre cenas geradas é o que faz a sequência funcionar." },
+        { type: "image", size: "natural", image: KIM_IMG(kimPaoDeForma, "Carrossel do Pão de Forma Nobre em quatro cards: capa, café da manhã, lanche da tarde e minipizza à noite", "Capa, café da manhã, lanche da tarde e noite") },
+        { type: "text", title: "Kim no dia a dia", body: "Datas e rotina. O Dia do Cliente, a lancheira da escola e a lista do supermercado: momentos comuns em que o produto aparece de um jeito natural, sempre identificável." },
+        { type: "image", size: "natural", image: KIM_IMG(kimDatas, "Posts de Dia do Cliente, Bisnaguinha no lanche da escola e lista de compras com Pão Kim", "Dia do Cliente · 15/09, lanche da escola e Tem Kim na lista?") },
+        { type: "text", title: "Feito para dividir", body: "À mesa. O café com Pão Nobre, a noite do hot-dog montado à mão e a disputa pela última fatia de bolo." },
+        { type: "image", size: "natural", image: KIM_IMG(kimFotoHotdog, "Mãos montando hot-dogs com queijo, milho e batata palha, imagem gerada com IA", "Noite do hot-dog, cena gerada com IA") },
+        { type: "image", size: "natural", image: KIM_IMG(kimAMesa, "Posts do café com Pão Nobre, noite do hot-dog e bolo mesclado", "Começo do dia, noite do hot-dog e o último pedaço") },
         { type: "image", size: "natural", image: KIM_IMG(kimFotoBolo, "Mão pegando a última fatia de bolo mesclado no prato, com pedaços de coco e chocolate", "Quem fica com o último pedaço?") },
-        { type: "image", size: "natural", image: KIM_IMG(kimDatas, "Posts de Dia do Cliente, Bisnaguinha no lanche da escola e lista de compras com Pão Kim", "Datas e rotina") },
-        { type: "image", size: "natural", image: KIM_IMG(kimAMesa, "Posts do café com Pão Nobre, noite do hot-dog e bolo mesclado", "À mesa: feito para dividir") },
-        { type: "video", video: { src: kimMotion, poster: kimMotionPoster, width: 1920, height: 1080, loop: true, alt: "Vídeo curto vertical: uma mão recheia e dobra o Wrap Pra Já, que aparece pronto no final", caption: "Motion Wrap Pra Já: abriu, recheou, dobrou, aproveitou" } },
+        { type: "text", title: "Abriu. Recheou. Dobrou. Aproveitou.", body: "Motion · Wrap Pra Já Tradicional. Vídeo curto vertical: a mão recheia, dobra e, numa transição simples, o wrap aparece pronto. O texto na tela segue o ritmo de cada gesto." },
+        { type: "video", video: { src: kimMotion, poster: kimMotionPoster, width: 1920, height: 1080, loop: true, alt: "Vídeo curto vertical: uma mão recheia e dobra o Wrap Pra Já, que aparece pronto no final", caption: "Vídeo 9:16 para Reels" } },
       ],
     },
     {
       id: "kim-resultado", kind: "resultado", title: "Resultado",
       blocks: [
         { type: "text", title: "Um feed inteiro sem estúdio", body: "Todas as cenas do mês saíram das embalagens oficiais, sem produção fotográfica. A direção de arte manteve o produto como protagonista e deu ao feed uma linguagem consistente de um post para o outro." },
-        { type: "image", size: "natural", image: KIM_IMG(kimFotoFinal, "Close do hambúrguer com bacon, queijo e alface suspensos no ar, gerado com IA") },
+        { type: "facts", items: [
+          { label: "12", value: "posts no mês" },
+          { label: "7", value: "produtos da marca em cena" },
+          { label: "0", value: "sessões de fotos" },
+        ] },
+        { type: "image", size: "natural", image: KIM_IMG(kimFotoFinal, "Close do hambúrguer com bacon, queijo e alface suspensos no ar, gerado com IA", "Sabor em cada camada") },
       ],
     },
   ],
@@ -770,7 +788,7 @@ const KIM: Project = {
     { label: "Cliente", value: "Kim" },
     { label: "Ano", value: "2026" },
   ],
-  cta: { title: "Quer um feed que dá água na boca?", label: "Fale comigo", href: "/contato" },
+  cta: { title: "Ficou com vontade? Bora criar o próximo post que dá água na boca.", label: "Fale comigo", href: "/contato" },
 };
 
 const BEHANCE_PROJECTS: Project[] = [
