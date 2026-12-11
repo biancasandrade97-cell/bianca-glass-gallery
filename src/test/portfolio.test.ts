@@ -17,7 +17,7 @@ import {
 
 describe("portfolio rules", () => {
   it("shows only the real portfolio cases", () => {
-    expect(PROJECTS.map((p) => p.id)).toEqual(["dueto", "torresmofest", "la-serenissima"]);
+    expect(PROJECTS.map((p) => p.id)).toEqual(["dueto", "torresmofest", "la-serenissima", "kim"]);
     expect(new Set(PROJECTS.map((p) => p.id)).size).toBe(PROJECTS.length);
     expect(PROJECTS.every((p) => p.demo === false)).toBe(true);
   });
