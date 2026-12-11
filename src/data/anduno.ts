@@ -1,10 +1,8 @@
 import type { Project, CaseImage } from "./types";
+import characters from "@/assets/projects/anduno/01-personagens.webp";
 import cover from "@/assets/projects/anduno/00-capa.webp";
 import logo from "@/assets/projects/anduno/05-logo.webp";
 import variants from "@/assets/projects/anduno/06-variacoes.webp";
-import typeBoard from "@/assets/projects/anduno/07-tipografia.webp";
-import paletteBoard from "@/assets/projects/anduno/08-paleta.webp";
-import iconBoard from "@/assets/projects/anduno/09-iconografia.webp";
 import applications from "@/assets/projects/anduno/10-aplicacoes.webp";
 import mosaic from "@/assets/projects/anduno/03-mosaico.webp";
 import merchandise from "@/assets/projects/anduno/04-merchandising.webp";
@@ -34,14 +32,14 @@ export const ANDUNO: Project = {
       {type:"image",size:"natural",image:editorial(variants,"Prancha conceitual com assinaturas horizontais, verticais e grafismos Anduno")}
     ]},
     {id:"anduno-tipografia",kind:"processo",title:"Tipografia",blocks:[
-      {type:"image",size:"natural",image:editorial(typeBoard,"Estudo conceitual de composição tipográfica")},
+      {type:"anduno-specimens",fonts:[{name:"Coolvetica",role:"Tipografia principal",sample:"Criatividade"},{name:"TAN Tangkiwood Display",role:"Tipografia de destaque",sample:"Personalidade"}]},
     ]},
     {id:"anduno-paleta",kind:"processo",title:"Paleta cromática",blocks:[
-      {type:"image",size:"natural",image:editorial(paletteBoard,"Exploração editorial da paleta cromática")},
+      {type:"brand",palette:[{"name":"Azul-marinho","hex":"#0E2848"},{"name":"Terracota","hex":"#C95B35"},{"name":"Amarelo","hex":"#EDAC39"},{"name":"Verde profundo","hex":"#124942"},{"name":"Rosa","hex":"#FF3A8A"},{"name":"Turquesa","hex":"#01CDD3"},{"name":"Laranja","hex":"#FF4601"},{"name":"Âmbar","hex":"#FEA200"},{"name":"Violeta","hex":"#6F5BFE"},{"name":"Carvão","hex":"#2B2B2B"},{"name":"Neutro claro","hex":"#EEF0EE"}],fonts:[]},
     ]},
     {id:"anduno-personagens",kind:"extra",title:"Iconografia",blocks:[
       {type:"text",body:"Dezoito personagens ilustrados exploram formas, expressões e personalidades distintas."},
-      {type:"image",size:"natural",image:editorial(iconBoard,"Exploração editorial dos personagens Anduno")},
+      {type:"icon-grid",src:characters,items:[{"x":147,"y":117,"w":95,"h":98,"label":"01"},{"x":250,"y":117,"w":123,"h":98,"label":"02"},{"x":386,"y":117,"w":76,"h":98,"label":"03"},{"x":479,"y":116,"w":99,"h":99,"label":"04"},{"x":591,"y":116,"w":102,"h":99,"label":"05"},{"x":700,"y":117,"w":83,"h":98,"label":"06"},{"x":145,"y":221,"w":98,"h":98,"label":"07"},{"x":254,"y":221,"w":96,"h":99,"label":"08"},{"x":369,"y":221,"w":122,"h":98,"label":"09"},{"x":499,"y":220,"w":95,"h":99,"label":"10"},{"x":599,"y":215,"w":99,"h":104,"label":"11"},{"x":708,"y":222,"w":71,"h":97,"label":"12"},{"x":146,"y":321,"w":95,"h":101,"label":"13"},{"x":257,"y":322,"w":94,"h":100,"label":"14"},{"x":369,"y":322,"w":90,"h":100,"label":"15"},{"x":467,"y":322,"w":113,"h":100,"label":"16"},{"x":590,"y":321,"w":105,"h":102,"label":"17"},{"x":709,"y":321,"w":77,"h":102,"label":"18"}]},
     ]},
     {id:"anduno-aplicacoes",kind:"aplicacoes",title:"Aplicações e brand experience",blocks:[
       {type:"image",size:"natural",image:editorial(applications,"Composição conceitual de papelaria, acessórios, vestuário e presença digital")},
