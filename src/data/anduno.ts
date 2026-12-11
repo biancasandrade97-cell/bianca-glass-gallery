@@ -3,13 +3,11 @@ import characters from "@/assets/projects/anduno/01-personagens.webp";
 import cover from "@/assets/projects/anduno/00-capa.webp";
 import logo from "@/assets/projects/anduno/11-logo-horizontal.webp";
 import variants from "@/assets/projects/anduno/06-variacoes.webp";
-import applications from "@/assets/projects/anduno/10-aplicacoes.webp";
-import mosaic from "@/assets/projects/anduno/03-mosaico.webp";
-import merchandise from "@/assets/projects/anduno/04-merchandising.webp";
+import applications from "@/assets/projects/anduno/11-aplicacoes-sem-header.webp";
+import mosaicFinal from "@/assets/projects/anduno/12-mosaico-final.webp";
 
 const original = (src: string, alt: string): CaseImage => ({src, alt, width: 5760, height: 3240, fit: "contain"});
 const editorial = (src: string, alt: string): CaseImage => ({src, alt, width: 2894, height: 2048, fit: "contain"});
-const concept = (src: string, alt: string): CaseImage => ({src, alt, width: 941, height: 1672, fit: "contain"});
 
 export const ANDUNO: Project = {
   id: "anduno", slug: "anduno", title: "Anduno", year: 2026,
@@ -42,9 +40,8 @@ export const ANDUNO: Project = {
       {type:"icon-grid",src:characters,items:[{"x":147,"y":117,"w":95,"h":98,"label":"01"},{"x":250,"y":117,"w":123,"h":98,"label":"02"},{"x":386,"y":117,"w":76,"h":98,"label":"03"},{"x":479,"y":116,"w":99,"h":99,"label":"04"},{"x":591,"y":116,"w":102,"h":99,"label":"05"},{"x":700,"y":117,"w":83,"h":98,"label":"06"},{"x":145,"y":221,"w":98,"h":98,"label":"07"},{"x":254,"y":221,"w":96,"h":99,"label":"08"},{"x":369,"y":221,"w":122,"h":98,"label":"09"},{"x":499,"y":220,"w":95,"h":99,"label":"10"},{"x":599,"y":215,"w":99,"h":104,"label":"11"},{"x":708,"y":222,"w":71,"h":97,"label":"12"},{"x":146,"y":321,"w":95,"h":101,"label":"13"},{"x":257,"y":322,"w":94,"h":100,"label":"14"},{"x":369,"y":322,"w":90,"h":100,"label":"15"},{"x":467,"y":322,"w":113,"h":100,"label":"16"},{"x":590,"y":321,"w":105,"h":102,"label":"17"},{"x":709,"y":321,"w":77,"h":102,"label":"18"}]},
     ]},
     {id:"anduno-aplicacoes",kind:"aplicacoes",title:"Aplicações e brand experience",blocks:[
-      {type:"image",size:"natural",image:editorial(applications,"Composição conceitual de papelaria, acessórios, vestuário e presença digital")},
-      {type:"image",size:"natural",image:concept(mosaic,"Mosaico conceitual com cartões, boné, caneca, moletom e telas de celular")},
-      {type:"image",size:"natural",image:concept(merchandise,"Mockup conceitual de embalagens, sacolas, caneca, fones e capa de celular")},
+      {type:"image",size:"natural",image:{src:applications,width:2048,height:1449,fit:"contain",alt:"Composição de papelaria, acessórios, vestuário e presença digital sem cabeçalho"}},
+      {type:"image",size:"natural",image:{src:mosaicFinal,width:1182,height:1330,fit:"contain",alt:"Mosaico Anduno com cartões, boné, caneca, papelaria, moletom e interface de celular"}},
       {type:"note",text:"Pranchas editoriais e mockups conceituais gerados com IA. As aplicações não representam produtos fabricados."}
     ]},
     {id:"anduno-resultado",kind:"resultado",title:"Uma identidade em expansão",blocks:[
