@@ -52,6 +52,19 @@ import tofTeste2 from "@/assets/projects/torresmofest/07-teste-02.webp";
 import tofTeste3 from "@/assets/projects/torresmofest/07-teste-03.webp";
 import tofTeste4 from "@/assets/projects/torresmofest/07-teste-04.webp";
 import tofTeste5 from "@/assets/projects/torresmofest/07-teste-05.webp";
+import lsCard from "@/assets/projects/la-serenissima/00-card.webp";
+import lsHero from "@/assets/projects/la-serenissima/01-hero.webp";
+import lsDuasVersoes from "@/assets/projects/la-serenissima/02-duas-versoes.webp";
+import lsPaleta from "@/assets/projects/la-serenissima/03-paleta.webp";
+import lsTipografia from "@/assets/projects/la-serenissima/04-tipografia.webp";
+import lsKeyVisual from "@/assets/projects/la-serenissima/05-key-visual.webp";
+import lsStoryboard from "@/assets/projects/la-serenissima/06-storyboard.webp";
+import lsAntesDoRotulo from "@/assets/projects/la-serenissima/07-antes-do-rotulo.webp";
+import lsCenaSorvete from "@/assets/projects/la-serenissima/08-cena-sorvete.webp";
+import lsCenaCafe from "@/assets/projects/la-serenissima/09-cena-cafe.webp";
+import lsCenaMordida from "@/assets/projects/la-serenissima/10-cena-mordida.webp";
+import lsKit from "@/assets/projects/la-serenissima/11-kit.webp";
+import lsPdv from "@/assets/projects/la-serenissima/12-pdv.webp";
 
 import behance223430571 from "@/assets/projects/behance/223430571.webp.asset.json";
 import behance217516425 from "@/assets/projects/behance/217516425.webp.asset.json";
@@ -568,6 +581,99 @@ const TORRESMOFEST: Project = {
   cta: { title: "Gostou deste projeto? Vamos conversar sobre a sua marca.", label: "Fale comigo", href: "/contato" },
 };
 
+/* ---------- La Serenissima ---------- */
+
+const LS_IMG = (
+  src: string,
+  width: number,
+  height: number,
+  alt: string,
+  caption?: string,
+): CaseImage => ({ src, width, height, alt, fit: "contain", ...(caption ? { caption } : {}) });
+
+const LA_SERENISSIMA: Project = {
+  id: "la-serenissima",
+  slug: "la-serenissima",
+  title: "La Serenissima — Doce de Leite",
+  year: 2026,
+  categories: ["design-digital", "branding"],
+  thumbnail: LS_IMG(lsCard, 1600, 900, "Logo La Serenissima sobre fundo creme"),
+  hero: LS_IMG(lsHero, 1800, 1125, "Abertura do case: pote de doce de leite visto de cima formando o O da palavra doce, com fio de calda sobre fundo vermelho"),
+  featured: true,
+  demo: false,
+  accent: "red",
+  description: "Campanha de lançamento da nova embalagem do Doce de Leite La Serenissima no Brasil. Sem produto físico para fotografar, o estudo fotográfico inteiro foi criado com IA generativa a partir do arquivo de arte.",
+  sections: [
+    {
+      id: "la-serenissima-contexto", kind: "contexto", title: "Contexto",
+      blocks: [
+        { type: "facts", items: [
+          { label: "Cliente", value: "La Serenissima — marca argentina de lácteos, desde 1929" },
+          { label: "Meu papel", value: "Direção de arte e criação das imagens" },
+          { label: "Entregas", value: "Estudo fotográfico com IA, key visual, kit para influenciadores e ponto de venda" },
+          { label: "Produto", value: "Doce de Leite Tradicional 400g e Zero Lactose 250g" },
+        ] },
+        { type: "text", title: "A embalagem ainda não existia", body: "Quando a campanha começou não havia produto em prateleira nem amostra para fotografar — só o arquivo da arte final. Em vez de esperar a produção, o estudo fotográfico inteiro foi criado com IA generativa." },
+        { type: "image", size: "natural", image: LS_IMG(lsDuasVersoes, 1400, 1738, "Duas mãos seguram os potes de Doce de Leite Tradicional 400g e Zero Lactose 250g com colheres", "As duas versões da nova embalagem") },
+      ],
+    },
+    {
+      id: "la-serenissima-conceito", kind: "conceito", title: "Conceito",
+      blocks: [
+        { type: "text", title: "A cor vem do próprio doce", body: "A paleta foi tirada do próprio doce de leite — creme, caramelo, chocolate — com o vermelho da marca como ponto de atenção. As cenas foram escritas por momento de consumo, não por produto: o que muda de uma para outra é a hora do dia e quem está comendo." },
+        { type: "image", size: "natural", image: LS_IMG(lsPaleta, 1600, 900, "Paleta do case em seis cores: creme, mostarda, laranja, caramelo, chocolate e vermelho da marca, com os códigos hexadecimais", "Seis cores tiradas da textura do produto") },
+        { type: "image", size: "natural", image: LS_IMG(lsTipografia, 1600, 900, "Amostras tipográficas: Montserrat Black para títulos e DM Sans para textos de apoio", "Montserrat nos títulos, DM Sans nos apoios") },
+      ],
+    },
+    {
+      id: "la-serenissima-processo", kind: "processo", title: "Processo",
+      blocks: [
+        { type: "text", title: "Storyboard antes, foto depois", body: "O ponto de partida foi o arquivo de arte final. Cada cena virou uma grade de nove quadros para testar ângulo, luz e gesto. Os escolhidos passaram por retoque manual do rótulo, onde a IA mais erra: tipografia, selo e proporção do pote." },
+        { type: "facts", items: [
+          { label: "01 · Arte final", value: "O arquivo da embalagem aprovada como única referência de cor, tipografia e proporção." },
+          { label: "02 · Roteiro e prompts", value: "Cada momento de consumo descrito como cena antes de gerar qualquer imagem." },
+          { label: "03 · Geração e curadoria", value: "22 storyboards e 198 quadros gerados; os melhores seguiram para refinamento." },
+          { label: "04 · Retoque do rótulo", value: "Ajuste manual de tipografia, selo e proporção do pote em cada foto escolhida." },
+        ] },
+        { type: "image", size: "natural", image: LS_IMG(lsStoryboard, 1200, 1607, "Grade de nove quadros gerada com IA mostrando variações da mesma cena de café da manhã", "Storyboard de nove quadros por cena") },
+        { type: "image", size: "natural", image: LS_IMG(lsAntesDoRotulo, 1100, 1476, "Potes de doce de leite gerados por IA ainda sem o rótulo aplicado", "Geração base, antes da aplicação do rótulo") },
+      ],
+    },
+    {
+      id: "la-serenissima-aplicacoes", kind: "aplicacoes", title: "Aplicações",
+      blocks: [
+        { type: "text", title: "Da mídia paga à gôndola", body: "O mesmo banco de imagens abasteceu três frentes: mídia paga, com os key visuals; influência, com o kit enviado a creators; e loja, com totem, balcão e gôndola." },
+        { type: "image", size: "natural", image: LS_IMG(lsKeyVisual, 1600, 1098, "Key visual de lançamento com as duas embalagens, ondas laranja e a assinatura Irresistível como sempre", "Key visual de lançamento para mídia paga") },
+        { type: "image", size: "natural", image: LS_IMG(lsCenaSorvete, 1100, 1492, "Calda de doce de leite escorrendo sobre uma bola de sorvete, com a embalagem ao fundo", "Cena de sobremesa") },
+        { type: "image", size: "natural", image: LS_IMG(lsCenaCafe, 1300, 1614, "Mesa de café da manhã vista de cima com torradas, café e potinhos de doce de leite", "Café da manhã, visto de cima") },
+        { type: "image", size: "natural", image: LS_IMG(lsCenaMordida, 1100, 1492, "Close de uma pessoa mordendo uma fatia de pão coberta de doce de leite", "A primeira mordida") },
+        { type: "image", size: "natural", image: LS_IMG(lsKit, 1600, 900, "Caixa de kit para influenciadores com as duas embalagens e materiais da campanha", "Kit enviado a creators no lançamento") },
+        { type: "image", size: "natural", image: LS_IMG(lsPdv, 1600, 900, "Materiais de ponto de venda: totem, display de balcão e gôndola com as embalagens", "Ponto de venda: totem, balcão e gôndola") },
+      ],
+    },
+    {
+      id: "la-serenissima-resultado", kind: "resultado", title: "Resultado",
+      blocks: [
+        { type: "text", title: "Nenhuma sessão de fotos", body: "A campanha ficou pronta antes de a embalagem sair da fábrica. Sem estúdio, sem amostra e sem agenda de produção, o cronograma de lançamento deixou de depender da linha industrial." },
+        { type: "facts", items: [
+          { label: "22", value: "storyboards gerados ao longo do projeto" },
+          { label: "198", value: "quadros explorados antes das cenas finais" },
+          { label: "7", value: "cenários de consumo no banco de imagens" },
+          { label: "0", value: "produtos físicos fotografados" },
+        ] },
+      ],
+    },
+  ],
+  credits: [
+    { label: "Direção de arte", value: "Bianca Andrade" },
+    { label: "Estudo fotográfico com IA", value: "Bianca Andrade" },
+    { label: "Cliente", value: "La Serenissima" },
+    { label: "Ano", value: "2026" },
+  ],
+  cta: { title: "Quer lançar um produto antes de ele existir na prateleira?", label: "Fale comigo", href: "/contato" },
+};
+
+
 const BEHANCE_PROJECTS: Project[] = [
   {
     id: "behance-223430571",
@@ -888,6 +994,7 @@ export const PROJECTS: Project[] = [
   ...(SHOW_DEMOS ? SEEDS.slice(0, 1).map(buildProject) : []),
   DUETO,
   TORRESMOFEST,
+  LA_SERENISSIMA,
   ...(SHOW_BEHANCE ? BEHANCE_PROJECTS : []),
   ...(SHOW_DEMOS ? SEEDS.slice(1).map(buildProject) : []),
 ];
