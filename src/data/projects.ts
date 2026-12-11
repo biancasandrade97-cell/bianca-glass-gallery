@@ -801,6 +801,31 @@ const KIM_IMG = (src: string, alt: string, caption?: string, width = 1920, heigh
   src, width, height, alt, fit: "contain", ...(caption ? { caption } : {}),
 });
 
+// Optional gallery: show only once all original assets have been uploaded.
+const KIM_MOSAICO_FILES = import.meta.glob<string>("/src/assets/projects/kim/mosaico/*.webp", { eager: true, query: "?url", import: "default" });
+const KIM_MOSAICO_META = [
+  [1800, 2400, "Pão Kim Nobre sobre bancada com azulejos azuis"],
+  [1728, 2304, "Embalagem de Pão Sovado Kim à mesa"],
+  [1728, 2304, "Linha de minibolos Kimzinho em cenário de cozinha"],
+  [1728, 2304, "Pão Nobre e torradas em mesa de café"],
+  [1744, 2400, "Mesa de café com pães Kim e luz aconchegante"],
+  [1728, 2304, "Mãos abrindo a embalagem do Pão Sovado Kim"],
+  [1782, 2400, "Detalhe da textura do bolo mesclado"],
+  [1773, 2400, "Mão tocando uma fatia de bolo mesclado"],
+  [1775, 2400, "Close da embalagem do Pão Nobre Original"],
+  [1728, 2304, "Hambúrguer com pão Brioche Nobre em prato amarelo"],
+] as const;
+const KIM_MOSAICO = KIM_MOSAICO_META.flatMap(([width, height, alt], i) => {
+  const src = KIM_MOSAICO_FILES[`/src/assets/projects/kim/mosaico/${String(i + 1).padStart(2, "0")}.webp`];
+  return src ? [{ src, width, height, alt, fit: "contain" as const }] : [];
+});
+const KIM_MOSAICO_BLOCKS: import("./types").CaseBlock[] = KIM_MOSAICO.length === 10 ? [
+  { type: "text", title: "Galeria de imagens", body: "Explorações de fotografia generativa: ambientações de produto, cenas de consumo e detalhes de textura." },
+  { type: "boards", columns: 3, images: [KIM_MOSAICO[0]!, KIM_MOSAICO[1]!, KIM_MOSAICO[2]!] },
+  { type: "boards", columns: 4, images: [KIM_MOSAICO[3]!, KIM_MOSAICO[4]!, KIM_MOSAICO[5]!, KIM_MOSAICO[8]!] },
+  { type: "boards", columns: 3, images: [KIM_MOSAICO[6]!, KIM_MOSAICO[7]!, KIM_MOSAICO[9]!] },
+] : [];
+
 const KIM: Project = {
   id: "kim",
   slug: "kim",
@@ -881,6 +906,7 @@ const KIM: Project = {
           { label: "0", value: "sessões de fotos" },
         ] },
         { type: "image", size: "natural", image: KIM_IMG(kimFotoFinal, "Close do hambúrguer com bacon, queijo e alface suspensos no ar, gerado com IA", "Sabor em cada camada") },
+        ...KIM_MOSAICO_BLOCKS,
       ],
     },
   ],
