@@ -61,7 +61,7 @@ export function HeroProjectSlider() {
             key={project.id}
             src={thumb}
             alt=""
-            className="absolute inset-0 h-full w-full object-cover transition-transform duration-700 group-hover:scale-105"
+            className={`absolute inset-0 h-full w-full transition-transform duration-700 ${project.id === "torresmofest" ? "object-contain" : "object-cover group-hover:scale-105"}`}
             initial={reduceMotion ? { opacity: 0 } : { opacity: 0, scale: 1.08 }}
             animate={{ opacity: 1, scale: 1 }}
             transition={{ duration: reduceMotion ? 0.2 : 0.8, ease: [0.2, 0.8, 0.2, 1] }}
