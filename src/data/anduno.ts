@@ -1,8 +1,5 @@
 import type { Project, CaseImage } from "./types";
 import cover from "@/assets/projects/anduno/00-capa.webp";
-import characters from "@/assets/projects/anduno/01-personagens.webp";
-import palette from "@/assets/projects/anduno/01b-paleta.webp";
-import typography from "@/assets/projects/anduno/01c-tipografia.webp";
 import logo from "@/assets/projects/anduno/05-logo.webp";
 import variants from "@/assets/projects/anduno/06-variacoes.webp";
 import typeBoard from "@/assets/projects/anduno/07-tipografia.webp";
@@ -38,22 +35,19 @@ export const ANDUNO: Project = {
     ]},
     {id:"anduno-tipografia",kind:"processo",title:"Tipografia",blocks:[
       {type:"image",size:"natural",image:editorial(typeBoard,"Estudo conceitual de composição tipográfica")},
-      {type:"image",size:"natural",image:original(typography,"Espécimes tipográficos do estudo original Anduno")}
     ]},
     {id:"anduno-paleta",kind:"processo",title:"Paleta cromática",blocks:[
       {type:"image",size:"natural",image:editorial(paletteBoard,"Exploração editorial da paleta cromática")},
-      {type:"image",size:"natural",image:original(palette,"Paleta de cores do estudo original Anduno")}
     ]},
     {id:"anduno-personagens",kind:"extra",title:"Iconografia",blocks:[
       {type:"text",body:"Dezoito personagens ilustrados exploram formas, expressões e personalidades distintas."},
       {type:"image",size:"natural",image:editorial(iconBoard,"Exploração editorial dos personagens Anduno")},
-      {type:"image",size:"natural",image:original(characters,"Conjunto original dos 18 personagens da Anduno")}
     ]},
     {id:"anduno-aplicacoes",kind:"aplicacoes",title:"Aplicações e brand experience",blocks:[
       {type:"image",size:"natural",image:editorial(applications,"Composição conceitual de papelaria, acessórios, vestuário e presença digital")},
       {type:"image",size:"natural",image:concept(mosaic,"Mosaico conceitual com cartões, boné, caneca, moletom e telas de celular")},
       {type:"image",size:"natural",image:concept(merchandise,"Mockup conceitual de embalagens, sacolas, caneca, fones e capa de celular")},
-      {type:"note",text:"Pranchas editoriais e mockups conceituais gerados com IA. Os estudos originais são a referência para cores, tipografia e personagens; as aplicações não representam produtos fabricados."}
+      {type:"note",text:"Pranchas editoriais e mockups conceituais gerados com IA. As aplicações não representam produtos fabricados."}
     ]},
     {id:"anduno-resultado",kind:"resultado",title:"Uma identidade em expansão",blocks:[
       {type:"text",body:"O sistema reúne elementos reconhecíveis que podem ser recombinados em diferentes pontos de contato, mantendo uma personalidade visual consistente."}
