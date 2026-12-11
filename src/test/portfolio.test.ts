@@ -17,9 +17,21 @@ import {
 
 describe("portfolio rules", () => {
   it("shows only the real portfolio cases", () => {
-    expect(PROJECTS.map((p) => p.id)).toEqual(["dueto", "torresmofest", "la-serenissima", "kim"]);
+    expect(PROJECTS.map((p) => p.id)).toEqual(["dueto", "torresmofest", "la-serenissima", "kim", "espro"]);
     expect(new Set(PROJECTS.map((p) => p.id)).size).toBe(PROJECTS.length);
     expect(PROJECTS.every((p) => p.demo === false)).toBe(true);
+  });
+
+  it("preserves Espro campaign imagery and credits", () => {
+    const project = PROJECTS.find(p => p.id === "espro")!;
+    expect(project.year).toBe(2024);
+    expect(project.thumbnail.fit).toBe("cover");
+    expect(project.credits.some(c => c.value === "Brivia")).toBe(true);
+    const images = project.sections.flatMap(s => s.blocks.flatMap(b => b.type === "boards" ? b.images : b.type === "image" ? [b.image] : []));
+    expect(images).toHaveLength(26);
+    expect(new Set([project.thumbnail.src, project.hero!.src, ...images.map(i => i.src)]).size).toBe(28);
+    expect(images.every(i => i.fit === "contain")).toBe(true);
+    expect(project.cta?.href).toBe("/contato");
   });
 
   it("does not show any Behance project", () => {
