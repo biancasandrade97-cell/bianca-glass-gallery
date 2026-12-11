@@ -1231,6 +1231,54 @@ const BEHANCE_PROJECTS: Project[] = [
   },
 ];
 
+const DASA_FILES = import.meta.glob<string>("/src/assets/projects/dasa/*.{webp,mp4}", { eager: true, query: "?url", import: "default" });
+const dasaSrc = (name: string) => DASA_FILES["/src/assets/projects/dasa/" + name] ?? "";
+const dasaBoard = (name: string, alt: string): CaseImage => ({ src: dasaSrc(name), width: 1920, height: 1080, alt, fit: "contain" });
+const DASA_GROUPS = [
+  ["1-v2.webp", "1-v4.webp", "1-v6.webp", "1-v8.webp"],
+  ["2-v2.webp", "2-v4.webp", "2-v6.webp", "2-v8.webp"],
+  ["3-v1.webp", "3-v3.webp", "3-v5.webp", "3-v7.webp"],
+  ["4-v2.webp", "4-v3.webp", "4-v4.webp", "4-v5.webp", "4-v6.webp", "4-v7.webp", "4-v8.webp"],
+];
+const DASA_READY = ["00-capa.webp", "00-poster.webp", "00-motion.mp4", ...DASA_GROUPS.flat()].every(name => Boolean(dasaSrc(name)));
+const DASA: Project = {
+  id: "dasa",
+  slug: "dasa",
+  title: "Dasa — Comunicação em Saúde",
+  categories: ["branding"],
+  thumbnail: { src: dasaSrc("00-capa.webp"), poster: dasaSrc("00-poster.webp"), animated: true, width: 1000, height: 556, alt: "Animação do logotipo branco da Dasa sobre fundo azul-marinho", fit: "cover" },
+  hero: dasaBoard("1-v2.webp", "Prancha de abertura com peças digitais de comunicação em saúde"),
+  featured: true,
+  demo: false,
+  accent: "electric",
+  description: "Seleção de peças digitais para comunicação em saúde, reunindo campanhas educativas, conteúdos de prevenção, serviços diagnósticos e ações promocionais.",
+  sections: [
+    { id: "dasa-contexto", kind: "contexto", title: "Contexto", blocks: [
+      { type: "facts", items: [{ label: "Cliente", value: "Dasa" }, { label: "Escopo apresentado", value: "Comunicação visual, social media e campanhas de saúde" }] },
+      { type: "text", title: "Comunicação que aproxima o cuidado", body: "As peças reunidas apresentam diferentes temas de saúde em linguagem visual acessível, combinando informação, fotografia e chamadas para ação." },
+      { type: "video", video: { src: dasaSrc("00-motion.mp4"), poster: dasaSrc("00-poster.webp"), width: 2350, height: 1306, alt: "Animação do logotipo Dasa", loop: true } },
+      ...DASA_GROUPS[0]!.slice(1).map((name, i) => ({ type: "image" as const, size: "natural" as const, image: dasaBoard(name, "Prancha de abertura de campanhas de saúde " + (i + 2)) })),
+    ] },
+    { id: "dasa-conceito", kind: "conceito", title: "Conceito", blocks: [
+      { type: "text", title: "Informação com clareza e proximidade", body: "A seleção explora tipografia de destaque, códigos cromáticos, fotografia humanizada e grafismos para organizar conteúdos de prevenção, autocuidado e serviços de saúde." },
+      ...DASA_GROUPS[1]!.map((name, i) => ({ type: "image" as const, size: "natural" as const, image: dasaBoard(name, "Prancha de conceito visual " + (i + 1)) })),
+    ] },
+    { id: "dasa-processo", kind: "processo", title: "Processo", blocks: [
+      { type: "text", title: "Uma narrativa em sequência", body: "Os carrosséis demonstram a distribuição das mensagens em etapas, com hierarquia de títulos, informações complementares e chamadas de continuidade." },
+      ...DASA_GROUPS[2]!.map((name, i) => ({ type: "image" as const, size: "natural" as const, image: dasaBoard(name, "Prancha de sequência editorial e processo " + (i + 1)) })),
+    ] },
+    { id: "dasa-aplicacoes", kind: "aplicacoes", title: "Aplicações", blocks: [
+      { type: "text", title: "Campanhas em diferentes formatos", body: "Posts e carrosséis apresentados em mockups de tela, preservando a composição de cada peça e a diversidade de linguagens das marcas representadas." },
+      ...DASA_GROUPS[3]!.map((name, i) => ({ type: "image" as const, size: "natural" as const, image: dasaBoard(name, "Prancha de aplicações digitais " + (i + 1)) })),
+    ] },
+    { id: "dasa-resultado", kind: "resultado", title: "Resultado", blocks: [
+      { type: "text", title: "Diversidade visual, unidade na comunicação", body: "A seleção documenta diferentes abordagens visuais para mensagens de saúde, sem apresentar métricas de desempenho ou confirmação de veiculação." },
+    ] },
+  ],
+  credits: [{ label: "Cliente", value: "Dasa" }],
+  cta: { title: "Vamos criar novas possibilidades para a sua marca?", label: "Fale comigo", href: "/contato" },
+};
+
 /** Projetos do Behance ficam fora do site. Mude para true para exibi-los de novo. */
 const SHOW_BEHANCE = false;
 /** Prévia de portfólio profissional: ocultar demos sem apagar seus dados. */
@@ -1244,6 +1292,7 @@ export const PROJECTS: Project[] = [
   KIM,
   ESPRO,
   ANDUNO,
+  ...(DASA_READY ? [DASA] : []),
   ...(SHOW_BEHANCE ? BEHANCE_PROJECTS : []),
   ...(SHOW_DEMOS ? SEEDS.slice(1).map(buildProject) : []),
 ];
