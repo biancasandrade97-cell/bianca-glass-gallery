@@ -551,7 +551,7 @@ const TORRESMOFEST: Project = {
   title: "TorresmoFest",
   year: 2023,
   categories: ["design-grafico", "branding"],
-  thumbnail: TOF_IMG(tofCapa, 1672, 941, "Logo TorresmoFest sobre fundo escuro, com torresmo pururuca, molho e limão em destaque"),
+  thumbnail: TOF_BOARD(tofCapa, 1672, 941, "Logo TorresmoFest sobre fundo escuro, com torresmo pururuca, molho e limão em destaque"),
   hero: TOF_BOARD(tofCapa, 1672, 941, "Abertura do case: logo TorresmoFest — o original festival do torresmo, desde 2019 — sobre uma tábua de torresmo pururuca"),
   featured: true,
   demo: false,
