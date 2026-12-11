@@ -79,9 +79,17 @@ export function CaseBlockView({ block, index }: { block: CaseBlock; index: numbe
       );
     case "boards":
       return (
-        <div className="grid gap-5 sm:grid-cols-2">
+        <div className={cn("grid items-start gap-5", block.columns === 4 ? "grid-cols-1 sm:grid-cols-2 lg:grid-cols-4" : block.columns === 3 ? "grid-cols-1 sm:grid-cols-3" : "sm:grid-cols-2")}>
           {block.images.map((image, i) => {
-            const lonelyLast = block.images.length % 2 === 1 && i === block.images.length - 1;
+            const lonelyLast = !block.columns && block.images.length % 2 === 1 && i === block.images.length - 1;
+            if (block.mockup) return (
+              <div key={i} className="min-w-0 rounded-[22px] border border-white/15 bg-white/5 p-2 shadow-lift sm:p-3">
+                <CaseImageFigure image={image} natural />
+                {block.mockup === "feed" && <div className="flex gap-1.5 px-1 pt-3" aria-hidden>
+                  {[0, 1, 2].map((dot) => <span key={dot} className="size-2.5 rounded-full border border-white/80" />)}
+                </div>}
+              </div>
+            );
             return <CaseImageFigure key={i} image={image} natural className={lonelyLast ? "sm:col-span-2 sm:mx-auto sm:w-1/2" : undefined} />;
           })}
         </div>
