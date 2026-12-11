@@ -56,7 +56,6 @@ import lsCard from "@/assets/projects/la-serenissima/00-card.webp";
 import lsHero from "@/assets/projects/la-serenissima/01-hero.webp";
 import lsDuasVersoes from "@/assets/projects/la-serenissima/02-duas-versoes.webp";
 import lsPaleta from "@/assets/projects/la-serenissima/03-paleta.webp";
-import lsTipografia from "@/assets/projects/la-serenissima/04-tipografia.webp";
 import lsKeyVisual from "@/assets/projects/la-serenissima/05-key-visual.webp";
 import lsStoryboard from "@/assets/projects/la-serenissima/06-storyboard.webp";
 import lsAntesDoRotulo from "@/assets/projects/la-serenissima/07-antes-do-rotulo.webp";
@@ -609,7 +608,8 @@ const LA_SERENISSIMA: Project = {
       blocks: [
         { type: "facts", items: [
           { label: "Cliente", value: "La Serenissima — marca argentina de lácteos, desde 1929" },
-          { label: "Meu papel", value: "Direção de arte e criação das imagens" },
+          { label: "Agência", value: "MWiter" },
+          { label: "Meu papel", value: "Direção de arte e geração das imagens" },
           { label: "Entregas", value: "Estudo fotográfico com IA, key visual, kit para influenciadores e ponto de venda" },
           { label: "Produto", value: "Doce de Leite Tradicional 400g e Zero Lactose 250g" },
         ] },
@@ -622,7 +622,6 @@ const LA_SERENISSIMA: Project = {
       blocks: [
         { type: "text", title: "A cor vem do próprio doce", body: "A paleta foi tirada do próprio doce de leite — creme, caramelo, chocolate — com o vermelho da marca como ponto de atenção. As cenas foram escritas por momento de consumo, não por produto: o que muda de uma para outra é a hora do dia e quem está comendo." },
         { type: "image", size: "natural", image: LS_IMG(lsPaleta, 1600, 900, "Paleta do case em seis cores: creme, mostarda, laranja, caramelo, chocolate e vermelho da marca, com os códigos hexadecimais", "Seis cores tiradas da textura do produto") },
-        { type: "image", size: "natural", image: LS_IMG(lsTipografia, 1600, 900, "Amostras tipográficas: Montserrat Black para títulos e DM Sans para textos de apoio", "Montserrat nos títulos, DM Sans nos apoios") },
       ],
     },
     {
@@ -666,7 +665,8 @@ const LA_SERENISSIMA: Project = {
   ],
   credits: [
     { label: "Direção de arte", value: "Bianca Andrade" },
-    { label: "Estudo fotográfico com IA", value: "Bianca Andrade" },
+    { label: "Geração das imagens com IA", value: "Bianca Andrade" },
+    { label: "Agência", value: "MWiter" },
     { label: "Cliente", value: "La Serenissima" },
     { label: "Ano", value: "2026" },
   ],
