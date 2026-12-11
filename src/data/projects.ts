@@ -7,6 +7,7 @@
  * usam capas e links da publicação original. Os SEEDS são demonstrativos.
  */
 import { ESPRO } from "./espro";
+import { ANDUNO } from "./anduno";
 import solar from "@/assets/projects/solar.jpg";
 import festival from "@/assets/projects/festival.jpg";
 import revista from "@/assets/projects/revista.jpg";
@@ -1242,6 +1243,7 @@ export const PROJECTS: Project[] = [
   LA_SERENISSIMA,
   KIM,
   ESPRO,
+  ANDUNO,
   ...(SHOW_BEHANCE ? BEHANCE_PROJECTS : []),
   ...(SHOW_DEMOS ? SEEDS.slice(1).map(buildProject) : []),
 ];
