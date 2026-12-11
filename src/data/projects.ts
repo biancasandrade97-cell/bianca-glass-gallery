@@ -1241,6 +1241,37 @@ const DASA_GROUPS = [
   ["4-v2.webp", "4-v3.webp", "4-v4.webp", "4-v5.webp", "4-v6.webp", "4-v7.webp", "4-v8.webp"],
 ];
 const DASA_READY = ["00-capa.webp", "00-poster.webp", "00-motion.mp4", ...DASA_GROUPS.flat()].every(name => Boolean(dasaSrc(name)));
+const DASA_MOTION_FILES = import.meta.glob<string>("/src/assets/projects/dasa/motion/*.{webp,mp4}", { eager: true, query: "?url", import: "default" });
+const dasaMotionSrc = (name: string) => DASA_MOTION_FILES["/src/assets/projects/dasa/motion/" + name] ?? "";
+const DASA_MOTION_META = [
+  ["01", 1080, "Atalaia — Campanha pós-Copa"],
+  ["02", 1080, "Delboni — Campanha pós-Copa"],
+  ["03", 1920, "Vacinas — Herpes-zóster"],
+  ["04", 1080, "Exame — Campanha pós-Copa"],
+  ["05", 1920, "Black Friday — Junho e julho"],
+  ["06", 1080, "Frischmann — Atendimento domiciliar"],
+  ["07", 1080, "Frischmann — Agendamento Unidade Mulher"],
+  ["08", 1080, "Lavoisier — Nova unidade de Barueri · versão 1"],
+  ["09", 1920, "Lavoisier — Dia do Consumidor"],
+  ["10", 1080, "Lavoisier — Nova unidade de Barueri · versão 2"],
+] as const;
+const DASA_MOTION_READY = DASA_MOTION_META.every(([id]) => dasaMotionSrc(id + ".mp4") && dasaMotionSrc(id + ".webp"));
+const DASA_MOTION_VIDEOS = DASA_MOTION_META.map(([id, width, title]) => ({
+  src: dasaMotionSrc(id + ".mp4"), poster: dasaMotionSrc(id + ".webp"), width, height: 1080, alt: title, caption: title,
+}));
+const DASA_MOTION_SECTIONS: import("./types").CaseSection[] = DASA_MOTION_READY ? [{
+  id: "dasa-motion", kind: "extra", title: "Motion Design", blocks: [
+    { type: "text", title: "Comunicação em movimento", body: "Seleção de peças animadas para campanhas de saúde, serviços diagnósticos e ações promocionais, em formatos quadrados e horizontais." },
+    { type: "text", title: "Campanha pós-Copa", body: "Desdobramentos para Atalaia, Delboni e Exame." },
+    { type: "video-grid", columns: 3, videos: [DASA_MOTION_VIDEOS[0]!, DASA_MOTION_VIDEOS[1]!, DASA_MOTION_VIDEOS[3]!] },
+    { type: "text", title: "Serviços e novas unidades", body: "Atendimento domiciliar, Unidade Mulher e nova unidade de Barueri." },
+    { type: "video-grid", columns: 2, videos: [DASA_MOTION_VIDEOS[5]!, DASA_MOTION_VIDEOS[6]!, DASA_MOTION_VIDEOS[7]!, DASA_MOTION_VIDEOS[9]!] },
+    { type: "text", title: "Campanhas em formato horizontal", body: "Vacinação, Black Friday e Dia do Consumidor." },
+    { type: "video", video: DASA_MOTION_VIDEOS[2]! },
+    { type: "video-grid", columns: 2, videos: [DASA_MOTION_VIDEOS[4]!, DASA_MOTION_VIDEOS[8]!] },
+  ],
+}] : [];
+
 const DASA: Project = {
   id: "dasa",
   slug: "dasa",
@@ -1271,6 +1302,7 @@ const DASA: Project = {
       { type: "text", title: "Campanhas em diferentes formatos", body: "Posts e carrosséis apresentados em mockups de tela, preservando a composição de cada peça e a diversidade de linguagens das marcas representadas." },
       ...DASA_GROUPS[3]!.map((name, i) => ({ type: "image" as const, size: "natural" as const, image: dasaBoard(name, "Prancha de aplicações digitais " + (i + 1)) })),
     ] },
+    ...DASA_MOTION_SECTIONS,
     { id: "dasa-resultado", kind: "resultado", title: "Resultado", blocks: [
       { type: "text", title: "Diversidade visual, unidade na comunicação", body: "A seleção documenta diferentes abordagens visuais para mensagens de saúde, sem apresentar métricas de desempenho ou confirmação de veiculação." },
     ] },
