@@ -26,10 +26,6 @@ import seloVinilPoster from "@/assets/demo/selo-vinil-cover-poster.jpg.asset.jso
 import duetoCapaGif from "@/assets/projects/dueto/dueto-capa.gif";
 import duetoCapaPoster from "@/assets/projects/dueto/dueto-capa-poster.webp";
 import duetoLogo from "@/assets/projects/dueto/03-conceito-01.png.asset.json";
-import duetoStudy1 from "@/assets/projects/dueto/04-estudo-01.png.asset.json";
-import duetoStudy2 from "@/assets/projects/dueto/04-estudo-02.png.asset.json";
-import duetoStudy3 from "@/assets/projects/dueto/04-estudo-03.png.asset.json";
-import duetoStudy4 from "@/assets/projects/dueto/04-estudo-04.png.asset.json";
 import duetoFachadaExterna from "@/assets/projects/dueto/01-fachada-externa.webp";
 import duetoFachadaInterna from "@/assets/projects/dueto/02-fachada-interna.webp";
 import duetoEmbalagens from "@/assets/projects/dueto/03-embalagens.webp";
@@ -432,12 +428,6 @@ const DUETO: Project = {
       id: "dueto-processo", kind: "processo", title: "Processo",
       blocks: [
         { type: "text", title: "Exploração & desenvolvimento", body: "O projeto começou com 4 propostas de marca, 2 por designer. Fui a Designer 1 e criei a Proposta 1, com paleta definida no briefing, e a Proposta 2, com paleta livre. Cada proposta testou quatro opções de assinatura junto ao logotipo e foi aplicada em pote, copo e sacola. Depois da escolha do cliente, o logotipo foi refinado e o sistema foi desenvolvido na paleta terracota e oliva, com a assinatura \"É bom e faz bem\"." },
-        { type: "pair", images: [
-          duetoImage(duetoStudy1, 1254, 1254, "Estudo de embalagens Dueto em cobalto e amarelo"),
-          duetoImage(duetoStudy2, 1254, 1254, "Estudo de cartaz com o logotipo Dueto ampliado"),
-        ] },
-        { type: "image", size: "full", image: duetoImage(duetoStudy3, 1672, 941, "Exploração da identidade Dueto em paleta pastel com vinho") },
-        { type: "image", size: "full", image: duetoImage(duetoStudy4, 1672, 941, "Exploração da identidade Dueto com listras e paleta pastel com vinho") },
       ],
     },
     {

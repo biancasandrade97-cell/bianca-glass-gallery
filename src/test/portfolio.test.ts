@@ -47,8 +47,8 @@ describe("portfolio rules", () => {
     const allImages = dueto?.sections.flatMap((section) => section.blocks.flatMap((block) =>
       block.type === "image" ? [block.image] : block.type === "pair" ? block.images : []
     )) ?? [];
-    expect(allImages).toHaveLength(18);
-    expect(new Set(allImages.map((image) => image.src)).size).toBe(18);
+    expect(allImages).toHaveLength(14);
+    expect(new Set(allImages.map((image) => image.src)).size).toBe(14);
     expect(allImages.every((image) => image.fit === "contain")).toBe(true);
   });
 
