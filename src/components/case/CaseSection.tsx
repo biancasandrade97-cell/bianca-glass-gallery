@@ -58,6 +58,12 @@ export function CaseBlockView({ block, index }: { block: CaseBlock; index: numbe
       );
     case "video":
       return <CaseVideoFigure video={block.video} />;
+    case "video-grid":
+      return (
+        <div className={cn("grid items-start gap-5", block.columns === 3 ? "sm:grid-cols-2 lg:grid-cols-3" : "sm:grid-cols-2")}>
+          {block.videos.map((video) => <CaseVideoFigure key={video.src} video={video} frame={video.width === video.height ? "aspect-square" : "aspect-[16/9]"} />)}
+        </div>
+      );
     case "pair":
       return (
         <div className="grid gap-5 sm:grid-cols-2">
