@@ -551,6 +551,7 @@ const TORRESMOFEST: Project = {
           { label: "Entregas", value: "Identidade visual, símbolo, sistema gráfico, aplicações, social media" },
         ] },
         { type: "text", title: "Um festival que nasceu da mesa de bar", body: "Desde 2019, o TorresmoFest leva o torresmo, um clássico da comida de boteco brasileira, para o centro de um festival com música, chope e muita gente reunida." },
+        { type: "video", video: { src: tofLogoAnimado, poster: tofLogoPoster, width: 1280, height: 720, loop: true, alt: "Animação do logo TorresmoFest: o O em espiral se desenha e vira a cauda do porco, seguido da assinatura O original festival do torresmo, desde 2019", caption: "Logo animado" } },
         { type: "image", size: "natural", image: TOF_IMG(tofEntrada, 1600, 900, "Entrada do TorresmoFest à noite, com pórtico da marca e público chegando ao festival") },
         { type: "facts", items: [
           { label: "Desafio", value: "Dar ao festival uma marca à altura dessa energia. A identidade precisava funcionar em todos os pontos de contato — do food truck ao feed — e ser reconhecível de longe, em meio à movimentação do evento." },
@@ -562,7 +563,6 @@ const TORRESMOFEST: Project = {
       id: "torresmofest-conceito", kind: "conceito", title: "Conceito",
       blocks: [
         { type: "text", title: "O \"O\" que vira rabinho de porco", body: "A ideia central nasce do próprio nome. A letra \"O\" de TorresMO ganha vida e vira a cauda enrolada do porco: um gesto simples que conecta o nome ao universo da marca e dá ao logo um movimento festivo, quase de brinde." },
-        { type: "video", video: { src: tofLogoAnimado, poster: tofLogoPoster, width: 1280, height: 720, loop: true, alt: "Animação do logo TorresmoFest: o O em espiral se desenha e vira a cauda do porco, seguido da assinatura O original festival do torresmo, desde 2019", caption: "Logo animado" } },
         { type: "text", body: "O lettering desenhado à mão, com traço rústico, traz o calor do boteco e da comida feita na hora. O laranja intenso lembra o torresmo pururuca e a fritura no ponto; o preto dá contraste e presença à noite, quando o festival acontece." },
         { type: "image", size: "natural", image: TOF_IMG(tofAvatares, 1600, 900, "Três avatares do TorresmoFest para redes sociais: porco com o O em espiral e duas versões da sigla TOf", "Avatares para redes sociais") },
       ],
