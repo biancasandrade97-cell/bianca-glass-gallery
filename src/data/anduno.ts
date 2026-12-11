@@ -1,7 +1,7 @@
 import type { Project, CaseImage } from "./types";
 import characters from "@/assets/projects/anduno/01-personagens.webp";
 import cover from "@/assets/projects/anduno/00-capa.webp";
-import logo from "@/assets/projects/anduno/05-logo.webp";
+import logo from "@/assets/projects/anduno/11-logo-horizontal.webp";
 import variants from "@/assets/projects/anduno/06-variacoes.webp";
 import applications from "@/assets/projects/anduno/10-aplicacoes.webp";
 import mosaic from "@/assets/projects/anduno/03-mosaico.webp";
@@ -25,7 +25,7 @@ export const ANDUNO: Project = {
     ]},
     {id:"anduno-logo",kind:"conceito",title:"Logotipo",blocks:[
       {type:"text",body:"A assinatura combina tipografia de presença marcante e um elemento ilustrado, traduzindo a personalidade criativa da marca."},
-      {type:"image",size:"natural",image:editorial(logo,"Estudo editorial do logotipo Anduno e detalhes ampliados")}
+      {type:"image",size:"natural",image:{src:logo,width:2048,height:788,fit:"contain",alt:"Assinatura horizontal, variação vertical e dois símbolos da Anduno em painéis amarelo, branco e preto"}}
     ]},
     {id:"anduno-variacoes",kind:"conceito",title:"Variações do logotipo",blocks:[
       {type:"text",body:"Assinaturas horizontais e verticais, símbolo e grafismos permitem explorar diferentes composições e formatos."},
