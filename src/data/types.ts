@@ -39,6 +39,7 @@ export type CaseBlock =
   /** "natural" mostra a imagem inteira na proporção original (pranchas largas). */
   | { type: "image"; image: CaseImage; size?: "full" | "inset" | "natural" }
   | { type: "video"; video: CaseVideo }
+  | { type: "video-grid"; videos: CaseVideo[]; columns: 2 | 3 }
   | { type: "pair"; images: [CaseImage, CaseImage] }
   | { type: "gallery"; images: CaseImage[] }
   | { type: "detail"; image: CaseImage; note: string }
