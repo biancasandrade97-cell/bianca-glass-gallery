@@ -56,14 +56,21 @@ import lsCard from "@/assets/projects/la-serenissima/00-card.webp";
 import lsHero from "@/assets/projects/la-serenissima/01-hero.webp";
 import lsDuasVersoes from "@/assets/projects/la-serenissima/02-duas-versoes.webp";
 import lsPaleta from "@/assets/projects/la-serenissima/03-paleta.webp";
-import lsKeyVisual from "@/assets/projects/la-serenissima/05-key-visual.webp";
-import lsStoryboard from "@/assets/projects/la-serenissima/06-storyboard.webp";
 import lsAntesDoRotulo from "@/assets/projects/la-serenissima/07-antes-do-rotulo.webp";
-import lsCenaSorvete from "@/assets/projects/la-serenissima/08-cena-sorvete.webp";
-import lsCenaCafe from "@/assets/projects/la-serenissima/09-cena-cafe.webp";
-import lsCenaMordida from "@/assets/projects/la-serenissima/10-cena-mordida.webp";
-import lsKit from "@/assets/projects/la-serenissima/11-kit.webp";
-import lsPdv from "@/assets/projects/la-serenissima/12-pdv.webp";
+import lsB1 from "@/assets/projects/la-serenissima/pranchetas/b1-desafio.webp";
+import lsB2 from "@/assets/projects/la-serenissima/pranchetas/b2-cenas.webp";
+import lsB3 from "@/assets/projects/la-serenissima/pranchetas/b3-storyboard.webp";
+import lsB4 from "@/assets/projects/la-serenissima/pranchetas/b4-desdobramentos.webp";
+import lsB5 from "@/assets/projects/la-serenissima/pranchetas/b5-galeria.webp";
+import lsP1 from "@/assets/projects/la-serenissima/pranchetas/p1-destaques.webp";
+import lsP2 from "@/assets/projects/la-serenissima/pranchetas/p2-cenarios.webp";
+import lsP3 from "@/assets/projects/la-serenissima/pranchetas/p3-pontos.webp";
+import lsP4 from "@/assets/projects/la-serenissima/pranchetas/p4-processo.webp";
+import lsP5 from "@/assets/projects/la-serenissima/pranchetas/p5-abertura.webp";
+import lsP6 from "@/assets/projects/la-serenissima/pranchetas/p6-estudo-ia.webp";
+import lsP7 from "@/assets/projects/la-serenissima/pranchetas/p7-sobremesa.webp";
+import lsP8 from "@/assets/projects/la-serenissima/pranchetas/p8-produto.webp";
+import lsP9 from "@/assets/projects/la-serenissima/pranchetas/p9-cafe-pessoas.webp";
 
 import behance223430571 from "@/assets/projects/behance/223430571.webp.asset.json";
 import behance217516425 from "@/assets/projects/behance/217516425.webp.asset.json";
@@ -611,10 +618,10 @@ const LA_SERENISSIMA: Project = {
           { label: "Agência", value: "MWiter" },
           { label: "Meu papel", value: "Direção de arte e geração das imagens" },
           { label: "Entregas", value: "Estudo fotográfico com IA, key visual, kit para influenciadores e ponto de venda" },
-          { label: "Produto", value: "Doce de Leite Tradicional 400g e Zero Lactose 250g" },
         ] },
         { type: "text", title: "A embalagem ainda não existia", body: "Quando a campanha começou não havia produto em prateleira nem amostra para fotografar — só o arquivo da arte final. Em vez de esperar a produção, o estudo fotográfico inteiro foi criado com IA generativa." },
-        { type: "image", size: "natural", image: LS_IMG(lsDuasVersoes, 1400, 1738, "Duas mãos seguram os potes de Doce de Leite Tradicional 400g e Zero Lactose 250g com colheres", "As duas versões da nova embalagem") },
+        { type: "image", size: "natural", image: LS_IMG(lsDuasVersoes, 1400, 1738, "Duas mãos seguram os potes de Doce de Leite Tradicional 400g e Zero Lactose 250g com colheres", "Tradicional 400g e Zero Lactose 250g") },
+        { type: "image", size: "natural", image: LS_IMG(lsB1, 1400, 1750, "Prancheta de campanha com o título Sem estúdio, sem produto, as duas embalagens e quatro cenas sobre ondas laranja", "O desafio em uma prancheta") },
       ],
     },
     {
@@ -622,6 +629,7 @@ const LA_SERENISSIMA: Project = {
       blocks: [
         { type: "text", title: "A cor vem do próprio doce", body: "A paleta foi tirada do próprio doce de leite — creme, caramelo, chocolate — com o vermelho da marca como ponto de atenção. As cenas foram escritas por momento de consumo, não por produto: o que muda de uma para outra é a hora do dia e quem está comendo." },
         { type: "image", size: "natural", image: LS_IMG(lsPaleta, 1600, 900, "Paleta do case em seis cores: creme, mostarda, laranja, caramelo, chocolate e vermelho da marca, com os códigos hexadecimais", "Seis cores tiradas da textura do produto") },
+        { type: "image", size: "natural", image: LS_IMG(lsB2, 1400, 1750, "Prancheta Cenas de consumo, sem estúdio, com o packshot Zero Lactose e seis cenas do produto em uso", "Sete cenários de consumo, do café da manhã ao pós-treino") },
       ],
     },
     {
@@ -634,20 +642,16 @@ const LA_SERENISSIMA: Project = {
           { label: "03 · Geração e curadoria", value: "22 storyboards e 198 quadros gerados; os melhores seguiram para refinamento." },
           { label: "04 · Retoque do rótulo", value: "Ajuste manual de tipografia, selo e proporção do pote em cada foto escolhida." },
         ] },
-        { type: "image", size: "natural", image: LS_IMG(lsStoryboard, 1200, 1607, "Grade de nove quadros gerada com IA mostrando variações da mesma cena de café da manhã", "Storyboard de nove quadros por cena") },
         { type: "image", size: "natural", image: LS_IMG(lsAntesDoRotulo, 1100, 1476, "Potes de doce de leite gerados por IA ainda sem o rótulo aplicado", "Geração base, antes da aplicação do rótulo") },
+        { type: "image", size: "natural", image: LS_IMG(lsB3, 1300, 2700, "Prancheta de processo com cinco grades de storyboard de nove quadros e o total de 22 storyboards e 198 quadros", "Das grades de nove quadros à cena final") },
       ],
     },
     {
       id: "la-serenissima-aplicacoes", kind: "aplicacoes", title: "Aplicações",
       blocks: [
         { type: "text", title: "Da mídia paga à gôndola", body: "O mesmo banco de imagens abasteceu três frentes: mídia paga, com os key visuals; influência, com o kit enviado a creators; e loja, com totem, balcão e gôndola." },
-        { type: "image", size: "natural", image: LS_IMG(lsKeyVisual, 1600, 1098, "Key visual de lançamento com as duas embalagens, ondas laranja e a assinatura Irresistível como sempre", "Key visual de lançamento para mídia paga") },
-        { type: "image", size: "natural", image: LS_IMG(lsCenaSorvete, 1100, 1492, "Calda de doce de leite escorrendo sobre uma bola de sorvete, com a embalagem ao fundo", "Cena de sobremesa") },
-        { type: "image", size: "natural", image: LS_IMG(lsCenaCafe, 1300, 1614, "Mesa de café da manhã vista de cima com torradas, café e potinhos de doce de leite", "Café da manhã, visto de cima") },
-        { type: "image", size: "natural", image: LS_IMG(lsCenaMordida, 1100, 1492, "Close de uma pessoa mordendo uma fatia de pão coberta de doce de leite", "A primeira mordida") },
-        { type: "image", size: "natural", image: LS_IMG(lsKit, 1600, 900, "Caixa de kit para influenciadores com as duas embalagens e materiais da campanha", "Kit enviado a creators no lançamento") },
-        { type: "image", size: "natural", image: LS_IMG(lsPdv, 1600, 900, "Materiais de ponto de venda: totem, display de balcão e gôndola com as embalagens", "Ponto de venda: totem, balcão e gôndola") },
+        { type: "image", size: "natural", image: LS_IMG(lsB4, 1400, 1750, "Prancheta Do KV ao ponto de venda, com os três key visuals, o kit de influenciador e os materiais de loja", "Key visual, kit de influenciador e ponto de venda") },
+        { type: "image", size: "natural", image: LS_IMG(lsB5, 1300, 2452, "Prancheta de galeria com as cenas da campanha em tamanho grande: torradas, pós-treino, bolo, receita e as duas embalagens", "A campanha com as fotos em primeiro plano") },
       ],
     },
     {
@@ -669,6 +673,25 @@ const LA_SERENISSIMA: Project = {
     { label: "Agência", value: "MWiter" },
     { label: "Cliente", value: "La Serenissima" },
     { label: "Ano", value: "2026" },
+  ],
+  appendix: [
+    {
+      id: "la-serenissima-pranchetas", kind: "extra", title: "Pranchetas da apresentação",
+      blocks: [
+        { type: "text", body: "As versões apresentadas ao cliente, com a campanha organizada de formas diferentes: grade de destaques, galeria de cenas, processo e desdobramentos." },
+        { type: "boards", images: [
+          LS_IMG(lsP1, 900, 1125, "Prancheta de destaques com o key visual, o packshot, cenas e o selo de 100% das fotos geradas com IA"),
+          LS_IMG(lsP2, 900, 1125, "Prancheta de cenários com as sete cenas de consumo numeradas sobre fundo chocolate"),
+          LS_IMG(lsP3, 900, 1125, "Prancheta Uma campanha, todos os pontos, com key visuals, kit e ponto de venda sobre fundo laranja"),
+          LS_IMG(lsP4, 900, 1125, "Prancheta de processo com a arte da embalagem, a geração base e o rótulo aplicado"),
+          LS_IMG(lsP5, 900, 1777, "Prancheta de abertura com as fotos em destaque e o key visual em largura cheia"),
+          LS_IMG(lsP6, 900, 1637, "Prancheta do estudo fotográfico com a textura do doce de leite em faixa e as cenas em grade"),
+          LS_IMG(lsP7, 900, 1918, "Prancheta de sobremesa com sorvete, bolo, panqueca e calda de doce de leite"),
+          LS_IMG(lsP8, 900, 1927, "Prancheta de produto com as duas embalagens em mãos, colheres e cenas de academia"),
+          LS_IMG(lsP9, 900, 1956, "Prancheta de café e pessoas com torradas, close da mordida e degustação"),
+        ] },
+      ],
+    },
   ],
   cta: { title: "Quer lançar um produto antes de ele existir na prateleira?", label: "Fale comigo", href: "/contato" },
 };
