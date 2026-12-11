@@ -44,7 +44,27 @@ export type CaseBlock =
   | { type: "detail"; image: CaseImage; note: string }
   | { type: "note"; text: string }
   /** Pranchas inteiras, na proporção original, em grade de 2 colunas. */
-  | { type: "boards"; images: CaseImage[] };
+  | { type: "boards"; images: CaseImage[] }
+  /** Folha de marca: paleta com nome e hex + especimes tipograficos. */
+  | { type: "brand"; palette: BrandSwatch[]; fonts: BrandFont[] }
+  /** Posts de redes sociais em grade de 3 colunas, proporcao 4:5. */
+  | { type: "social"; images: CaseImage[] };
+
+export interface BrandSwatch {
+  name: string;
+  /** Cor em hexadecimal, ex.: "#FF5A00" */
+  hex: string;
+}
+
+export interface BrandFont {
+  name: string;
+  /** Uso da fonte na marca, ex.: "Titulos" */
+  role: string;
+  /** Pesos/estilos usados, ex.: "Bold · Italic" */
+  styles?: string;
+  /** Frase curta exibida no especime */
+  sample: string;
+}
 
 export type SectionKind = "contexto" | "conceito" | "processo" | "aplicacoes" | "resultado" | "extra";
 

@@ -5,6 +5,7 @@ import { cn } from "@/lib/utils";
 import { DecorativeNote } from "@/components/scrapbook/DecorativeNote";
 import { CaseImageFigure } from "./CaseImageFigure";
 import { CaseVideoFigure } from "./CaseVideoFigure";
+import { CaseBrandSheet } from "./CaseBrandSheet";
 
 interface CaseSectionProps {
   number: number;
@@ -83,6 +84,14 @@ export function CaseBlockView({ block, index }: { block: CaseBlock; index: numbe
             const lonelyLast = block.images.length % 2 === 1 && i === block.images.length - 1;
             return <CaseImageFigure key={i} image={image} natural className={lonelyLast ? "sm:col-span-2 sm:mx-auto sm:w-1/2" : undefined} />;
           })}
+        </div>
+      );
+    case "brand":
+      return <CaseBrandSheet palette={block.palette} fonts={block.fonts} />;
+    case "social":
+      return (
+        <div className="grid grid-cols-2 gap-3 sm:grid-cols-3 sm:gap-4">
+          {block.images.map((image, i) => <CaseImageFigure key={i} image={image} frame="aspect-[4/5]" />)}
         </div>
       );
     case "note":
