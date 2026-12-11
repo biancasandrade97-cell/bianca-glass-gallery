@@ -40,13 +40,35 @@ import duetoDelivery from "@/assets/projects/dueto/11-embalagens-delivery.webp";
 import duetoVitrine from "@/assets/projects/dueto/12-vitrine.webp";
 import duetoPotes from "@/assets/projects/dueto/13-potes.webp";
 
-import tofCapa from "@/assets/projects/torresmofest/00-capa.webp";
-import tofHero from "@/assets/projects/torresmofest/01-hero.webp";
-import tofIdentidade from "@/assets/projects/torresmofest/02-identidade.webp";
-import tofSabor from "@/assets/projects/torresmofest/03-sabor-em-destaque.webp";
-import tofAplicacoes from "@/assets/projects/torresmofest/04-aplicacoes.webp";
-import tofSocial from "@/assets/projects/torresmofest/05-social-media.webp";
-import tofExperiencia from "@/assets/projects/torresmofest/06-experiencia-da-marca.webp";
+import tofCapa from "@/assets/projects/torresmofest/10-capa.webp";
+import tofEntrada from "@/assets/projects/torresmofest/11-entrada.webp";
+import tofLogoAnimado from "@/assets/projects/torresmofest/12-logo-animado.mp4";
+import tofLogoPoster from "@/assets/projects/torresmofest/12-logo-animado-poster.webp";
+import tofAvatares from "@/assets/projects/torresmofest/13-avatares.webp";
+import tofMacro from "@/assets/projects/torresmofest/20-macro.webp";
+import tofPinca from "@/assets/projects/torresmofest/21-pinca.webp";
+import tofLimao from "@/assets/projects/torresmofest/22-limao.webp";
+import tofMolho from "@/assets/projects/torresmofest/23-molho.webp";
+import tofBebida from "@/assets/projects/torresmofest/24-bebida.webp";
+import tofSal from "@/assets/projects/torresmofest/25-sal.webp";
+import tofAlecrim from "@/assets/projects/torresmofest/26-alecrim.webp";
+import tofFoodTruck from "@/assets/projects/torresmofest/30-food-truck.webp";
+import tofCaixa from "@/assets/projects/torresmofest/31-caixa.webp";
+import tofBandeja from "@/assets/projects/torresmofest/32-bandeja.webp";
+import tofCopo from "@/assets/projects/torresmofest/33-copo.webp";
+import tofAvental from "@/assets/projects/torresmofest/34-avental.webp";
+import tofEcobag from "@/assets/projects/torresmofest/35-ecobag.webp";
+import tofBandeira from "@/assets/projects/torresmofest/36-bandeira.webp";
+import tofPlaca from "@/assets/projects/torresmofest/37-placa.webp";
+import tofPost1 from "@/assets/projects/torresmofest/40-post-1.webp";
+import tofPost2 from "@/assets/projects/torresmofest/40-post-2.webp";
+import tofPost3 from "@/assets/projects/torresmofest/40-post-3.webp";
+import tofPost4 from "@/assets/projects/torresmofest/40-post-4.webp";
+import tofPost5 from "@/assets/projects/torresmofest/40-post-5.webp";
+import tofPost6 from "@/assets/projects/torresmofest/40-post-6.webp";
+import tofPublico from "@/assets/projects/torresmofest/50-publico.webp";
+import tofPortico from "@/assets/projects/torresmofest/51-portico.webp";
+import tofPublico2 from "@/assets/projects/torresmofest/52-publico-2.webp";
 import tofTeste1 from "@/assets/projects/torresmofest/07-teste-01.webp";
 import tofTeste2 from "@/assets/projects/torresmofest/07-teste-02.webp";
 import tofTeste3 from "@/assets/projects/torresmofest/07-teste-03.webp";
@@ -492,12 +514,19 @@ const DUETO: Project = {
 
 /* ---------- TorresmoFest ---------- */
 
+/** Foto do pacote FullHD: inteira quando "natural", recortada pela moldura nos pares e grades. */
+const TOF_IMG = (src: string, width: number, height: number, alt: string, caption?: string): CaseImage => ({
+  src, width, height, alt, ...(caption ? { caption } : {}),
+});
+
 const TOF_BOARD = (src: string, width: number, height: number, alt: string, caption?: string): CaseImage => ({
-  src, width, height, alt, fit: "contain", ...(caption ? { caption } : {}),
+  ...TOF_IMG(src, width, height, alt, caption), fit: "contain",
 });
 
 const TOF_TESTE = (src: string, n: number): CaseImage =>
   TOF_BOARD(src, 1122, 1402, `Prancha de teste ${n} da identidade TorresmoFest, com variações de logo, paleta, embalagens e peças do festival`);
+
+const TOF_POST = (src: string, alt: string): CaseImage => TOF_IMG(src, 588, 735, alt);
 
 const TORRESMOFEST: Project = {
   id: "torresmofest",
@@ -505,13 +534,8 @@ const TORRESMOFEST: Project = {
   title: "TorresmoFest",
   year: 2023,
   categories: ["design-grafico", "branding"],
-  thumbnail: {
-    src: tofCapa,
-    width: 2513,
-    height: 1495,
-    alt: "Logo TorresmoFest sobre fundo escuro, com torresmo, chope e limão em destaque",
-  },
-  hero: TOF_BOARD(tofHero, 1920, 718, "Abertura do case: logo TorresmoFest, título \"O festival do torresmo que reúne pessoas\" e torresmo em close"),
+  thumbnail: TOF_IMG(tofCapa, 1672, 941, "Logo TorresmoFest sobre fundo escuro, com torresmo pururuca, molho e limão em destaque"),
+  hero: TOF_BOARD(tofCapa, 1672, 941, "Abertura do case: logo TorresmoFest — o original festival do torresmo, desde 2019 — sobre uma tábua de torresmo pururuca"),
   featured: true,
   demo: false,
   accent: "sun",
@@ -527,6 +551,7 @@ const TORRESMOFEST: Project = {
           { label: "Entregas", value: "Identidade visual, símbolo, sistema gráfico, aplicações, social media" },
         ] },
         { type: "text", title: "Um festival que nasceu da mesa de bar", body: "Desde 2019, o TorresmoFest leva o torresmo, um clássico da comida de boteco brasileira, para o centro de um festival com música, chope e muita gente reunida." },
+        { type: "image", size: "natural", image: TOF_IMG(tofEntrada, 1600, 900, "Entrada do TorresmoFest à noite, com pórtico da marca e público chegando ao festival") },
         { type: "facts", items: [
           { label: "Desafio", value: "Dar ao festival uma marca à altura dessa energia. A identidade precisava funcionar em todos os pontos de contato — do food truck ao feed — e ser reconhecível de longe, em meio à movimentação do evento." },
           { label: "Objetivo", value: "Criar uma marca contemporânea, festiva e cheia de sabor, que transformasse a tradição do torresmo em experiência e desse consistência à comunicação do festival." },
@@ -537,37 +562,80 @@ const TORRESMOFEST: Project = {
       id: "torresmofest-conceito", kind: "conceito", title: "Conceito",
       blocks: [
         { type: "text", title: "O \"O\" que vira rabinho de porco", body: "A ideia central nasce do próprio nome. A letra \"O\" de TorresMO ganha vida e vira a cauda enrolada do porco: um gesto simples que conecta o nome ao universo da marca e dá ao logo um movimento festivo, quase de brinde." },
+        { type: "video", video: { src: tofLogoAnimado, poster: tofLogoPoster, width: 1280, height: 720, loop: true, alt: "Animação do logo TorresmoFest: o O em espiral se desenha e vira a cauda do porco, seguido da assinatura O original festival do torresmo, desde 2019", caption: "Logo animado" } },
         { type: "text", body: "O lettering desenhado à mão, com traço rústico, traz o calor do boteco e da comida feita na hora. O laranja intenso lembra o torresmo pururuca e a fritura no ponto; o preto dá contraste e presença à noite, quando o festival acontece." },
-        { type: "image", size: "natural", image: TOF_BOARD(tofIdentidade, 1920, 661, "Prancha de identidade TorresmoFest: conceito do O que vira cauda de porco, variações oficiais do logo, avatares, paleta, tipografia e elementos de apoio", "Símbolo, variações oficiais e avatares para redes sociais") },
+        { type: "image", size: "natural", image: TOF_IMG(tofAvatares, 1600, 900, "Três avatares do TorresmoFest para redes sociais: porco com o O em espiral e duas versões da sigla TOf", "Avatares para redes sociais") },
       ],
     },
     {
       id: "torresmofest-processo", kind: "processo", title: "Processo",
       blocks: [
         { type: "text", title: "Do símbolo ao sistema", body: "Com o símbolo definido, a marca virou um sistema visual completo, pensado para ser aplicado com rapidez em dezenas de peças." },
+        { type: "brand",
+          palette: [
+            { name: "Laranja", hex: "#FF5A00" },
+            { name: "Preto", hex: "#1A1A1A" },
+            { name: "Creme", hex: "#FFF2E4" },
+            { name: "Marrom", hex: "#8B4F2E" },
+          ],
+          fonts: [
+            { name: "Hansief Rough", role: "Títulos e destaques", sample: "O festival do torresmo que reúne pessoas" },
+            { name: "Acumin", role: "Textos, apoios e aplicações", styles: "Regular · Bold", sample: "Torresmo pururuca, chope gelado e boa música." },
+          ] },
         { type: "facts", items: [
           { label: "01 · Símbolo e lettering", value: "O \"O\" em espiral foi refinado até funcionar sozinho, como ícone, e dentro do logo." },
-          { label: "02 · Paleta", value: "Quatro cores tiradas do próprio torresmo e do ambiente do festival: Laranja #FF5A00, Preto #1A1A1A, Creme #FFF2E4 e Marrom #8B4F2E." },
-          { label: "03 · Tipografia", value: "Hansief Rough nos títulos e destaques, pelo traço manual e expressivo; Acumin nos textos, apoios e aplicações, pela leitura limpa." },
-          { label: "04 · Elementos de apoio", value: "Swooshes, raios de \"brilho\" e o porco em silhueta dão ritmo às peças e conectam todas as aplicações." },
+          { label: "02 · Elementos de apoio", value: "Swooshes, raios de \"brilho\" e o porco em silhueta dão ritmo às peças e conectam todas as aplicações." },
         ] },
-        { type: "image", size: "natural", image: TOF_BOARD(tofSabor, 1920, 563, "Prancha Sabor em destaque: torresmo em diferentes ângulos, com limão, molho e chope", "O produto sempre como protagonista") },
+        { type: "text", title: "Sabor em destaque", body: "O produto é sempre o protagonista: o torresmo em diferentes ângulos, texturas e combinações que despertam o apetite." },
+        { type: "image", size: "natural", image: TOF_IMG(tofMacro, 1600, 900, "Close de torresmo pururuca em uma cumbuca de madeira, com a crosta estalando") },
+        { type: "gallery", images: [
+          TOF_IMG(tofPinca, 1200, 675, "Pinça servindo um pedaço de torresmo"),
+          TOF_IMG(tofLimao, 1200, 675, "Limão espremido sobre torresmo"),
+          TOF_IMG(tofMolho, 1200, 675, "Torresmo mergulhado em molho"),
+          TOF_IMG(tofBebida, 1200, 675, "Torresmo acompanhado de chope gelado"),
+          TOF_IMG(tofSal, 1200, 675, "Flor de sal caindo sobre torresmo"),
+          TOF_IMG(tofAlecrim, 1200, 675, "Torresmo finalizado com alecrim"),
+        ] },
       ],
     },
     {
       id: "torresmofest-aplicacoes", kind: "aplicacoes", title: "Aplicações",
       blocks: [
         { type: "text", title: "A marca em todos os pontos de contato", body: "A marca ganha vida em diferentes pontos de contato, criando uma experiência completa, consistente e memorável. Do food truck ao copo de chope, cada peça foi pensada para chamar atenção no meio do festival e virar foto." },
-        { type: "image", size: "natural", image: TOF_BOARD(tofAplicacoes, 1920, 732, "Aplicações TorresmoFest: food truck, caixa para viagem, bandeja, copo, guardanapo, ecobag, avental, boné, adesivos, wind banner e placa", "Food truck, embalagens, uniforme, brindes e sinalização") },
+        { type: "image", size: "natural", image: TOF_IMG(tofFoodTruck, 1600, 900, "Food truck preto do TorresmoFest com logo vertical e swooshes laranja", "Food truck") },
+        { type: "pair", images: [
+          TOF_IMG(tofCaixa, 1200, 675, "Caixa para viagem com o logo TorresmoFest", "Embalagem para viagem"),
+          TOF_IMG(tofBandeja, 1200, 675, "Bandeja de serviço com o padrão gráfico do festival", "Bandeja de serviço"),
+        ] },
+        { type: "pair", images: [
+          TOF_IMG(tofCopo, 1200, 675, "Copo de chope com o símbolo do O em espiral", "Copo de chope"),
+          TOF_IMG(tofAvental, 1200, 675, "Avental da equipe com o logo vertical", "Uniforme da equipe"),
+        ] },
+        { type: "pair", images: [
+          TOF_IMG(tofEcobag, 1200, 675, "Ecobag creme com o logo TorresmoFest", "Ecobag"),
+          TOF_IMG(tofBandeira, 1200, 675, "Wind banner do TorresmoFest no festival", "Wind banner"),
+        ] },
+        { type: "image", size: "natural", image: TOF_IMG(tofPlaca, 1600, 900, "Placa de sinalização com o logo e os elementos de apoio", "Sinalização") },
         { type: "text", title: "Social media", body: "Uma linguagem digital que dá água na boca, engaja o público e amplia a experiência do festival. Títulos grandes na Hansief Rough, fotos de produto em close e chamadas bem-humoradas aproximam a marca do público antes, durante e depois do evento." },
-        { type: "image", size: "natural", image: TOF_BOARD(tofSocial, 1920, 377, "Posts de social media do TorresmoFest com torresmo em close, chope e chamadas em lettering", "Humor, apetite e convite para a próxima edição") },
+        { type: "social", images: [
+          TOF_POST(tofPost1, "Post 3 sinais de que tá na hora de voltar pro TorresmoFest"),
+          TOF_POST(tofPost2, "Post combinação perfeita: chopp e torresmo"),
+          TOF_POST(tofPost3, "Post Bem-vindo, Outubro, com a agenda do mês"),
+          TOF_POST(tofPost4, "Post Lendas do Rock com a atração musical do festival"),
+          TOF_POST(tofPost5, "Post de brinde com chope e torresmo"),
+          TOF_POST(tofPost6, "Post bem-humorado: não é fome, é vontade de torresmo"),
+        ] },
       ],
     },
     {
       id: "torresmofest-resultado", kind: "resultado", title: "Resultado",
       blocks: [
         { type: "text", title: "Mais que um festival, uma experiência de marca", body: "O TorresmoFest ganhou uma identidade própria, reconhecível do food truck ao feed. O sistema visual deu à equipe agilidade para produzir peças com consistência e transformou o festival em uma celebração da boa comida, do encontro entre pessoas e da cultura do torresmo." },
-        { type: "image", size: "natural", image: TOF_BOARD(tofExperiencia, 1920, 359, "Público no festival TorresmoFest à noite, com wind banner e pórtico de entrada com a marca", "O festival como ponto de encontro: comida, música e gente") },
+        { type: "image", size: "natural", image: TOF_IMG(tofPublico, 1600, 900, "Público reunido no TorresmoFest à noite, entre luzes e tendas", "O festival como ponto de encontro: comida, música e gente") },
+        { type: "pair", images: [
+          TOF_IMG(tofPortico, 1200, 675, "Pórtico de entrada do festival com a marca TorresmoFest"),
+          TOF_IMG(tofPublico2, 1200, 675, "Pessoas aproveitando o festival TorresmoFest"),
+        ] },
       ],
     },
   ],

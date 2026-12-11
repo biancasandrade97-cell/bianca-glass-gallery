@@ -111,9 +111,13 @@ describe("portfolio rules", () => {
     expect(router.matchRoutes("/cases/marca-solar").at(-1)?.routeId).not.toBe("/cases/$slug");
   });
 
-  it("preserves the TorresmoFest narrative, full boards and contact CTA", () => {
+  it("preserves the TorresmoFest narrative, brand sheet, social grid, test boards and contact CTA", () => {
     const project = PROJECTS.find((p) => p.id === "torresmofest")!;
-    expect(project.hero?.width).toBe(1920);
+    expect(project.hero?.fit).toBe("contain");
+    const blocks = project.sections.flatMap((s) => s.blocks);
+    expect(blocks.some((b) => b.type === "brand")).toBe(true);
+    const social = blocks.find((b) => b.type === "social");
+    if (social?.type === "social") expect(social.images.length % 3).toBe(0);
     expect(project.sections.map((s) => s.kind)).toEqual(["contexto", "conceito", "processo", "aplicacoes", "resultado"]);
     const boards = project.appendix?.flatMap((s) => s.blocks).find((b) => b.type === "boards");
     expect(boards?.type).toBe("boards");
