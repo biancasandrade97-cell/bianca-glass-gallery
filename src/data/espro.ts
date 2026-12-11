@@ -39,7 +39,7 @@ export const ESPRO: Project = {
     "branding",
     "design-grafico"
   ],
-  "thumbnail": ES_IMG(es0, 1388, 752, "Marca Espro sobre fundo azul-marinho"),
+  "thumbnail": { ...ES_IMG(es0, 1388, 752, "Marca Espro sobre fundo azul-marinho"), fit: "cover" },
   "hero": ES_IMG(es1, 1920, 1080, "KV Avaliação de Desempenho com Impulse Up, retrato feminino e setas coloridas"),
   "featured": true,
   "demo": false,
