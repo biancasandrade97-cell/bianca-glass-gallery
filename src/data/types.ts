@@ -48,6 +48,8 @@ export type CaseBlock =
   | { type: "boards"; images: CaseImage[]; columns?: 3 | 4; mockup?: "feed" | "story" }
   /** Folha de marca: paleta com nome e hex + especimes tipograficos. */
   | { type: "brand"; palette: BrandSwatch[]; fonts: BrandFont[] }
+  | { type: "anduno-specimens"; fonts: BrandFont[] }
+  | { type: "icon-grid"; src: string; items: { x: number; y: number; w: number; h: number; label: string }[] }
   /** Posts de redes sociais em grade de 3 colunas, proporcao 4:5. */
   | { type: "social"; images: CaseImage[] };
 
