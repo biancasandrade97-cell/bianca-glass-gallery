@@ -64,6 +64,21 @@ import lsCenaCafe from "@/assets/projects/la-serenissima/09-cena-cafe.webp";
 import lsCenaMordida from "@/assets/projects/la-serenissima/10-cena-mordida.webp";
 import lsKit from "@/assets/projects/la-serenissima/11-kit.webp";
 import lsPdv from "@/assets/projects/la-serenissima/12-pdv.webp";
+import kimCard from "@/assets/projects/kim/00-card.webp";
+import kimHero from "@/assets/projects/kim/01-hero.webp";
+import kimPaleta from "@/assets/projects/kim/02-paleta.webp";
+import kimBrioche from "@/assets/projects/kim/03-posts-brioche-nobre.webp";
+import kimFotoHotdog from "@/assets/projects/kim/04-foto-hotdog.webp";
+import kimKimzinho from "@/assets/projects/kim/05-carrossel-kimzinho.webp";
+import kimKimzinho2 from "@/assets/projects/kim/06-carrossel-kimzinho-2.webp";
+import kimPaoDeForma from "@/assets/projects/kim/07-carrossel-pao-de-forma.webp";
+import kimFotoBolo from "@/assets/projects/kim/08-foto-bolo.webp";
+import kimDatas from "@/assets/projects/kim/09-posts-datas-e-rotina.webp";
+import kimAMesa from "@/assets/projects/kim/10-posts-a-mesa.webp";
+import kimProcesso from "@/assets/projects/kim/11-processo-ia.webp";
+import kimFotoFinal from "@/assets/projects/kim/12-foto-final.webp";
+import kimMotion from "@/assets/projects/kim/13-motion-wrap.mp4";
+import kimMotionPoster from "@/assets/projects/kim/13-motion-wrap-poster.webp";
 
 import behance223430571 from "@/assets/projects/behance/223430571.webp.asset.json";
 import behance217516425 from "@/assets/projects/behance/217516425.webp.asset.json";
@@ -674,6 +689,90 @@ const LA_SERENISSIMA: Project = {
 };
 
 
+
+/* ---------- Kim ---------- */
+
+const KIM_IMG = (src: string, alt: string, caption?: string, width = 1920, height = 1080): CaseImage => ({
+  src, width, height, alt, fit: "contain", ...(caption ? { caption } : {}),
+});
+
+const KIM: Project = {
+  id: "kim",
+  slug: "kim",
+  title: "Kim — Social Media",
+  year: 2026,
+  categories: ["branding", "design-digital"],
+  thumbnail: KIM_IMG(kimCard, "Logo Kim em amarelo sobre fundo vermelho", undefined, 1600, 900),
+  hero: KIM_IMG(kimHero, "Abertura do case: hambúrguer no Brioche Nobre com as camadas suspensas no ar, barbecue escorrendo e fundo marrom"),
+  featured: true,
+  demo: false,
+  accent: "red",
+  description: "Pauta mensal de social media para a Kim, marca de pães, bolos e lanches. Apliquei direção de arte em todo o feed e gerei com IA todas as imagens dos posts, a partir das embalagens oficiais, com foco em appetite appeal.",
+  sections: [
+    {
+      id: "kim-contexto", kind: "contexto", title: "Contexto",
+      blocks: [
+        { type: "facts", items: [
+          { label: "Cliente", value: "Kim — pães, bolos e lanches" },
+          { label: "Meu papel", value: "Direção de arte e geração das imagens com IA" },
+          { label: "Entregas", value: "12 posts de feed: estáticos, carrosséis e motion" },
+          { label: "Produtos", value: "Brioche Nobre, Pão de Forma Nobre, Pão para Hot-dog, Bisnaguinha, Minibolos Kimzinho, Bolo Mesclado e Wrap Pra Já" },
+        ] },
+        { type: "text", title: "Um mês de feed sem sessão de fotos", body: "A pauta pedia cenas específicas para cada produto: o hambúrguer montado em 45 graus, as camadas suspensas no ar, a mesa do café, a noite do hot-dog. Em vez de produzir uma sessão de fotos para cada post, todas as imagens foram geradas com IA a partir das embalagens oficiais." },
+      ],
+    },
+    {
+      id: "kim-conceito", kind: "conceito", title: "Conceito",
+      blocks: [
+        { type: "text", title: "A comida é a estrela", body: "A direção de arte partiu do appetite appeal: textura, brilho, queijo derretendo e calda escorrendo em primeiro plano, com a embalagem sempre legível na cena. Cada produto ganhou a cor da própria embalagem, e o feed fecha como uma mesa farta e colorida." },
+        { type: "image", size: "natural", image: KIM_IMG(kimPaleta, "Paleta do case em oito cores tiradas das embalagens Kim: amarelo, vermelho, azul, laranja, marrom, caramelo, roxo e creme, com os códigos hexadecimais", "Oito cores tiradas das embalagens", 1600, 900) },
+        { type: "image", size: "natural", image: KIM_IMG(kimBrioche, "Três posts do Brioche Nobre sobre fundo marrom: hambúrguer clássico, camadas suspensas e lanche de frango", "Brioche Nobre: sabor em cada camada") },
+      ],
+    },
+    {
+      id: "kim-processo", kind: "processo", title: "Processo",
+      blocks: [
+        { type: "text", title: "Da embalagem à cena", body: "A embalagem oficial entrou como referência e a IA construiu a cena descrita na pauta: ângulo, ingredientes, cenário e luz. Cada imagem passou por variações de ângulo e correção do rótulo até ficar fiel ao produto, e a tipografia entrou por último, já no layout do post." },
+        { type: "facts", items: [
+          { label: "01 · Embalagem oficial", value: "O mockup aprovado como única referência de cor, rótulo e proporção." },
+          { label: "02 · Cena com IA", value: "Geração das cenas em Magnific e Freepik a partir da descrição de cada post da pauta." },
+          { label: "03 · Refinamento", value: "Variações de ângulo, correção do rótulo e ajuste de cor para conversar com o resto do feed." },
+          { label: "04 · Direção de arte do post", value: "Tipografia, composição e cor aplicadas no layout final." },
+        ] },
+        { type: "image", size: "natural", image: KIM_IMG(kimProcesso, "Sequência do processo: embalagem do Brioche Nobre, cena do hambúrguer gerada com IA e post final", "Embalagem oficial, cena gerada com IA e post final") },
+      ],
+    },
+    {
+      id: "kim-aplicacoes", kind: "aplicacoes", title: "Aplicações",
+      blocks: [
+        { type: "text", title: "Doze vontades em um feed", body: "Posts estáticos, dois carrosséis e um vídeo curto distribuídos ao longo do mês, cada produto no seu momento de consumo." },
+        { type: "image", size: "natural", image: KIM_IMG(kimFotoHotdog, "Mãos montando hot-dogs com queijo, milho e batata palha, imagem gerada com IA", "Noite do hot-dog") },
+        { type: "image", size: "natural", image: KIM_IMG(kimKimzinho, "Carrossel dos Minibolos Kimzinho: capa com o personagem e embalagens sobre fundos de papel recortado", "Carrossel Kimzinho: cinco sabores, cada um com a cor da embalagem") },
+        { type: "image", size: "natural", image: KIM_IMG(kimKimzinho2, "Mais três cards do carrossel Kimzinho: baunilha, chocolate e baunilha, e chocolate") },
+        { type: "image", size: "natural", image: KIM_IMG(kimPaoDeForma, "Carrossel do Pão de Forma Nobre em quatro cards: capa, café da manhã, lanche da tarde e minipizza à noite", "Um pão, três momentos: mesma mesa, mesma luz, só o preparo muda") },
+        { type: "image", size: "natural", image: KIM_IMG(kimFotoBolo, "Mão pegando a última fatia de bolo mesclado no prato, com pedaços de coco e chocolate", "Quem fica com o último pedaço?") },
+        { type: "image", size: "natural", image: KIM_IMG(kimDatas, "Posts de Dia do Cliente, Bisnaguinha no lanche da escola e lista de compras com Pão Kim", "Datas e rotina") },
+        { type: "image", size: "natural", image: KIM_IMG(kimAMesa, "Posts do café com Pão Nobre, noite do hot-dog e bolo mesclado", "À mesa: feito para dividir") },
+        { type: "video", video: { src: kimMotion, poster: kimMotionPoster, width: 1920, height: 1080, loop: true, alt: "Vídeo curto vertical: uma mão recheia e dobra o Wrap Pra Já, que aparece pronto no final", caption: "Motion Wrap Pra Já: abriu, recheou, dobrou, aproveitou" } },
+      ],
+    },
+    {
+      id: "kim-resultado", kind: "resultado", title: "Resultado",
+      blocks: [
+        { type: "text", title: "Um feed inteiro sem estúdio", body: "Todas as cenas do mês saíram das embalagens oficiais, sem produção fotográfica. A direção de arte manteve o produto como protagonista e deu ao feed uma linguagem consistente de um post para o outro." },
+        { type: "image", size: "natural", image: KIM_IMG(kimFotoFinal, "Close do hambúrguer com bacon, queijo e alface suspensos no ar, gerado com IA") },
+      ],
+    },
+  ],
+  credits: [
+    { label: "Direção de arte", value: "Bianca Andrade" },
+    { label: "Geração das imagens com IA", value: "Bianca Andrade" },
+    { label: "Cliente", value: "Kim" },
+    { label: "Ano", value: "2026" },
+  ],
+  cta: { title: "Quer um feed que dá água na boca?", label: "Fale comigo", href: "/contato" },
+};
+
 const BEHANCE_PROJECTS: Project[] = [
   {
     id: "behance-223430571",
@@ -995,6 +1094,7 @@ export const PROJECTS: Project[] = [
   DUETO,
   TORRESMOFEST,
   LA_SERENISSIMA,
+  KIM,
   ...(SHOW_BEHANCE ? BEHANCE_PROJECTS : []),
   ...(SHOW_DEMOS ? SEEDS.slice(1).map(buildProject) : []),
 ];
