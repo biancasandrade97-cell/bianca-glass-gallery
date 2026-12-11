@@ -11,11 +11,12 @@ function isDark(hex: string) {
 /** Folha de marca no estilo "ficha técnica": paleta à esquerda, tipografia à direita. */
 export function CaseBrandSheet({ palette, fonts }: { palette: BrandSwatch[]; fonts: BrandFont[] }) {
   const lead = palette[0]?.hex ?? "#111111";
+  const hasFonts = fonts.length > 0;
   return (
-    <figure className="glass grid gap-10 rounded-[24px] border border-border p-6 sm:p-10 md:grid-cols-2">
+    <figure className={cn("glass grid gap-10 rounded-[24px] border border-border p-6 sm:p-10", hasFonts && "md:grid-cols-2")}>
       <div>
         <p className="meta mb-5 text-muted-foreground">Paleta</p>
-        <ul className="grid grid-cols-3 gap-3 sm:grid-cols-4">
+        <ul className={cn("grid gap-3", hasFonts ? "grid-cols-3 sm:grid-cols-4" : "grid-cols-2 sm:grid-cols-3 md:grid-cols-5")}>
           {palette.map((swatch) => (
             <li key={swatch.hex}>
               <span className="block aspect-square rounded-2xl ring-1 ring-inset ring-border" style={{ backgroundColor: swatch.hex }} aria-hidden />
@@ -25,6 +26,7 @@ export function CaseBrandSheet({ palette, fonts }: { palette: BrandSwatch[]; fon
           ))}
         </ul>
       </div>
+      {hasFonts && (
       <div>
         <p className="meta mb-5 text-muted-foreground">Tipografia</p>
         <div className="flex flex-col gap-6">
@@ -45,6 +47,7 @@ export function CaseBrandSheet({ palette, fonts }: { palette: BrandSwatch[]; fon
           ))}
         </div>
       </div>
+      )}
     </figure>
   );
 }
