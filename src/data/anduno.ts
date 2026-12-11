@@ -2,12 +2,10 @@ import type { Project, CaseImage } from "./types";
 import characters from "@/assets/projects/anduno/01-personagens.webp";
 import cover from "@/assets/projects/anduno/00-capa.webp";
 import logo from "@/assets/projects/anduno/11-logo-horizontal.webp";
-import variants from "@/assets/projects/anduno/06-variacoes.webp";
 import applications from "@/assets/projects/anduno/11-aplicacoes-sem-header.webp";
 import mosaicFinal from "@/assets/projects/anduno/12-mosaico-final.webp";
 
 const original = (src: string, alt: string): CaseImage => ({src, alt, width: 5760, height: 3240, fit: "contain"});
-const editorial = (src: string, alt: string): CaseImage => ({src, alt, width: 2894, height: 2048, fit: "contain"});
 
 export const ANDUNO: Project = {
   id: "anduno", slug: "anduno", title: "Anduno", year: 2026,
@@ -25,15 +23,11 @@ export const ANDUNO: Project = {
       {type:"text",body:"A assinatura combina tipografia de presença marcante e um elemento ilustrado, traduzindo a personalidade criativa da marca."},
       {type:"image",size:"natural",image:{src:logo,width:2048,height:788,fit:"contain",alt:"Assinatura horizontal, variação vertical e dois símbolos da Anduno em painéis amarelo, branco e preto"}}
     ]},
-    {id:"anduno-variacoes",kind:"conceito",title:"Variações do logotipo",blocks:[
-      {type:"text",body:"Assinaturas horizontais e verticais, símbolo e grafismos permitem explorar diferentes composições e formatos."},
-      {type:"image",size:"natural",image:editorial(variants,"Prancha conceitual com assinaturas horizontais, verticais e grafismos Anduno")}
-    ]},
     {id:"anduno-tipografia",kind:"processo",title:"Tipografia",blocks:[
       {type:"anduno-specimens",fonts:[{name:"Coolvetica",role:"Tipografia principal",sample:"Criatividade"},{name:"TAN Tangkiwood Display",role:"Tipografia de destaque",sample:"Personalidade"}]},
     ]},
     {id:"anduno-paleta",kind:"processo",title:"Paleta cromática",blocks:[
-      {type:"brand",palette:[{"name":"Azul-marinho","hex":"#0E2848"},{"name":"Terracota","hex":"#C95B35"},{"name":"Amarelo","hex":"#EDAC39"},{"name":"Verde profundo","hex":"#124942"},{"name":"Rosa","hex":"#FF3A8A"},{"name":"Turquesa","hex":"#01CDD3"},{"name":"Laranja","hex":"#FF4601"},{"name":"Âmbar","hex":"#FEA200"},{"name":"Violeta","hex":"#6F5BFE"},{"name":"Carvão","hex":"#2B2B2B"},{"name":"Neutro claro","hex":"#EEF0EE"}],fonts:[]},
+      {type:"brand",compact:true,palette:[{"name":"Azul-marinho","hex":"#0E2848"},{"name":"Terracota","hex":"#C95B35"},{"name":"Amarelo","hex":"#EDAC39"},{"name":"Verde profundo","hex":"#124942"},{"name":"Rosa","hex":"#FF3A8A"},{"name":"Turquesa","hex":"#01CDD3"},{"name":"Laranja","hex":"#FF4601"},{"name":"Âmbar","hex":"#FEA200"},{"name":"Violeta","hex":"#6F5BFE"},{"name":"Carvão","hex":"#2B2B2B"},{"name":"Neutro claro","hex":"#EEF0EE"}],fonts:[]},
     ]},
     {id:"anduno-personagens",kind:"extra",title:"Iconografia",blocks:[
       {type:"text",body:"Dezoito personagens ilustrados exploram formas, expressões e personalidades distintas."},
