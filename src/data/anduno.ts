@@ -3,11 +3,17 @@ import cover from "@/assets/projects/anduno/00-capa.webp";
 import characters from "@/assets/projects/anduno/01-personagens.webp";
 import palette from "@/assets/projects/anduno/01b-paleta.webp";
 import typography from "@/assets/projects/anduno/01c-tipografia.webp";
-import board from "@/assets/projects/anduno/02-brandboard.webp";
+import logo from "@/assets/projects/anduno/05-logo.webp";
+import variants from "@/assets/projects/anduno/06-variacoes.webp";
+import typeBoard from "@/assets/projects/anduno/07-tipografia.webp";
+import paletteBoard from "@/assets/projects/anduno/08-paleta.webp";
+import iconBoard from "@/assets/projects/anduno/09-iconografia.webp";
+import applications from "@/assets/projects/anduno/10-aplicacoes.webp";
 import mosaic from "@/assets/projects/anduno/03-mosaico.webp";
 import merchandise from "@/assets/projects/anduno/04-merchandising.webp";
 
 const original = (src: string, alt: string): CaseImage => ({src, alt, width: 5760, height: 3240, fit: "contain"});
+const editorial = (src: string, alt: string): CaseImage => ({src, alt, width: 2894, height: 2048, fit: "contain"});
 const concept = (src: string, alt: string): CaseImage => ({src, alt, width: 941, height: 1672, fit: "contain"});
 
 export const ANDUNO: Project = {
@@ -22,24 +28,32 @@ export const ANDUNO: Project = {
       {type:"facts",items:[{label:"Segmento",value:"Agência criativa"},{label:"Escopo",value:"Branding, identidade visual, direção de arte e aplicações conceituais"}]},
       {type:"text",title:"Criatividade que ganha personalidade",body:"A identidade propõe um universo visual humano e expressivo, no qual formas orgânicas, tipografia marcante e personagens criam diferentes possibilidades de comunicação."}
     ]},
-    {id:"anduno-sistema",kind:"conceito",title:"Sistema de marca",blocks:[
-      {type:"text",body:"Assinaturas horizontais e verticais, grafismos e personagens compõem uma linguagem flexível, adaptável a diferentes formatos."},
-      {type:"image",size:"natural",image:concept(board,"Prancha conceitual com assinaturas, tipografia, paleta, personagens e aplicações Anduno")}
+    {id:"anduno-logo",kind:"conceito",title:"Logotipo",blocks:[
+      {type:"text",body:"A assinatura combina tipografia de presença marcante e um elemento ilustrado, traduzindo a personalidade criativa da marca."},
+      {type:"image",size:"natural",image:editorial(logo,"Estudo editorial do logotipo Anduno e detalhes ampliados")}
     ]},
-    {id:"anduno-paleta",kind:"processo",title:"Cor e tipografia",blocks:[
-      {type:"text",body:"Tons profundos e cores vibrantes convivem com uma tipografia de forte presença visual. Os estudos originais abaixo documentam a paleta e os espécimes tipográficos."},
-      {type:"image",size:"natural",image:original(palette,"Paleta original Anduno com cores principais, complementares e neutras")},
-      {type:"image",size:"natural",image:original(typography,"Estudo tipográfico original Anduno em diferentes pesos")}
+    {id:"anduno-variacoes",kind:"conceito",title:"Variações do logotipo",blocks:[
+      {type:"text",body:"Assinaturas horizontais e verticais, símbolo e grafismos permitem explorar diferentes composições e formatos."},
+      {type:"image",size:"natural",image:editorial(variants,"Prancha conceitual com assinaturas horizontais, verticais e grafismos Anduno")}
     ]},
-    {id:"anduno-personagens",kind:"extra",title:"Universo de personagens",blocks:[
-      {type:"text",body:"Dezoito personagens ilustrados exploram formas, expressões e personalidades distintas, ampliando o repertório gráfico da identidade."},
-      {type:"image",size:"natural",image:original(characters,"Conjunto original de 18 personagens ilustrados da Anduno")}
+    {id:"anduno-tipografia",kind:"processo",title:"Tipografia",blocks:[
+      {type:"image",size:"natural",image:editorial(typeBoard,"Estudo conceitual de composição tipográfica")},
+      {type:"image",size:"natural",image:original(typography,"Espécimes tipográficos do estudo original Anduno")}
     ]},
-    {id:"anduno-aplicacoes",kind:"aplicacoes",title:"Brand experience",blocks:[
-      {type:"text",body:"Estudos de aplicações em papelaria, vestuário, acessórios, embalagens e interfaces digitais demonstram possibilidades de expansão do sistema."},
+    {id:"anduno-paleta",kind:"processo",title:"Paleta cromática",blocks:[
+      {type:"image",size:"natural",image:editorial(paletteBoard,"Exploração editorial da paleta cromática")},
+      {type:"image",size:"natural",image:original(palette,"Paleta de cores do estudo original Anduno")}
+    ]},
+    {id:"anduno-personagens",kind:"extra",title:"Iconografia",blocks:[
+      {type:"text",body:"Dezoito personagens ilustrados exploram formas, expressões e personalidades distintas."},
+      {type:"image",size:"natural",image:editorial(iconBoard,"Exploração editorial dos personagens Anduno")},
+      {type:"image",size:"natural",image:original(characters,"Conjunto original dos 18 personagens da Anduno")}
+    ]},
+    {id:"anduno-aplicacoes",kind:"aplicacoes",title:"Aplicações e brand experience",blocks:[
+      {type:"image",size:"natural",image:editorial(applications,"Composição conceitual de papelaria, acessórios, vestuário e presença digital")},
       {type:"image",size:"natural",image:concept(mosaic,"Mosaico conceitual com cartões, boné, caneca, moletom e telas de celular")},
       {type:"image",size:"natural",image:concept(merchandise,"Mockup conceitual de embalagens, sacolas, caneca, fones e capa de celular")},
-      {type:"note",text:"Mockups e pranchas conceituais gerados com IA a partir dos estudos de identidade visual; não representam produtos fabricados ou interfaces publicadas."}
+      {type:"note",text:"Pranchas editoriais e mockups conceituais gerados com IA. Os estudos originais são a referência para cores, tipografia e personagens; as aplicações não representam produtos fabricados."}
     ]},
     {id:"anduno-resultado",kind:"resultado",title:"Uma identidade em expansão",blocks:[
       {type:"text",body:"O sistema reúne elementos reconhecíveis que podem ser recombinados em diferentes pontos de contato, mantendo uma personalidade visual consistente."}
