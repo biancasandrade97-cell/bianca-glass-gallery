@@ -21,7 +21,7 @@ describe("portfolio rules", () => {
     const expected = ["dueto", "torresmofest", "la-serenissima", "kim", "espro", "anduno"];
     const requiredDasa = ["00-capa.webp", "00-poster.webp", "00-motion.mp4", "1-v2.webp", "1-v4.webp", "1-v6.webp", "1-v8.webp", "2-v2.webp", "2-v4.webp", "2-v6.webp", "2-v8.webp", "3-v1.webp", "3-v3.webp", "3-v5.webp", "3-v7.webp", "4-v2.webp", "4-v3.webp", "4-v4.webp", "4-v5.webp", "4-v6.webp", "4-v7.webp", "4-v8.webp"];
     if (requiredDasa.every(name => "/src/assets/projects/dasa/" + name in dasaFiles)) expected.push("dasa");
-    expect(PROJECTS.filter((p) => !p.sourceUrl).map((p) => p.id)).toEqual(expected);
+    expect(PROJECTS.slice(0, expected.length).map((p) => p.id)).toEqual(expected);
     expect(new Set(PROJECTS.map((p) => p.id)).size).toBe(PROJECTS.length);
     expect(PROJECTS.every((p) => p.demo === false)).toBe(true);
   });
@@ -38,21 +38,23 @@ describe("portfolio rules", () => {
     expect(project.cta?.href).toBe("/contato");
   });
 
-  it("shows all 22 Behance cases with their original links and matching covers", () => {
-    const linked = PROJECTS.filter((project) => project.id.startsWith("behance-"));
-    expect(linked).toHaveLength(22);
-    expect(new Set(linked.map((project) => project.sourceUrl)).size).toBe(22);
-    expect(new Set(linked.map((project) => project.thumbnail.src)).size).toBe(22);
-    expect(linked[0]?.sourceUrl).toBe("https://www.behance.net/gallery/188566051/Kitano-Reserva");
-    for (const project of linked) {
-      const galleryId = project.id.slice("behance-".length);
-      expect(project.sourceUrl).toMatch(new RegExp(`^https://www\\.behance\\.net/gallery/${galleryId}/[\\w-]+$`));
+  it("includes 22 original portfolio cases with artwork and on-site descriptions", () => {
+    const first = PROJECTS.findIndex((project) => project.id === "kitano-reserva");
+    expect(first).toBeGreaterThan(0);
+    const portfolio = PROJECTS.slice(first);
+    expect(portfolio).toHaveLength(22);
+    expect(new Set(portfolio.map((project) => project.thumbnail.src)).size).toBe(22);
+    expect(portfolio[0]?.title).toBe("Kitano Reserva");
+
+    for (const project of portfolio) {
+      expect(project).not.toHaveProperty("sourceUrl");
+      expect(project.description.length).toBeGreaterThan(40);
       expect(project.thumbnail.src).toMatch(/^\/__l5e\/assets-v1\//);
-      expect(project.thumbnail.src.split("/").at(-1)).toBe(`${project.id}.webp`);
       expect(project.thumbnail.fit).toBe("contain");
       expect(project.featured).toBe(false);
-      expect(project.sections).toHaveLength(0);
     }
+    expect(portfolio.find((project) => project.id === "espro-key-visuals")?.sections[0]?.blocks)
+      .toHaveLength(2);
   });
 
   it("places the real Dueto case first, dated 2026, in Branding & Identidade Visual", () => {

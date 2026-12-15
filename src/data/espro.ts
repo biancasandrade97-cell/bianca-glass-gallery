@@ -1,4 +1,4 @@
-import type { Project, CaseImage } from "./types";
+import type { Project, CaseImage, CaseBlock } from "./types";
 import es0 from "@/assets/projects/espro/00-capa.webp";
 import es1 from "@/assets/projects/espro/01-desempenho-v9.webp";
 import es2 from "@/assets/projects/espro/02-desempenho-v4.webp";
@@ -29,6 +29,21 @@ import es26 from "@/assets/projects/espro/26-estagio-ooh-03.webp";
 import es27 from "@/assets/projects/espro/27-estagio-ooh-04.webp";
 
 const ES_IMG = (src: string, width: number, height: number, alt: string): CaseImage => ({ src, width, height, alt, fit: "contain" });
+
+export const ESPRO_GOVERNANCE_VISUALS: CaseBlock[] = [
+  {
+    "type": "image",
+    "size": "natural",
+    "image": ES_IMG(es7, 1920, 1080, "KV Espro Ético com retrato e composição verde e azul")
+  },
+  {
+    "type": "boards",
+    "images": [
+      ES_IMG(es8, 1920, 1080, "KV Governança Corporativa com retrato e composição amarela e azul"),
+      ES_IMG(es9, 1920, 1080, "KV Controles Internos com retrato e composição rosa e azul")
+    ]
+  },
+];
 
 export const ESPRO: Project = {
   "id": "espro",
@@ -120,18 +135,7 @@ export const ESPRO: Project = {
           "title": "Ética, governança e controles internos",
           "body": "Uma família de peças institucionais com diferentes códigos cromáticos e símbolos, conectadas pelo tratamento de fotografia e pela estrutura editorial."
         },
-        {
-          "type": "image",
-          "size": "natural",
-          "image": ES_IMG(es7, 1920, 1080, "KV Espro Ético com retrato e composição verde e azul")
-        },
-        {
-          "type": "boards",
-          "images": [
-            ES_IMG(es8, 1920, 1080, "KV Governança Corporativa com retrato e composição amarela e azul"),
-            ES_IMG(es9, 1920, 1080, "KV Controles Internos com retrato e composição rosa e azul")
-          ]
-        }
+        ...ESPRO_GOVERNANCE_VISUALS,
       ]
     },
     {

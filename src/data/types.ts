@@ -94,8 +94,6 @@ export interface Project {
   accent: Tone;
   description: string;
   demo?: boolean;
-  /** Verified original publication for externally linked projects. */
-  sourceUrl?: string;
   sections: CaseSection[];
   credits: Credit[];
   /** Imagem da abertura do case, exibida inteira. Sem ela, a abertura usa a capa. */

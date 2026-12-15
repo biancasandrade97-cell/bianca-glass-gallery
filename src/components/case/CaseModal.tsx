@@ -147,14 +147,14 @@ export function CaseModal({ viewer }: { viewer: CaseViewer }) {
                         animate="center"
                         className="mx-auto flex max-w-5xl flex-col gap-16 px-5 pb-12 pt-8 sm:px-10 sm:pt-12"
                       >
-                        <motion.section variants={reduceMotion ? reducedItemVariants : itemVariants} aria-labelledby="case-title" className="relative">
+                        <motion.section variants={reduceMotion ? reducedItemVariants : itemVariants} className="relative">
                           <div className="mb-5 flex flex-wrap items-center gap-3">
                             <span className="meta text-sun">[ {String(step++).padStart(2, "0")} ] Abertura</span>
                             <span className="h-px flex-1 bg-border" aria-hidden />
                             <span className="meta text-muted-foreground tabular-nums">{project.year}</span>
                           </div>
                           <div className="relative">
-                            <Dialog.Title id="case-title" className="font-display text-6xl sm:text-8xl">{project.title}</Dialog.Title>
+                            <Dialog.Title className="font-display text-6xl sm:text-8xl">{project.title}</Dialog.Title>
                             {project.demo !== false && <BrandSymbol name={SYMBOL_NAMES[index % SYMBOL_NAMES.length] ?? "espiral"} tone={project.accent === "sun" ? "bubblegum" : project.accent} className="absolute -right-2 -top-2 hidden w-16 sm:block" />}
                           </div>
                           <div className="mt-6 flex flex-wrap items-center gap-2">
@@ -162,13 +162,6 @@ export function CaseModal({ viewer }: { viewer: CaseViewer }) {
                             {project.demo !== false && <EditorialTag tone="paper" size="sm">Demo</EditorialTag>}
                           </div>
                           <Dialog.Description className={project.description ? "mt-6 max-w-2xl font-light leading-relaxed text-muted-foreground" : "sr-only"}>{project.description || project.title}</Dialog.Description>
-                          {project.sourceUrl && (
-                            <Button asChild className="mt-6 rounded-full" size="lg">
-                              <a href={project.sourceUrl} target="_blank" rel="noopener noreferrer">
-                                Ver projeto no Behance <ArrowUpRight aria-hidden />
-                              </a>
-                            </Button>
-                          )}
                           <div className="relative mt-10">
                             <div className="absolute -right-3 -top-8 z-10 hidden sm:block"><Sticker tone={project.accent} size="md">case<br />{String(index + 1).padStart(2, "0")}</Sticker></div>
                             {project.hero ? (
