@@ -711,6 +711,14 @@ const LS_CURATED_SECTIONS: import("./types").CaseSection[] = [
   ] },
 ];
 
+const LS_CLOSING_FILES = import.meta.glob<string>("/src/assets/projects/la-serenissima/fechamento.{mp4,webp}", { eager: true, query: "?url", import: "default" });
+const lsClosingVideo = LS_CLOSING_FILES["/src/assets/projects/la-serenissima/fechamento.mp4"];
+const lsClosingPoster = LS_CLOSING_FILES["/src/assets/projects/la-serenissima/fechamento.webp"];
+const LS_CLOSING_SECTIONS: import("./types").CaseSection[] = lsClosingVideo && lsClosingPoster ? [{
+  id: "la-serenissima-fechamento", kind: "extra", title: "Motion",
+  blocks: [{ type: "video", video: { src: lsClosingVideo, poster: lsClosingPoster, width: 704, height: 396, alt: "Textura cremosa do doce de leite em movimento", loop: true } }],
+}] : [];
+
 const LA_SERENISSIMA: Project = {
   id: "la-serenissima",
   slug: "la-serenissima",
@@ -723,7 +731,7 @@ const LA_SERENISSIMA: Project = {
   demo: false,
   accent: "red",
   description: "Para o lançamento da nova embalagem do doce de leite La Serenissima no Brasil, desenvolvi, junto à agência MWiter, a direção de arte e o shooting da campanha utilizando inteligência artificial generativa.\n\nPartindo apenas dos arquivos das embalagens, construí um universo fotográfico com foco em appetite appeal, explorando texturas, iluminação e momentos de consumo.\n\nDa criação dos storyboards à pós-produção, a IA possibilitou desenvolver um banco de imagens publicitárias com consistência visual e fidelidade ao produto, aplicado aos Key Visuals, materiais digitais, kits de influenciadores e ponto de venda.",
-  sections: LS_CURATED_READY ? LS_CURATED_SECTIONS : [
+  sections: [...(LS_CURATED_READY ? LS_CURATED_SECTIONS : [
     { id: "la-serenissima-campanha", kind: "aplicacoes", title: "Campanha", blocks: [
       { type: "image", size: "natural", image: LS_IMG(lsB4, 1400, 1750, "Key visuals, kit de influenciadores e materiais de ponto de venda") },
     ] },
@@ -738,7 +746,7 @@ const LA_SERENISSIMA: Project = {
     { id: "la-serenissima-processo", kind: "processo", title: "Da arte final ao shooting", blocks: [
       { type: "image", size: "natural", image: LS_IMG(lsP4, 900, 1125, "Arte da embalagem, geração base e aplicação do rótulo") },
     ] },
-  ],
+  ]), ...LS_CLOSING_SECTIONS],
   credits: [
     { label: "Direção de arte", value: "Bianca Andrade" },
     { label: "Geração das imagens com IA", value: "Bianca Andrade" },
