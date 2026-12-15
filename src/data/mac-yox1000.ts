@@ -27,7 +27,7 @@ export const MAC_YOX1000: Project = {
   demo: false,
   accent: "bubblegum",
   description:
-    "Campanha latino-americana da M·A·C Cosmetics que celebra as múltiplas formas de se expressar pela maquiagem. Na Mestiça, apoiei os desdobramentos da campanha e participei da criação de peças de social media e mídia exterior (OOH).",
+    "YOx1000 é uma campanha da M·A·C Cosmetics para a América Latina que convida o público a experimentar diferentes formas de se expressar pela maquiagem. Com Pabllo Vittar, Karol Sevilla e Selene, a campanha partiu do TikTok e ganhou peças para redes sociais, mídia exterior e pontos de venda.",
   sections: [
     {
       id: "mac-yox1000-contexto",
@@ -160,12 +160,11 @@ export const MAC_YOX1000: Project = {
   credits: [
     { label: "Cliente", value: "M·A·C Cosmetics" },
     { label: "Agência", value: "Mestiça" },
-    { label: "Minha atuação", value: "Bianca Andrade · Apoio aos desdobramentos e criação de peças de social media e OOH" },
     { label: "Direção de criação", value: "Paulo Sanna" },
     { label: "Direção de arte", value: "Cyntia Naomi e Luiz Parpulov" },
     { label: "Redação", value: "Martim Batista e Julya Vendite" },
     { label: "Planejamento", value: "Ricardo Ueno" },
-    { label: "Design", value: "Marcus Rocha, Maria Ruidiaz e João Manfrinato" },
+    { label: "Design", value: "Marcus Rocha, Maria Ruidiaz, João Manfrinato e Bianca Andrade" },
     { label: "Produção", value: "Andressa Zeni" },
     { label: "Produção audiovisual e fotografia", value: "Mynd8 e Trator 232" },
     { label: "Materiais de campanha", value: "Portfólio de Cyntia Naomi", href: "https://cyntianaomi.com/work/yox100-maccosmetics" },
