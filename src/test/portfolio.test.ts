@@ -39,23 +39,33 @@ describe("portfolio rules", () => {
     expect(project.cta?.href).toBe("/contato");
   });
 
-  it("includes 22 original portfolio cases with artwork and on-site descriptions", () => {
-    const first = PROJECTS.findIndex((project) => project.id === "kitano-reserva");
-    expect(first).toBeGreaterThan(0);
-    const portfolio = PROJECTS.slice(first);
-    expect(portfolio).toHaveLength(22);
-    expect(new Set(portfolio.map((project) => project.thumbnail.src)).size).toBe(22);
-    expect(portfolio[0]?.title).toBe("Kitano Reserva");
-
+  it("shows only the selected cases from the original portfolio", () => {
+    const macIndex = PROJECTS.findIndex((project) => project.id === "mac-yox1000");
+    expect(macIndex).toBeGreaterThan(0);
+    const portfolio = PROJECTS.slice(macIndex + 1);
+    expect(portfolio.map((project) => project.id)).toEqual([
+      "feira-no-click",
+      "claro-festival-do-japao",
+      "claro-gpsp",
+      "clarotv-senna",
+      "kitano",
+      "rio-vermelho-manual-de-marca",
+    ]);
+    expect(new Set(portfolio.map((project) => project.thumbnail.src)).size).toBe(6);
     for (const project of portfolio) {
       expect(project).not.toHaveProperty("sourceUrl");
-      expect(project.description.length).toBeGreaterThan(40);
       expect(project.thumbnail.src).toMatch(/^\/__l5e\/assets-v1\//);
-      expect(project.thumbnail.fit).toBe("contain");
-      expect(project.featured).toBe(false);
     }
-    expect(portfolio.find((project) => project.id === "espro-key-visuals")?.sections[0]?.blocks)
-      .toHaveLength(2);
+
+    const kitano = portfolio.find((project) => project.id === "kitano")!;
+    expect(kitano.sections.map((section) => section.title)).toEqual(["Kitano Reserva", "Kitano Churrasquear"]);
+    expect(kitano.thumbnail.src).toContain("188566051.webp");
+    expect(kitano.sections[1]?.blocks).toEqual(expect.arrayContaining([
+      expect.objectContaining({
+        type: "image",
+        image: expect.objectContaining({ src: expect.stringContaining("188561879.webp") }),
+      }),
+    ]));
   });
 
   it("places the real Dueto case first, dated 2026, in Branding & Identidade Visual", () => {

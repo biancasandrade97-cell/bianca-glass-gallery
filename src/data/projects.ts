@@ -6,7 +6,7 @@
  * Os cases reais usam textos e peças selecionados para o portfólio.
  * Os SEEDS são demonstrativos.
  */
-import { ESPRO, ESPRO_GOVERNANCE_VISUALS } from "./espro";
+import { ESPRO } from "./espro";
 import { ANDUNO } from "./anduno";
 import { MAC_YOX1000 } from "./mac-yox1000";
 import solar from "@/assets/projects/solar.jpg";
@@ -116,28 +116,13 @@ import kimFotoFinal from "@/assets/projects/kim/12-foto-final.webp";
 import kimMotion from "@/assets/projects/kim/13-motion-wrap.mp4";
 import kimMotionPoster from "@/assets/projects/kim/13-motion-wrap-poster.webp";
 
-import portfolioCover223430571 from "@/assets/projects/behance/223430571.webp.asset.json";
-import portfolioCover217516425 from "@/assets/projects/behance/217516425.webp.asset.json";
-import portfolioCover217516055 from "@/assets/projects/behance/217516055.webp.asset.json";
-import portfolioCover217514865 from "@/assets/projects/behance/217514865.webp.asset.json";
 import portfolioCover217513713 from "@/assets/projects/behance/217513713.webp.asset.json";
 import portfolioCover217513463 from "@/assets/projects/behance/217513463.webp.asset.json";
 import portfolioCover217511947 from "@/assets/projects/behance/217511947.webp.asset.json";
 import portfolioCover188566051 from "@/assets/projects/behance/188566051.webp.asset.json";
 import portfolioCover188561879 from "@/assets/projects/behance/188561879.webp.asset.json";
-import portfolioCover172153557 from "@/assets/projects/behance/172153557.webp.asset.json";
 import portfolioCover159626721 from "@/assets/projects/behance/159626721.webp.asset.json";
-import portfolioCover159623647 from "@/assets/projects/behance/159623647.webp.asset.json";
 import portfolioCover159622911 from "@/assets/projects/behance/159622911.webp.asset.json";
-import portfolioCover143388311 from "@/assets/projects/behance/143388311.webp.asset.json";
-import portfolioCover143386545 from "@/assets/projects/behance/143386545.webp.asset.json";
-import portfolioCover130237667 from "@/assets/projects/behance/130237667.webp.asset.json";
-import portfolioCover107283041 from "@/assets/projects/behance/107283041.webp.asset.json";
-import portfolioCover120149091 from "@/assets/projects/behance/120149091.webp.asset.json";
-import portfolioCover118427361 from "@/assets/projects/behance/118427361.webp.asset.json";
-import portfolioCover117957109 from "@/assets/projects/behance/117957109.webp.asset.json";
-import portfolioCover117613671 from "@/assets/projects/behance/117613671.webp.asset.json";
-import portfolioCover107430127 from "@/assets/projects/behance/107430127.webp.asset.json";
 
 import { categoryLabel, type CategoryId } from "./categories";
 import type { CaseBlock, CaseImage, CaseSection, CaseVideo, Project, SectionKind, Tone } from "./types";
@@ -923,28 +908,15 @@ const KIM: Project = {
 
 const PORTFOLIO_PROJECTS: Project[] = [
   {
-    id: "kitano-reserva",
-    slug: "kitano-reserva",
-    title: "Kitano Reserva",
-    categories: ["branding"],
-    thumbnail: { src: portfolioCover188566051.url, width: 404, height: 316, alt: "Cozinheiro em uma cozinha com produtos Kitano Reserva e assinatura da campanha", fit: "contain" },
+    id: "feira-no-click",
+    slug: "feira-no-click",
+    title: "Feira no Click",
+    categories: ["design-grafico"],
+    thumbnail: { src: portfolioCover159626721.url, width: 404, height: 316, alt: "Símbolo branco de fruta e cursor sobre fotografia de cultivo", fit: "contain" },
     featured: false,
     demo: false,
     accent: "sun",
-    description: "A campanha apresenta a linha Reserva no contexto do preparo da receita. A cozinha, os ingredientes e a presença do cozinheiro aproximam o produto da rotina de quem cozinha.",
-    sections: [],
-    credits: [],
-  },
-  {
-    id: "kitano-churrasquear",
-    slug: "kitano-churrasquear",
-    title: "Kitano Churrasquear",
-    categories: ["branding"],
-    thumbnail: { src: portfolioCover188561879.url, width: 404, height: 316, alt: "Cozinheiro de avental apresenta um produto Kitano Churrasquear ao ar livre", fit: "contain" },
-    featured: false,
-    demo: false,
-    accent: "sun",
-    description: "A criação leva a linha Churrasquear a um churrasco ao ar livre. O tempero aparece em primeiro plano, com o encontro à mesa como contexto.",
+    description: "O projeto conecta feira e compra digital. Na capa, o símbolo combina uma fatia de fruta com um cursor sobre uma fotografia de cultivo.",
     sections: [],
     credits: [],
   },
@@ -988,49 +960,32 @@ const PORTFOLIO_PROJECTS: Project[] = [
     credits: [],
   },
   {
-    id: "espro-key-visuals",
-    slug: "espro-key-visuals",
-    title: "Espro — Key Visuals",
+    id: "kitano",
+    slug: "kitano",
+    title: "Kitano — Reserva e Churrasquear",
     categories: ["branding"],
-    thumbnail: { src: portfolioCover217514865.url, width: 404, height: 316, alt: "Mosaico de key visuals da Espro em azul, laranja, rosa e verde", fit: "contain" },
+    thumbnail: { src: portfolioCover188566051.url, width: 404, height: 316, alt: "Cozinheiro em uma cozinha com produtos Kitano Reserva e assinatura da campanha", fit: "contain" },
     featured: false,
     demo: false,
     accent: "sun",
-    description: "Seleção de key visuals para iniciativas da Espro, desenvolvida em parceria com a Brivia. Retratos, grafismos e paletas próprias distinguem as campanhas de ética, governança e controles internos.",
+    description: "Duas campanhas da Kitano em ocasiões diferentes. Reserva acompanha o preparo na cozinha. Churrasquear leva os temperos para o churrasco ao ar livre.",
     sections: [
       {
-        id: "espro-key-visuals-campanhas",
+        id: "kitano-reserva",
+        kind: "contexto",
+        title: "Kitano Reserva",
+        blocks: [{ type: "text", body: "A campanha apresenta a linha Reserva no contexto do preparo da receita. A cozinha, os ingredientes e a presença do cozinheiro aproximam o produto da rotina de quem cozinha." }],
+      },
+      {
+        id: "kitano-churrasquear",
         kind: "aplicacoes",
-        title: "Ética, governança e controles internos",
-        blocks: ESPRO_GOVERNANCE_VISUALS,
+        title: "Kitano Churrasquear",
+        blocks: [
+          { type: "text", body: "A criação leva a linha Churrasquear a um churrasco ao ar livre. O tempero aparece em primeiro plano, com o encontro à mesa como contexto." },
+          { type: "image", size: "natural", image: { src: portfolioCover188561879.url, width: 404, height: 316, alt: "Cozinheiro de avental apresenta um produto Kitano Churrasquear ao ar livre", fit: "contain" } },
+        ],
       },
     ],
-    credits: [{ label: "Agência", value: "Brivia" }],
-  },
-  {
-    id: "linkup",
-    slug: "linkup",
-    title: "LinkUP — Identidade Visual",
-    categories: ["design-grafico"],
-    thumbnail: { src: portfolioCover172153557.url, width: 404, height: 316, alt: "Identidade visual da LinkUP em verde e branco sobre um contêiner suspenso", fit: "contain" },
-    featured: false,
-    demo: false,
-    accent: "sun",
-    description: "A identidade da LinkUP combina tipografia e um símbolo geométrico, com verde e branco em contraste sobre fundo escuro. A capa mostra a marca aplicada a um contêiner.",
-    sections: [],
-    credits: [],
-  },
-  {
-    id: "marca-bianca-andrade",
-    slug: "marca-bianca-andrade",
-    title: "Bianca Andrade — Marca Pessoal",
-    categories: ["design-grafico"],
-    thumbnail: { src: portfolioCover117957109.url, width: 404, height: 316, alt: "Logotipo bia andrade com espiral vermelha e grafismos coloridos", fit: "contain" },
-    featured: false,
-    demo: false,
-    accent: "sun",
-    description: "Projeto de identidade visual da Bianca Andrade. O logotipo em preto ganha um contraponto de formas livres e cores vivas. Uma espiral vermelha integra a assinatura gráfica.",
-    sections: [],
     credits: [],
   },
   {
@@ -1043,175 +998,6 @@ const PORTFOLIO_PROJECTS: Project[] = [
     demo: false,
     accent: "sun",
     description: "Manual de marca da Rio Vermelho. A capa alterna aplicações em vermelho e branco para mostrar o contraste e a leitura do símbolo em fundos diferentes.",
-    sections: [],
-    credits: [],
-  },
-  {
-    id: "the-speaker",
-    slug: "the-speaker",
-    title: "The Speaker — Plataforma de Cursos",
-    categories: ["branding"],
-    thumbnail: { src: portfolioCover223430571.url, width: 404, height: 316, alt: "Capa da The Speaker com retrato em preto e branco e símbolo amarelo", fit: "contain" },
-    featured: false,
-    demo: false,
-    accent: "sun",
-    description: "Projeto visual para a landing page da plataforma de cursos The Speaker. O retrato em preto e branco e a assinatura amarela definem o contraste da abertura.",
-    sections: [],
-    credits: [],
-  },
-  {
-    id: "sao-camilo-plano-de-saude",
-    slug: "sao-camilo-plano-de-saude",
-    title: "Rede São Camilo — E-book Plano de Saúde",
-    categories: ["branding"],
-    thumbnail: { src: portfolioCover217516425.url, width: 404, height: 316, alt: "Capa vermelha do e-book Plano de Saúde São Camilo com retrato de um médico", fit: "contain" },
-    featured: false,
-    demo: false,
-    accent: "sun",
-    description: "Design editorial para o e-book sobre o plano de saúde São Camilo. O retrato e o fundo vermelho institucional enquadram o tema da publicação.",
-    sections: [],
-    credits: [],
-  },
-  {
-    id: "sao-camilo-ebook",
-    slug: "sao-camilo-ebook",
-    title: "Rede São Camilo — E-book Institucional",
-    categories: ["branding"],
-    thumbnail: { src: portfolioCover217516055.url, width: 404, height: 316, alt: "Capa vermelha da Rede São Camilo com três profissionais de saúde", fit: "contain" },
-    featured: false,
-    demo: false,
-    accent: "sun",
-    description: "Design editorial para uma publicação digital da Rede São Camilo. A fotografia da equipe de saúde divide a composição com o vermelho institucional e as assinaturas de marca.",
-    sections: [],
-    credits: [],
-  },
-  {
-    id: "feira-no-click",
-    slug: "feira-no-click",
-    title: "Feira no Click",
-    categories: ["design-grafico"],
-    thumbnail: { src: portfolioCover159626721.url, width: 404, height: 316, alt: "Símbolo branco de fruta e cursor sobre fotografia de cultivo", fit: "contain" },
-    featured: false,
-    demo: false,
-    accent: "sun",
-    description: "O projeto conecta feira e compra digital. Na capa, o símbolo combina uma fatia de fruta com um cursor sobre uma fotografia de cultivo.",
-    sections: [],
-    credits: [],
-  },
-  {
-    id: "black-friday-2021",
-    slug: "black-friday-2021",
-    title: "Black Friday — 2021",
-    categories: ["branding"],
-    thumbnail: { src: portfolioCover130237667.url, width: 404, height: 316, alt: "Tipografia Black Friday 2021 em branco com grafismos de contorno sobre fundo preto", fit: "contain" },
-    featured: false,
-    demo: false,
-    accent: "sun",
-    description: "A campanha usa tipografia branca de alto contraste sobre fundo preto. Grafismos de contorno criam movimento em torno da chamada central.",
-    sections: [],
-    credits: [],
-  },
-  {
-    id: "99-oculos-email-marketing",
-    slug: "99-oculos-email-marketing",
-    title: "99 Óculos — E-mail Marketing",
-    categories: ["branding"],
-    thumbnail: { src: portfolioCover117613671.url, width: 404, height: 316, alt: "Mockups de tela exibem a newsletter da 99 Óculos sobre fundo verde", fit: "contain" },
-    featured: false,
-    demo: false,
-    accent: "sun",
-    description: "Modelo de newsletter para a 99 Óculos. A apresentação em tela mostra a combinação de retrato, tipografia em destaque e uma paleta em verde e rosa.",
-    sections: [],
-    credits: [],
-  },
-  {
-    id: "social-media-5",
-    slug: "social-media-5",
-    title: "Social Media #5",
-    categories: ["branding"],
-    thumbnail: { src: portfolioCover159623647.url, width: 404, height: 316, alt: "Mulher olhando o celular diante de tipografia branca sobre fundo coral", fit: "contain" },
-    featured: false,
-    demo: false,
-    accent: "sun",
-    description: "Seleção de trabalhos para redes sociais. A capa usa um retrato espontâneo sobre fundo coral e coloca a tipografia em escala ampliada atrás da pessoa.",
-    sections: [],
-    credits: [],
-  },
-  {
-    id: "social-media-4",
-    slug: "social-media-4",
-    title: "Social Media #4",
-    categories: ["branding"],
-    thumbnail: { src: portfolioCover143388311.url, width: 404, height: 316, alt: "Homem com celular e copo de café sobre fundo azul com a inscrição Social Media", fit: "contain" },
-    featured: false,
-    demo: false,
-    accent: "sun",
-    description: "Seleção de trabalhos para redes sociais. Na abertura, o retrato e o celular em primeiro plano se destacam contra o fundo azul e a tipografia branca.",
-    sections: [],
-    credits: [],
-  },
-  {
-    id: "social-media-3",
-    slug: "social-media-3",
-    title: "Social Media #3",
-    categories: ["branding"],
-    thumbnail: { src: portfolioCover143386545.url, width: 404, height: 316, alt: "Mulher de laranja com celular sobre fundo amarelo com a inscrição Social Media", fit: "contain" },
-    featured: false,
-    demo: false,
-    accent: "sun",
-    description: "Seleção de trabalhos para redes sociais. A capa contrasta o fundo amarelo com o laranja da roupa e enquadra a pessoa em uma situação de uso do celular.",
-    sections: [],
-    credits: [],
-  },
-  {
-    id: "social-media-2",
-    slug: "social-media-2",
-    title: "Social Media #2",
-    categories: ["branding"],
-    thumbnail: { src: portfolioCover120149091.url, width: 404, height: 316, alt: "Homem com celular diante de tipografia branca sobre fundo verde", fit: "contain" },
-    featured: false,
-    demo: false,
-    accent: "sun",
-    description: "Seleção de trabalhos para redes sociais. A abertura organiza fotografia e texto em camadas, usando o fundo verde para destacar o retrato.",
-    sections: [],
-    credits: [],
-  },
-  {
-    id: "social-media-1",
-    slug: "social-media-1",
-    title: "Social Media #1",
-    categories: ["branding"],
-    thumbnail: { src: portfolioCover118427361.url, width: 404, height: 316, alt: "Mulher de blusa rosa com celular diante de tipografia branca sobre fundo lilás", fit: "contain" },
-    featured: false,
-    demo: false,
-    accent: "sun",
-    description: "Seleção de trabalhos para redes sociais. Na capa, o retrato de uma pessoa usando o celular se sobrepõe à tipografia branca e ao fundo lilás.",
-    sections: [],
-    credits: [],
-  },
-  {
-    id: "ilustracoes-procreate",
-    slug: "ilustracoes-procreate",
-    title: "Miga, Me Ilustra — Ilustrações no Procreate",
-    categories: ["branding"],
-    thumbnail: { src: portfolioCover107283041.url, width: 404, height: 316, alt: "Capa Miga, Me Ilustra com fotografia em preto e branco e grafismos azuis e amarelos", fit: "contain" },
-    featured: false,
-    demo: false,
-    accent: "sun",
-    description: "Seleção de ilustrações digitais feitas no Procreate. A capa apresenta a série Miga, Me Ilustra com a combinação de fotografia, colagem e traços desenhados.",
-    sections: [],
-    credits: [],
-  },
-  {
-    id: "ilustracoes-em-fotos-procreate",
-    slug: "ilustracoes-em-fotos-procreate",
-    title: "Ilustrações em Fotos — Procreate",
-    categories: ["branding"],
-    thumbnail: { src: portfolioCover107430127.url, width: 404, height: 316, alt: "Capa escura do portfólio de ilustração com tipografia branca e escrita vermelha", fit: "contain" },
-    featured: false,
-    demo: false,
-    accent: "sun",
-    description: "Seleção de trabalhos que combinam fotografia e intervenção ilustrada no Procreate. A abertura contrasta a tipografia clara com a assinatura manuscrita em vermelho.",
     sections: [],
     credits: [],
   },
