@@ -6,6 +6,7 @@ import { cn } from "@/lib/utils";
 import { DecorativeNote } from "@/components/scrapbook/DecorativeNote";
 import { CaseImageFigure } from "./CaseImageFigure";
 import { CaseVideoFigure } from "./CaseVideoFigure";
+import { CaseVimeoPortraits } from "./CaseVimeoPortraits";
 import { CaseBrandSheet } from "./CaseBrandSheet";
 
 interface CaseSectionProps {
@@ -65,6 +66,8 @@ export function CaseBlockView({ block, index }: { block: CaseBlock; index: numbe
           {block.videos.map((video) => <CaseVideoFigure key={video.src} video={video} frame={video.width === video.height ? "aspect-square" : "aspect-[16/9]"} />)}
         </div>
       );
+    case "vimeo-portraits":
+      return <CaseVimeoPortraits videos={block.videos} />;
     case "pair":
       return (
         <div className="grid gap-5 sm:grid-cols-2">

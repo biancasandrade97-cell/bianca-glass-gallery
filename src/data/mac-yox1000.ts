@@ -8,6 +8,10 @@ import retail from "@/assets/projects/mac-yox1000/ponto-de-venda.webp";
 import activation from "@/assets/projects/mac-yox1000/ativacao.webp";
 import film from "@/assets/projects/mac-yox1000/filme.mp4";
 import filmPoster from "@/assets/projects/mac-yox1000/filme-poster.webp";
+import productTriptych from "@/assets/projects/mac-yox1000/triptico-produtos.webp";
+import pressKit from "@/assets/projects/mac-yox1000/kit-imprensa.webp";
+import socialTrio from "@/assets/projects/mac-yox1000/social-trio.mp4";
+import socialTrioPoster from "@/assets/projects/mac-yox1000/social-trio-poster.webp";
 import type { Project } from "./types";
 
 export const MAC_YOX1000: Project = {
@@ -52,6 +56,20 @@ export const MAC_YOX1000: Project = {
       ],
     },
     {
+      id: "mac-yox1000-filmes",
+      kind: "aplicacoes",
+      title: "Videoclipe e filme de produto",
+      blocks: [
+        {
+          type: "vimeo-portraits",
+          videos: [
+            { id: "1054352146", hash: "3610d00edc", title: "Videoclipe da campanha" },
+            { id: "1054370807", hash: "1f5742786e", title: "Filme de produto" },
+          ],
+        },
+      ],
+    },
+    {
       id: "mac-yox1000-fotografia",
       kind: "conceito",
       title: "Retratos e fotografia de produto",
@@ -82,16 +100,27 @@ export const MAC_YOX1000: Project = {
             fit: "contain",
           },
         },
+        {
+          type: "image",
+          size: "natural",
+          image: {
+            src: productTriptych,
+            alt: "Três composições com blush, delineadores e produtos de pele sobre fundos coloridos",
+            width: 1920,
+            height: 1080,
+            fit: "contain",
+          },
+        },
       ],
     },
     {
       id: "mac-yox1000-social-ooh",
       kind: "aplicacoes",
-      title: "Social media e mídia exterior",
+      title: "Social media e TikTok",
       blocks: [
         {
           type: "text",
-          body: "Nos celulares, as peças destacam produtos com fundos saturados e sombras coloridas. Nos painéis, retratos e fotos de produto se alternam em escala maior.",
+          body: "Os formatos verticais combinam demonstrações de maquiagem, vídeos das embaixadoras e o convite para participar do desafio #YOx1000.",
         },
         {
           type: "image",
@@ -105,6 +134,32 @@ export const MAC_YOX1000: Project = {
           },
         },
         {
+          type: "video",
+          video: {
+            src: socialTrio,
+            poster: socialTrioPoster,
+            alt: "Montagem dos três cortes com Pabllo Vittar, Karol Sevilla e Selene",
+            width: 960,
+            height: 540,
+            caption: "Montagem dos cortes de social com as três embaixadoras",
+          },
+        },
+        {
+          type: "vimeo-portraits",
+          videos: [
+            { id: "1054370904", hash: "04addab231", title: "Pabllo Vittar" },
+            { id: "1054370758", hash: "65aad61596", title: "Desafio #YOx1000" },
+            { id: "1054370874", hash: "0c2257bcd7", title: "Karol Sevilla" },
+          ],
+        },
+      ],
+    },
+    {
+      id: "mac-yox1000-ooh",
+      kind: "aplicacoes",
+      title: "Mídia exterior e varejo",
+      blocks: [
+        {
           type: "image",
           size: "natural",
           image: {
@@ -115,32 +170,33 @@ export const MAC_YOX1000: Project = {
             fit: "contain",
           },
         },
+        {
+          type: "image",
+          size: "natural",
+          image: {
+            src: retail,
+            alt: "Aplicações da identidade YOx1000 em vitrines, painéis e pontos de venda",
+            width: 1920,
+            height: 1781,
+            fit: "contain",
+          },
+        },
       ],
     },
     {
       id: "mac-yox1000-filme-ativacao",
       kind: "aplicacoes",
-      title: "Filme, varejo e ativação",
+      title: "Ativação e imprensa",
       blocks: [
         {
           type: "video",
           video: {
             src: film,
             poster: filmPoster,
-            alt: "Vídeo da campanha M·A·C YOx1000",
+            alt: "Registro em vídeo das aplicações da campanha M·A·C YOx1000",
+            caption: "Vitrines e ativações da campanha",
             width: 1280,
             height: 720,
-          },
-        },
-        {
-          type: "image",
-          size: "natural",
-          image: {
-            src: retail,
-            alt: "Aplicações da identidade YOx1000 no varejo M·A·C",
-            width: 1920,
-            height: 1080,
-            fit: "contain",
           },
         },
         {
@@ -153,6 +209,23 @@ export const MAC_YOX1000: Project = {
             height: 940,
             fit: "contain",
           },
+        },
+        {
+          type: "image",
+          size: "natural",
+          image: {
+            src: pressKit,
+            alt: "Kit de imprensa com embalagem de grafismos coloridos e impressos com as embaixadoras",
+            width: 2560,
+            height: 1161,
+            fit: "contain",
+          },
+        },
+        {
+          type: "vimeo-portraits",
+          videos: [
+            { id: "1054681383", hash: "0589261bc0", title: "Vídeo de imprensa" },
+          ],
         },
       ],
     },

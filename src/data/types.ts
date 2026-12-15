@@ -33,6 +33,12 @@ export interface CaseVideo {
   loop?: boolean;
 }
 
+export interface CaseVimeoVideo {
+  id: string;
+  hash: string;
+  title: string;
+}
+
 export type CaseBlock =
   | { type: "text"; title?: string; body: string }
   | { type: "facts"; items: { label: string; value: string }[] }
@@ -40,6 +46,7 @@ export type CaseBlock =
   | { type: "image"; image: CaseImage; size?: "full" | "inset" | "natural" }
   | { type: "video"; video: CaseVideo }
   | { type: "video-grid"; videos: CaseVideo[]; columns: 2 | 3 }
+  | { type: "vimeo-portraits"; videos: CaseVimeoVideo[] }
   | { type: "pair"; images: [CaseImage, CaseImage] }
   | { type: "gallery"; images: CaseImage[] }
   | { type: "detail"; image: CaseImage; note: string }
