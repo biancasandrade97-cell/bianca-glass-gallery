@@ -670,6 +670,47 @@ const LS_IMG = (
   caption?: string,
 ): CaseImage => ({ src, width, height, alt, fit: "contain", ...(caption ? { caption } : {}) });
 
+const LS_CURATED_FILES = import.meta.glob<string>("/src/assets/projects/la-serenissima/curadoria/*.webp", { eager: true, query: "?url", import: "default" });
+const LS_CURATED_META = {
+  "01-hero": [3543, 2431, "Key visual Irresistível como sempre, agora de cara nova, com as duas embalagens"],
+  "02-kv-tradicional": [3543, 3292, "Key visual Doce de Leite Tradicional 400g"],
+  "03-kv-zero": [3543, 2431, "Key visual Doce de Leite Zero Lactose 250g"],
+  "foto-003": [2882, 3840, "Embalagem Tradicional apoiada sobre a mão, com luz lateral"],
+  "foto-004": [2754, 3840, "Embalagem Zero Lactose sobre a mão"],
+  "foto-005": [3189, 3840, "Mãos segurando embalagens e colheres em composição publicitária"],
+  "foto-007": [2882, 3840, "Mão segurando pote aberto e colher de doce de leite"],
+  "foto-010": [2882, 3840, "Duas embalagens de doce de leite em mesa com alimentos"],
+  "foto-012": [2882, 3840, "Colher de doce de leite em close com embalagem aberta"],
+  "foto-015": [2882, 3840, "Detalhe da textura e cremosidade do doce de leite"],
+  "foto-019": [2882, 3840, "Duas mãos com colheres de doce de leite"],
+  "12-angulos": [2867, 3840, "Estudo de nove enquadramentos de produto"],
+  "13-storyboard": [2867, 3840, "Storyboard generativo de consumo, produto e textura"],
+  "14-influenciadores": [1890, 1063, "Mockup do kit de lançamento para influenciadores"],
+  "15-pdv": [1890, 1063, "Mockups de materiais de ponto de venda e gôndola"],
+} as const;
+const LS_CURATED_READY = Object.keys(LS_CURATED_META).every(name => Boolean(LS_CURATED_FILES["/src/assets/projects/la-serenissima/curadoria/" + name + ".webp"]));
+const lsCurated = (name: keyof typeof LS_CURATED_META): CaseImage => {
+  const [width, height, alt] = LS_CURATED_META[name];
+  return LS_IMG(LS_CURATED_FILES["/src/assets/projects/la-serenissima/curadoria/" + name + ".webp"] ?? "", width, height, alt);
+};
+const LS_CURATED_SECTIONS: import("./types").CaseSection[] = [
+  { id: "la-serenissima-campanha", kind: "aplicacoes", title: "Campanha", blocks: [
+    { type: "boards", images: [lsCurated("02-kv-tradicional"), lsCurated("03-kv-zero")] },
+  ] },
+  { id: "la-serenissima-shooting", kind: "conceito", title: "Shooting com IA", blocks: [
+    { type: "boards", columns: 3, images: [lsCurated("foto-003"), lsCurated("foto-005"), lsCurated("foto-004")] },
+    { type: "boards", images: [lsCurated("foto-010"), lsCurated("foto-012")] },
+    { type: "boards", columns: 3, images: [lsCurated("foto-007"), lsCurated("foto-015"), lsCurated("foto-019")] },
+  ] },
+  { id: "la-serenissima-processo", kind: "processo", title: "Da arte final ao shooting", blocks: [
+    { type: "boards", images: [lsCurated("12-angulos"), lsCurated("13-storyboard")] },
+  ] },
+  { id: "la-serenissima-aplicacoes", kind: "aplicacoes", title: "Desdobramentos", blocks: [
+    { type: "image", size: "natural", image: lsCurated("14-influenciadores") },
+    { type: "image", size: "natural", image: lsCurated("15-pdv") },
+  ] },
+];
+
 const LA_SERENISSIMA: Project = {
   id: "la-serenissima",
   slug: "la-serenissima",
@@ -677,12 +718,12 @@ const LA_SERENISSIMA: Project = {
   year: 2026,
   categories: ["design-digital", "branding"],
   thumbnail: LS_IMG(lsCard, 1600, 900, "Logo La Serenissima sobre fundo creme"),
-  hero: LS_IMG(lsHero, 1800, 1125, "Abertura do case: pote de doce de leite visto de cima formando o O da palavra doce, com fio de calda sobre fundo vermelho"),
+  hero: LS_CURATED_READY ? lsCurated("01-hero") : LS_IMG(lsHero, 1800, 1125, "Abertura do case: pote de doce de leite visto de cima formando o O da palavra doce, com fio de calda sobre fundo vermelho"),
   featured: true,
   demo: false,
   accent: "red",
   description: "Para o lançamento da nova embalagem do doce de leite La Serenissima no Brasil, desenvolvi, junto à agência MWiter, a direção de arte e o shooting da campanha utilizando inteligência artificial generativa.\n\nPartindo apenas dos arquivos das embalagens, construí um universo fotográfico com foco em appetite appeal, explorando texturas, iluminação e momentos de consumo.\n\nDa criação dos storyboards à pós-produção, a IA possibilitou desenvolver um banco de imagens publicitárias com consistência visual e fidelidade ao produto, aplicado aos Key Visuals, materiais digitais, kits de influenciadores e ponto de venda.",
-  sections: [
+  sections: LS_CURATED_READY ? LS_CURATED_SECTIONS : [
     { id: "la-serenissima-campanha", kind: "aplicacoes", title: "Campanha", blocks: [
       { type: "image", size: "natural", image: LS_IMG(lsB4, 1400, 1750, "Key visuals, kit de influenciadores e materiais de ponto de venda") },
     ] },
