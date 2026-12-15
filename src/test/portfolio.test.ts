@@ -22,7 +22,7 @@ describe("portfolio rules", () => {
     const requiredDasa = ["00-capa.webp", "00-poster.webp", "00-motion.mp4", "1-v2.webp", "1-v4.webp", "1-v6.webp", "1-v8.webp", "2-v2.webp", "2-v4.webp", "2-v6.webp", "2-v8.webp", "3-v1.webp", "3-v3.webp", "3-v5.webp", "3-v7.webp", "4-v2.webp", "4-v3.webp", "4-v4.webp", "4-v5.webp", "4-v6.webp", "4-v7.webp", "4-v8.webp"];
     if (requiredDasa.every(name => "/src/assets/projects/dasa/" + name in dasaFiles)) expected.push("dasa");
     expected.push("mac-yox1000");
-    expect(PROJECTS.slice(0, expected.length).map((p) => p.id)).toEqual(expected);
+    expect(PROJECTS.map((p) => p.id)).toEqual(expected);
     expect(new Set(PROJECTS.map((p) => p.id)).size).toBe(PROJECTS.length);
     expect(PROJECTS.every((p) => p.demo === false)).toBe(true);
   });
@@ -37,35 +37,6 @@ describe("portfolio rules", () => {
     expect(new Set([project.thumbnail.src, project.hero!.src, ...images.map(i => i.src)]).size).toBe(28);
     expect(images.every(i => i.fit === "contain")).toBe(true);
     expect(project.cta?.href).toBe("/contato");
-  });
-
-  it("shows only the selected cases from the original portfolio", () => {
-    const macIndex = PROJECTS.findIndex((project) => project.id === "mac-yox1000");
-    expect(macIndex).toBeGreaterThan(0);
-    const portfolio = PROJECTS.slice(macIndex + 1);
-    expect(portfolio.map((project) => project.id)).toEqual([
-      "feira-no-click",
-      "claro-festival-do-japao",
-      "claro-gpsp",
-      "clarotv-senna",
-      "kitano",
-      "rio-vermelho-manual-de-marca",
-    ]);
-    expect(new Set(portfolio.map((project) => project.thumbnail.src)).size).toBe(6);
-    for (const project of portfolio) {
-      expect(project).not.toHaveProperty("sourceUrl");
-      expect(project.thumbnail.src).toMatch(/^\/__l5e\/assets-v1\//);
-    }
-
-    const kitano = portfolio.find((project) => project.id === "kitano")!;
-    expect(kitano.sections.map((section) => section.title)).toEqual(["Kitano Reserva", "Kitano Churrasquear"]);
-    expect(kitano.thumbnail.src).toContain("188566051.webp");
-    expect(kitano.sections[1]?.blocks).toEqual(expect.arrayContaining([
-      expect.objectContaining({
-        type: "image",
-        image: expect.objectContaining({ src: expect.stringContaining("188561879.webp") }),
-      }),
-    ]));
   });
 
   it("places the real Dueto case first, dated 2026, in Branding & Identidade Visual", () => {

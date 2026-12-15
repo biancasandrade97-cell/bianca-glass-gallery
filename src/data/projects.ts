@@ -1086,6 +1086,9 @@ const DASA: Project = {
 /** Prévia de portfólio profissional: ocultar demos sem apagar seus dados. */
 const SHOW_DEMOS = false;
 
+/** Mantém a seleção importada disponível para reativação. */
+const SHOW_IMPORTED_CASES = false;
+
 export const PROJECTS: Project[] = [
   ...(SHOW_DEMOS ? SEEDS.slice(0, 1).map(buildProject) : []),
   DUETO,
@@ -1096,7 +1099,7 @@ export const PROJECTS: Project[] = [
   ANDUNO,
   ...(DASA_READY ? [DASA] : []),
   MAC_YOX1000,
-  ...PORTFOLIO_PROJECTS,
+  ...(SHOW_IMPORTED_CASES ? PORTFOLIO_PROJECTS : []),
   ...(SHOW_DEMOS ? SEEDS.slice(1).map(buildProject) : []),
 ];
 
