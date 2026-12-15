@@ -695,7 +695,7 @@ const lsCurated = (name: keyof typeof LS_CURATED_META): CaseImage => {
 };
 const LS_CURATED_SECTIONS: import("./types").CaseSection[] = [
   { id: "la-serenissima-campanha", kind: "aplicacoes", title: "Campanha", blocks: [
-    { type: "boards", frame: "square", images: [lsCurated("02-kv-tradicional"), lsCurated("03-kv-zero")] },
+    { type: "boards", frame: "square", images: [{ ...lsCurated("02-kv-tradicional"), fit: "cover", position: "center" }, { ...lsCurated("03-kv-zero"), fit: "cover", position: "center" }] },
   ] },
   { id: "la-serenissima-shooting", kind: "conceito", title: "Shooting com IA", blocks: [
     { type: "boards", columns: 3, images: [lsCurated("foto-003"), lsCurated("foto-005"), lsCurated("foto-004")] },
