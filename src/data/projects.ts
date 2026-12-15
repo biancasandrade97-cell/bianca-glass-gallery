@@ -1143,7 +1143,7 @@ function buildKitano(id: string, title: string, description: string, accent: Pro
     const [,width,height,alt] = get(name);
     return {src:src(name+".mp4"),poster:src(name+"-poster.webp"),width,height,alt};
   };
-  return [{id,slug:id,title,description,accent,categories:["design-digital","design-grafico"],thumbnail:image("hero"),hero:image("hero"),featured:true,demo:false,sections:makeSections(image,video),credits:[{label:"Cliente",value:"Kitano"}],cta:{title:"Vamos conversar sobre sua próxima campanha?",label:"Fale comigo",href:"/contato"}}];
+  return [{id,slug:id,title,description,accent,categories:["design-digital","design-grafico"],thumbnail:{ ...image(id === "kitano-churrasquear" ? "foto-19" : "banner-principal"), fit:"cover", position:id === "kitano-reserva" ? "right center" : "center" },hero:image("hero"),featured:true,demo:false,sections:makeSections(image,video),credits:[{label:"Cliente",value:"Kitano"}],cta:{title:"Vamos conversar sobre sua próxima campanha?",label:"Fale comigo",href:"/contato"}}];
 }
 const KITANO_CHURRASQUEAR = buildKitano("kitano-churrasquear","Kitano — Churrasquear","Bora Churrasquear? Uma campanha de apresentação da linha de temperos para churrasco da Kitano, que conecta o produto ao prazer de preparar e compartilhar refeições. A comunicação reúne Key Visual, fotografia de campanha, peças de social media, formatos digitais animados e conteúdo audiovisual, com uma linguagem visual inspirada no universo do churrasco.","red",KITANO_CHURRASQUEAR_MEDIA,(image,video)=>[
   {id:"kitano-churrasquear-shooting",kind:"conceito",title:"Shooting",blocks:[{type:"image",size:"natural",image:image("foto-19")},{type:"boards",images:[image("foto-18"),image("foto-71")]}]},
