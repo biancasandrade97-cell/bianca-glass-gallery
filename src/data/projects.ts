@@ -1185,8 +1185,19 @@ const KITANO_CHURRASQUEAR = buildKitano("kitano-churrasquear","Kitano — Churra
   {id:"kitano-churrasquear-filme",kind:"extra",title:"Filmes publicitários",blocks:[{type:"video-grid",columns:2,natural:true,videos:["extra-video-dryrub","extra-video-vinagrete"].map(video)},{type:"video",natural:true,video:video("filme")}]},
   {id:"kitano-churrasquear-publicados",kind:"extra",title:"Vídeos publicados",blocks:[{type:"youtube-playlist",playlist:"PLlCCcalJSB2jogHNj9k4NllOkRnwCdCYJ"}]},
 ]);
+const RESERVA_RECEITAS = [
+  ["receita-01",770,550,"Receita com Lemon Pepper"],
+  ["receita-02",770,514,"Iscas de peixe com Lemon Pepper"],
+  ["receita-03",770,514,"Homus com páprica"],
+  ["receita-04",770,550,"Receita com páprica defumada"],
+  ["receita-05",770,550,"Filé au poivre"],
+  ["receita-06",770,514,"Cacio e pepe"],
+  ["receita-07",770,550,"Receita com mostarda em pó"],
+] as const;
+const reservaReceitas: CaseImage[] = RESERVA_RECEITAS.map(([name,width,height,alt])=>({src:KITANO_MEDIA["/src/assets/projects/kitano-reserva/"+name+".webp"] ?? "",width,height,alt,fit:"contain" as const}));
+const reservaColor = (image: CaseImage): CaseImage => ({...image,filter:"saturate(1.15) contrast(1.03)"});
 const KITANO_RESERVA = buildKitano("kitano-reserva","Kitano — Reserva","Reservado para suas melhores receitas. A campanha de lançamento da Kitano Reserva traduz o universo dos temperos premium em uma comunicação sensorial, sofisticada e próxima do consumidor. Com foco em appetite appeal, a linguagem visual valoriza a riqueza dos ingredientes, as texturas, a apresentação dos produtos e o prazer de cozinhar. O conceito ganha escala em uma campanha multicanal, reunindo fotografia publicitária, Key Visuals, social media, mídia exterior, formatos digitais e motion design, com consistência visual em diferentes pontos de contato.","ink",KITANO_RESERVA_MEDIA,(image,video)=>[
-  {id:"kitano-reserva-produtos",kind:"conceito",title:"Linha Reserva",blocks:[{type:"image",size:"natural",image:image("familia")},{type:"boards",images:[image("refil"),image("sales-kit")]},{type:"boards",columns:3,images:["extra-produtos-01","extra-produtos-02","extra-produtos-03"].map(image)}]},
+  {id:"kitano-reserva-produtos",kind:"conceito",title:"Linha Reserva",blocks:[{type:"image",size:"natural",image:reservaColor(image("familia"))},{type:"boards",columns:3,images:["extra-produtos-01","extra-produtos-02","extra-produtos-03"].map(name=>reservaColor(image(name)))},...(reservaReceitas.every(img=>Boolean(img.src)) ? [{type:"boards" as const,columns:4 as const,images:reservaReceitas.slice(0,4)},{type:"boards" as const,columns:3 as const,images:reservaReceitas.slice(4)}] : [])]},
   {id:"kitano-reserva-social",kind:"aplicacoes",title:"Social Media",blocks:[{type:"boards",columns:3,images:["carrossel-01","carrossel-02","carrossel-03"].map(image)},{type:"boards",columns:3,images:["carrossel-04","carrossel-05","carrossel-06"].map(image)},{type:"boards",images:["extra-story-01","extra-story-02"].map(image)}]},
   {id:"kitano-reserva-ooh",kind:"aplicacoes",title:"OOH",blocks:[{type:"boards",images:[image("ooh-01"),image("ooh-02")]},{type:"image",size:"natural",image:image("ooh-03")}]},
   {id:"kitano-reserva-digital",kind:"aplicacoes",title:"Digital & Banners",blocks:[{type:"image",size:"natural",image:image("banner-principal")},{type:"image",size:"natural",image:image("banner-site")},{type:"boards",images:[image("desktop"),image("tablet")]},{type:"image",size:"natural",image:image("range")}]},
