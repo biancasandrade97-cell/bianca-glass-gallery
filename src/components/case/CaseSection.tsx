@@ -100,7 +100,7 @@ export function CaseBlockView({ block, index }: { block: CaseBlock; index: numbe
                 </div>}
               </div>
             );
-            return <CaseImageFigure key={i} image={image} natural className={lonelyLast ? "sm:col-span-2 sm:mx-auto sm:w-1/2" : undefined} />;
+            return <CaseImageFigure key={i} image={image} natural={!block.frame} frame={block.frame === "square" ? "aspect-square" : undefined} className={lonelyLast ? "sm:col-span-2 sm:mx-auto sm:w-1/2" : undefined} />;
           })}
         </div>
       );
