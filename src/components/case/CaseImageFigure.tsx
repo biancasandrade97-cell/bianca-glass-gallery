@@ -24,7 +24,7 @@ export function CaseImageFigure({ image, className, frame = "aspect-[4/3]", layo
           loading="lazy"
           decoding="async"
           className={cn("absolute inset-0 h-full w-full", image.fit === "contain" ? "object-contain" : "object-cover")}
-          style={{ objectPosition: image.position, transform: image.zoom ? `scale(${image.zoom})` : undefined, transformOrigin: image.position ?? "center" }}
+          style={{ filter: image.filter, objectPosition: image.position, transform: image.zoom ? `scale(${image.zoom})` : undefined, transformOrigin: image.position ?? "center" }}
         />
         <span className="pointer-events-none absolute inset-0 rounded-[23px] ring-1 ring-inset ring-border" aria-hidden />
       </motion.div>
