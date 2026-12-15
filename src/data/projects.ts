@@ -421,6 +421,26 @@ function duetoImage(asset: string | { url: string }, width: number, height: numb
   return { src: typeof asset === "string" ? asset : asset.url, width, height, alt, fit: "contain" };
 }
 
+const DUETO_MOTION_FILES = import.meta.glob<string>("/src/assets/projects/dueto/motion/*.{mp4,webp}", { eager: true, query: "?url", import: "default" });
+const duetoMotionSrc = (name: string) => DUETO_MOTION_FILES["/src/assets/projects/dueto/motion/" + name] ?? "";
+const DUETO_MOTION_META = [
+  ["video01", "Três texturas de gelato"],
+  ["video02", "Textura de gelato rosado"],
+  ["video03", "Colher de gelato de chocolate"],
+  ["video04", "Gelato amarelo e colher"],
+  ["video05", "Textura de gelato vermelho"],
+  ["video06", "Colher de gelato claro"],
+] as const;
+const DUETO_MOTION_SECTIONS: import("./types").CaseSection[] = DUETO_MOTION_META.every(([name]) => duetoMotionSrc(name + ".mp4") && duetoMotionSrc(name + ".webp")) ? [{
+  id: "dueto-motion", kind: "extra", title: "Motion",
+  blocks: [{
+    type: "video-grid", columns: 3,
+    videos: DUETO_MOTION_META.map(([name, alt]) => ({
+      src: duetoMotionSrc(name + ".mp4"), poster: duetoMotionSrc(name + ".webp"), width: 720, height: 900, alt,
+    })),
+  }],
+}] : [];
+
 const DUETO: Project = {
   id: "dueto",
   slug: "dueto",
@@ -493,6 +513,7 @@ const DUETO: Project = {
         { type: "text", body: "Cenas de aplicação geradas e compostas com IA." },
       ],
     },
+    ...DUETO_MOTION_SECTIONS,
     {
       id: "dueto-resultado", kind: "resultado", title: "Resultado",
       blocks: [{ type: "text", title: "Conclusão", body: "A marca escolhida foi desenvolvida em sistema: logotipo, tipografia, paleta, grafismos e aplicações em embalagens, uniforme, utensílios e fachada. A Dueto fala de prazer primeiro e de saúde depois, com um visual premium e caloroso, longe do universo fitness." }],
