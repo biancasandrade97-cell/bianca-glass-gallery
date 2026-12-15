@@ -15,6 +15,7 @@ import { DecorativeNote } from "@/components/scrapbook/DecorativeNote";
 import { Sticker } from "@/components/scrapbook/Sticker";
 import { BrandSymbol, SYMBOL_NAMES } from "@/components/scrapbook/BrandSymbol";
 import { Button } from "@/components/ui/button";
+import churrasquearLogo from "../../../logo-churrasquear.png?url";
 
 const articleVariants: Variants = {
   enter: (direction: number) => ({ opacity: 0, x: direction * 70 }),
@@ -162,7 +163,16 @@ export function CaseModal({ viewer }: { viewer: CaseViewer }) {
                             {project.categories.map((category, i) => <EditorialTag key={category} tone={i === 0 ? project.accent : "paper"} solid={i === 0}>{categoryLabel(category)}</EditorialTag>)}
                             {project.demo !== false && <EditorialTag tone="paper" size="sm">Demo</EditorialTag>}
                           </div>
-                          <Dialog.Description className={project.description ? "mt-6 max-w-2xl font-light leading-relaxed text-muted-foreground" : "sr-only"}>{project.description || project.title}</Dialog.Description>
+                          {project.id === "kitano-churrasquear" ? (
+                            <div className="mt-6 grid items-center gap-6 md:grid-cols-[minmax(0,2fr)_minmax(0,1fr)]">
+                              <Dialog.Description className="max-w-2xl whitespace-pre-line font-light leading-relaxed text-muted-foreground">
+                                <strong className="font-semibold text-foreground">{project.description.split("\n\n")[0]}</strong>{"\n\n"}{project.description.split("\n\n").slice(1).join("\n\n")}
+                              </Dialog.Description>
+                              <img src={churrasquearLogo} alt="Kitano Churrasquear" className="mx-auto h-auto w-full max-w-[240px] object-contain md:max-w-[280px]" />
+                            </div>
+                          ) : (
+                            <Dialog.Description className={project.description ? "mt-6 max-w-2xl font-light leading-relaxed text-muted-foreground" : "sr-only"}>{project.description || project.title}</Dialog.Description>
+                          )}
                           <div className="relative mt-10">
                             <div className="absolute -right-3 -top-8 z-10 hidden sm:block"><Sticker tone={project.accent} size="md">case<br />{String(index + 1).padStart(2, "0")}</Sticker></div>
                             {project.heroVideo ? (
