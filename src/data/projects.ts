@@ -1083,6 +1083,8 @@ const DASA: Project = {
 
 /* ---------- Kitano: campanhas independentes ---------- */
 const KITANO_MEDIA = import.meta.glob<string>("/src/assets/projects/{kitano-churrasquear,kitano-reserva}/*.{webp,gif,mp4}", { eager: true, query: "?url", import: "default" });
+// Reserva: include uploaded batches at repository root; canonical assets take precedence.
+const KITANO_RESERVA_BATCHES = import.meta.glob<string>("/LOTE 0[1-5]/*.{webp,gif,mp4}", { eager: true, query: "?url", import: "default" });
 type KitanoAsset = readonly [name: string, width: number, height: number, alt: string, type?: "gif" | "video"];
 const KITANO_CHURRASQUEAR_MEDIA: KitanoAsset[] = [
   ["hero",3840,2161,"Key Visual Bora Churrasquear? — linha de temperos Kitano"],
@@ -1129,7 +1131,7 @@ const KITANO_RESERVA_MEDIA: KitanoAsset[] = [
   ["filme",1920,1080,"Filme Desperte o Chef que existe em você","video"],
 ];
 function buildKitano(id: string, title: string, description: string, accent: Project["accent"], assets: KitanoAsset[], makeSections: (image: (name: string) => CaseImage, video: (name: string) => import("./types").CaseVideo) => Project["sections"]): Project[] {
-  const src = (file: string) => KITANO_MEDIA["/src/assets/projects/" + id + "/" + file] ?? "";
+  const src = (file: string) => KITANO_MEDIA["/src/assets/projects/" + id + "/" + file] ?? (id === "kitano-reserva" ? Object.entries(KITANO_RESERVA_BATCHES).find(([path]) => path.endsWith("/" + file))?.[1] : undefined) ?? "";
   const ready = assets.every(([name,,, ,type]) => Boolean(src(name + (type === "video" ? ".mp4" : type === "gif" ? ".gif" : ".webp"))) && (!type || Boolean(src(name + "-poster.webp"))));
   if (!ready) return [];
   const get = (name: string) => assets.find(asset => asset[0] === name)!;
