@@ -106,6 +106,8 @@ export interface Project {
   credits: Credit[];
   /** Imagem da abertura do case, exibida inteira. Sem ela, a abertura usa a capa. */
   hero?: CaseImage;
+  /** Vídeo de abertura exibido na proporção original antes das seções. */
+  heroVideo?: CaseVideo;
   /** Seções exibidas depois dos créditos, logo antes do CTA. */
   appendix?: CaseSection[];
   /** Chamada de fechamento do case. */

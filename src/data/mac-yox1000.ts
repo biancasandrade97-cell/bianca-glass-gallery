@@ -1,4 +1,6 @@
 import cover from "@/assets/projects/mac-yox1000/capa.webp";
+import opening from "@/assets/projects/mac-yox1000/abertura.mp4";
+import openingPoster from "@/assets/projects/mac-yox1000/abertura-poster.webp";
 import keyVisual from "@/assets/projects/mac-yox1000/key-visual.webp";
 import ambassadors from "@/assets/projects/mac-yox1000/embaixadoras.webp";
 import products from "@/assets/projects/mac-yox1000/produtos.webp";
@@ -25,7 +27,15 @@ export const MAC_YOX1000: Project = {
     alt: "Pabllo Vittar, Karol Sevilla e Selene no key visual da campanha M·A·C YOx1000",
     width: 2560,
     height: 1440,
-    fit: "contain",
+    fit: "cover",
+  },
+  heroVideo: {
+    src: opening,
+    poster: openingPoster,
+    alt: "Vídeo de abertura da campanha M·A·C Cosmetics YOx1000",
+    width: 1280,
+    height: 560,
+    loop: true,
   },
   featured: false,
   demo: false,

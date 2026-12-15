@@ -8,6 +8,7 @@ import { categoryLabel } from "@/data/categories";
 import { CaseBlockView, CaseSection } from "./CaseSection";
 import { CaseNavigation } from "./CaseNavigation";
 import { CaseImageFigure } from "./CaseImageFigure";
+import { CaseVideoFigure } from "./CaseVideoFigure";
 import type { CaseViewer } from "./useCaseViewer";
 import { EditorialTag } from "@/components/scrapbook/EditorialTag";
 import { DecorativeNote } from "@/components/scrapbook/DecorativeNote";
@@ -164,7 +165,9 @@ export function CaseModal({ viewer }: { viewer: CaseViewer }) {
                           <Dialog.Description className={project.description ? "mt-6 max-w-2xl font-light leading-relaxed text-muted-foreground" : "sr-only"}>{project.description || project.title}</Dialog.Description>
                           <div className="relative mt-10">
                             <div className="absolute -right-3 -top-8 z-10 hidden sm:block"><Sticker tone={project.accent} size="md">case<br />{String(index + 1).padStart(2, "0")}</Sticker></div>
-                            {project.hero ? (
+                            {project.heroVideo ? (
+                              <CaseVideoFigure video={project.heroVideo} natural layoutId={`case-image-${project.id}`} />
+                            ) : project.hero ? (
                               <CaseImageFigure image={project.hero} natural layoutId={`case-image-${project.id}`} />
                             ) : (
                               <CaseImageFigure image={project.thumbnail} frame="aspect-[16/10]" layoutId={`case-image-${project.id}`} />

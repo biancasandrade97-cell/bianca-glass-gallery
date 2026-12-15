@@ -10,10 +10,14 @@ export function CaseVideoFigure({
   video,
   className,
   frame = "aspect-[16/9]",
+  natural = false,
+  layoutId,
 }: {
   video: CaseVideo;
   className?: string | undefined;
   frame?: string;
+  natural?: boolean;
+  layoutId?: string;
 }) {
   const ref = useRef<HTMLVideoElement>(null);
   const reduced = usePrefersReducedMotion();
@@ -35,8 +39,10 @@ export function CaseVideoFigure({
   return (
     <figure className={cn("relative", className)}>
       <motion.div
+        layoutId={layoutId}
         transition={{ type: "spring", duration: 0.6, bounce: 0.12 }}
-        className={cn("glass relative overflow-hidden rounded-[24px]", frame)}
+        className={cn("glass relative overflow-hidden rounded-[24px]", !natural && frame)}
+        style={natural ? { aspectRatio: `${video.width} / ${video.height}` } : undefined}
       >
         <video
           ref={ref}
