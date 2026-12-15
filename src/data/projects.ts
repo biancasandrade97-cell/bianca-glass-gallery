@@ -81,19 +81,8 @@ import tofTeste5 from "@/assets/projects/torresmofest/07-teste-05.webp";
 import lsCard from "@/assets/projects/la-serenissima/00-card.webp";
 import lsHero from "@/assets/projects/la-serenissima/01-hero.webp";
 import lsDuasVersoes from "@/assets/projects/la-serenissima/02-duas-versoes.webp";
-import lsPaleta from "@/assets/projects/la-serenissima/03-paleta.webp";
-import lsAntesDoRotulo from "@/assets/projects/la-serenissima/07-antes-do-rotulo.webp";
-import lsB1 from "@/assets/projects/la-serenissima/pranchetas/b1-desafio.webp";
-import lsB2 from "@/assets/projects/la-serenissima/pranchetas/b2-cenas.webp";
-import lsB3 from "@/assets/projects/la-serenissima/pranchetas/b3-storyboard.webp";
 import lsB4 from "@/assets/projects/la-serenissima/pranchetas/b4-desdobramentos.webp";
-import lsB5 from "@/assets/projects/la-serenissima/pranchetas/b5-galeria.webp";
-import lsP1 from "@/assets/projects/la-serenissima/pranchetas/p1-destaques.webp";
-import lsP2 from "@/assets/projects/la-serenissima/pranchetas/p2-cenarios.webp";
-import lsP3 from "@/assets/projects/la-serenissima/pranchetas/p3-pontos.webp";
 import lsP4 from "@/assets/projects/la-serenissima/pranchetas/p4-processo.webp";
-import lsP5 from "@/assets/projects/la-serenissima/pranchetas/p5-abertura.webp";
-import lsP6 from "@/assets/projects/la-serenissima/pranchetas/p6-estudo-ia.webp";
 import lsP7 from "@/assets/projects/la-serenissima/pranchetas/p7-sobremesa.webp";
 import lsP8 from "@/assets/projects/la-serenissima/pranchetas/p8-produto.webp";
 import lsP9 from "@/assets/projects/la-serenissima/pranchetas/p9-cafe-pessoas.webp";
@@ -692,64 +681,22 @@ const LA_SERENISSIMA: Project = {
   featured: true,
   demo: false,
   accent: "red",
-  description: "Campanha de lançamento da nova embalagem do Doce de Leite La Serenissima no Brasil. Sem produto físico para fotografar, o estudo fotográfico inteiro foi criado com IA generativa a partir do arquivo de arte.",
+  description: "Para o lançamento da nova embalagem do doce de leite La Serenissima no Brasil, desenvolvi, junto à agência MWiter, a direção de arte e o shooting publicitário da campanha utilizando inteligência artificial generativa. O desafio era construir todo o universo fotográfico da marca sem acesso ao produto físico, tendo como ponto de partida apenas os arquivos de arte das embalagens. A partir de uma direção criativa orientada pelo appetite appeal, foram explorados diferentes cenários de consumo, composições, iluminação, texturas e interações humanas, buscando reproduzir a naturalidade e o refinamento de uma produção fotográfica tradicional. O processo combinou construção de storyboards, engenharia de prompts, geração de imagens, curadoria e pós-produção, com atenção especial à fidelidade das embalagens e à consistência visual entre as cenas. O banco de imagens resultante serviu de base para a construção dos Key Visuals e seus desdobramentos em comunicação digital, materiais para influenciadores e ponto de venda. Mais do que uma alternativa ao shooting convencional, a inteligência artificial tornou-se uma ferramenta de produção criativa, permitindo transformar um produto ainda indisponível para fotografia em uma campanha visualmente consistente, sensorial e preparada para diferentes pontos de contato.",
   sections: [
-    {
-      id: "la-serenissima-contexto", kind: "contexto", title: "Contexto",
-      blocks: [
-        { type: "facts", items: [
-          { label: "Cliente", value: "La Serenissima — marca argentina de lácteos, desde 1929" },
-          { label: "Agência", value: "MWiter" },
-          { label: "Meu papel", value: "Direção de arte e geração das imagens" },
-          { label: "Entregas", value: "Estudo fotográfico com IA, key visual, kit para influenciadores e ponto de venda" },
-        ] },
-        { type: "text", title: "A embalagem ainda não existia", body: "Quando a campanha começou não havia produto em prateleira nem amostra para fotografar — só o arquivo da arte final. Em vez de esperar a produção, o estudo fotográfico inteiro foi criado com IA generativa." },
-        { type: "image", size: "natural", image: LS_IMG(lsDuasVersoes, 1400, 1738, "Duas mãos seguram os potes de Doce de Leite Tradicional 400g e Zero Lactose 250g com colheres", "Tradicional 400g e Zero Lactose 250g") },
-        { type: "image", size: "natural", image: LS_IMG(lsB1, 1400, 1750, "Prancheta de campanha com o título Sem estúdio, sem produto, as duas embalagens e quatro cenas sobre ondas laranja", "O desafio em uma prancheta") },
-      ],
-    },
-    {
-      id: "la-serenissima-conceito", kind: "conceito", title: "Conceito",
-      blocks: [
-        { type: "text", title: "A cor vem do próprio doce", body: "A paleta foi tirada do próprio doce de leite — creme, caramelo, chocolate — com o vermelho da marca como ponto de atenção. As cenas foram escritas por momento de consumo, não por produto: o que muda de uma para outra é a hora do dia e quem está comendo." },
-        { type: "image", size: "natural", image: LS_IMG(lsPaleta, 1600, 900, "Paleta do case em seis cores: creme, mostarda, laranja, caramelo, chocolate e vermelho da marca, com os códigos hexadecimais", "Seis cores tiradas da textura do produto") },
-        { type: "image", size: "natural", image: LS_IMG(lsB2, 1400, 1750, "Prancheta Cenas de consumo, sem estúdio, com o packshot Zero Lactose e seis cenas do produto em uso", "Sete cenários de consumo, do café da manhã ao pós-treino") },
-      ],
-    },
-    {
-      id: "la-serenissima-processo", kind: "processo", title: "Processo",
-      blocks: [
-        { type: "text", title: "Storyboard antes, foto depois", body: "O ponto de partida foi o arquivo de arte final. Cada cena virou uma grade de nove quadros para testar ângulo, luz e gesto. Os escolhidos passaram por retoque manual do rótulo, onde a IA mais erra: tipografia, selo e proporção do pote." },
-        { type: "facts", items: [
-          { label: "01 · Arte final", value: "O arquivo da embalagem aprovada como única referência de cor, tipografia e proporção." },
-          { label: "02 · Roteiro e prompts", value: "Cada momento de consumo descrito como cena antes de gerar qualquer imagem." },
-          { label: "03 · Geração e curadoria", value: "22 storyboards e 198 quadros gerados; os melhores seguiram para refinamento." },
-          { label: "04 · Retoque do rótulo", value: "Ajuste manual de tipografia, selo e proporção do pote em cada foto escolhida." },
-        ] },
-        { type: "image", size: "natural", image: LS_IMG(lsAntesDoRotulo, 1100, 1476, "Potes de doce de leite gerados por IA ainda sem o rótulo aplicado", "Geração base, antes da aplicação do rótulo") },
-        { type: "image", size: "natural", image: LS_IMG(lsB3, 1300, 2700, "Prancheta de processo com cinco grades de storyboard de nove quadros e o total de 22 storyboards e 198 quadros", "Das grades de nove quadros à cena final") },
-      ],
-    },
-    {
-      id: "la-serenissima-aplicacoes", kind: "aplicacoes", title: "Aplicações",
-      blocks: [
-        { type: "text", title: "Da mídia paga à gôndola", body: "O mesmo banco de imagens abasteceu três frentes: mídia paga, com os key visuals; influência, com o kit enviado a creators; e loja, com totem, balcão e gôndola." },
-        { type: "image", size: "natural", image: LS_IMG(lsB4, 1400, 1750, "Prancheta Do KV ao ponto de venda, com os três key visuals, o kit de influenciador e os materiais de loja", "Key visual, kit de influenciador e ponto de venda") },
-        { type: "image", size: "natural", image: LS_IMG(lsB5, 1300, 2452, "Prancheta de galeria com as cenas da campanha em tamanho grande: torradas, pós-treino, bolo, receita e as duas embalagens", "A campanha com as fotos em primeiro plano") },
-      ],
-    },
-    {
-      id: "la-serenissima-resultado", kind: "resultado", title: "Resultado",
-      blocks: [
-        { type: "text", title: "Nenhuma sessão de fotos", body: "A campanha ficou pronta antes de a embalagem sair da fábrica. Sem estúdio, sem amostra e sem agenda de produção, o cronograma de lançamento deixou de depender da linha industrial." },
-        { type: "facts", items: [
-          { label: "22", value: "storyboards gerados ao longo do projeto" },
-          { label: "198", value: "quadros explorados antes das cenas finais" },
-          { label: "7", value: "cenários de consumo no banco de imagens" },
-          { label: "0", value: "produtos físicos fotografados" },
-        ] },
-      ],
-    },
+    { id: "la-serenissima-campanha", kind: "aplicacoes", title: "Campanha", blocks: [
+      { type: "image", size: "natural", image: LS_IMG(lsB4, 1400, 1750, "Key visuals, kit de influenciadores e materiais de ponto de venda") },
+    ] },
+    { id: "la-serenissima-shooting", kind: "conceito", title: "Shooting com IA", blocks: [
+      { type: "image", size: "natural", image: LS_IMG(lsDuasVersoes, 1400, 1738, "Embalagens Tradicional 400g e Zero Lactose 250g em cena") },
+      { type: "boards", images: [
+        LS_IMG(lsP7, 900, 1918, "Fotografia de sobremesas, sorvete, bolo e panqueca"),
+        LS_IMG(lsP9, 900, 1956, "Cenas de café da manhã e degustação"),
+      ] },
+      { type: "image", size: "natural", image: LS_IMG(lsP8, 900, 1927, "Fotografia publicitária das embalagens e momentos de consumo") },
+    ] },
+    { id: "la-serenissima-processo", kind: "processo", title: "Da arte final ao shooting", blocks: [
+      { type: "image", size: "natural", image: LS_IMG(lsP4, 900, 1125, "Arte da embalagem, geração base e aplicação do rótulo") },
+    ] },
   ],
   credits: [
     { label: "Direção de arte", value: "Bianca Andrade" },
@@ -757,25 +704,6 @@ const LA_SERENISSIMA: Project = {
     { label: "Agência", value: "MWiter" },
     { label: "Cliente", value: "La Serenissima" },
     { label: "Ano", value: "2026" },
-  ],
-  appendix: [
-    {
-      id: "la-serenissima-pranchetas", kind: "extra", title: "Pranchetas da apresentação",
-      blocks: [
-        { type: "text", body: "As versões apresentadas ao cliente, com a campanha organizada de formas diferentes: grade de destaques, galeria de cenas, processo e desdobramentos." },
-        { type: "boards", images: [
-          LS_IMG(lsP1, 900, 1125, "Prancheta de destaques com o key visual, o packshot, cenas e o selo de 100% das fotos geradas com IA"),
-          LS_IMG(lsP2, 900, 1125, "Prancheta de cenários com as sete cenas de consumo numeradas sobre fundo chocolate"),
-          LS_IMG(lsP3, 900, 1125, "Prancheta Uma campanha, todos os pontos, com key visuals, kit e ponto de venda sobre fundo laranja"),
-          LS_IMG(lsP4, 900, 1125, "Prancheta de processo com a arte da embalagem, a geração base e o rótulo aplicado"),
-          LS_IMG(lsP5, 900, 1777, "Prancheta de abertura com as fotos em destaque e o key visual em largura cheia"),
-          LS_IMG(lsP6, 900, 1637, "Prancheta do estudo fotográfico com a textura do doce de leite em faixa e as cenas em grade"),
-          LS_IMG(lsP7, 900, 1918, "Prancheta de sobremesa com sorvete, bolo, panqueca e calda de doce de leite"),
-          LS_IMG(lsP8, 900, 1927, "Prancheta de produto com as duas embalagens em mãos, colheres e cenas de academia"),
-          LS_IMG(lsP9, 900, 1956, "Prancheta de café e pessoas com torradas, close da mordida e degustação"),
-        ] },
-      ],
-    },
   ],
   cta: { title: "Quer lançar um produto antes de ele existir na prateleira?", label: "Fale comigo", href: "/contato" },
 };
