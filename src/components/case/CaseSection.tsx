@@ -62,10 +62,14 @@ export function CaseBlockView({ block, index }: { block: CaseBlock; index: numbe
       return <CaseVideoFigure video={block.video} natural={block.natural} />;
     case "video-grid":
       return (
-        <div className={cn("grid items-start gap-5", block.columns === 3 ? "sm:grid-cols-2 lg:grid-cols-3" : "sm:grid-cols-2")}>
+        <div className="overflow-x-auto"><div className={cn("grid items-start gap-5", block.columns === 5 ? "grid-cols-5 min-w-[720px]" : block.columns === 3 ? "sm:grid-cols-2 lg:grid-cols-3" : "sm:grid-cols-2")}>
           {block.videos.map((video) => <CaseVideoFigure key={video.src} video={video} frame={video.width === video.height ? "aspect-square" : "aspect-[16/9]"} natural={block.natural || (video.width === 720 && video.height === 900)} />)}
-        </div>
+        </div></div>
       );
+    case "instagram-posts":
+      return <details className="glass rounded-3xl p-4"><summary className="cursor-pointer font-medium">Ver publicações originais no Instagram ({block.posts.length})</summary><div className="mt-5 grid items-start gap-4 sm:grid-cols-2">{block.posts.map(code => <div key={code} className="min-w-0"><iframe title={`Publicação Instagram ${code}`} src={`https://www.instagram.com/p/${code}/embed/`} loading="lazy" className="w-full rounded-xl border-0" height={540} /><a className="mt-2 block text-sm underline" href={`https://www.instagram.com/p/${code}/`} target="_blank" rel="noopener noreferrer">Abrir publicação original ↗</a></div>)}</div></details>;
+    case "youtube-playlist":
+      return <div><iframe title="Vídeos publicados — playlist YouTube" src={`https://www.youtube-nocookie.com/embed/videoseries?list=${block.playlist}`} loading="lazy" className="aspect-video w-full rounded-3xl border-0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowFullScreen /><a className="mt-3 block text-sm underline" href={`https://www.youtube.com/playlist?list=${block.playlist}`} target="_blank" rel="noopener noreferrer">Ver playlist completa no YouTube ↗</a></div>;
     case "vimeo-portraits":
       return <CaseVimeoPortraits videos={block.videos} />;
     case "pair":
