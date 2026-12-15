@@ -81,6 +81,7 @@ export interface CaseSection {
 export interface Credit {
   label: string;
   value: string;
+  href?: string;
 }
 
 export interface Project {

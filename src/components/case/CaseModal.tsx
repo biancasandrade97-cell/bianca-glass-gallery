@@ -186,9 +186,15 @@ export function CaseModal({ viewer }: { viewer: CaseViewer }) {
                             <CaseSection id={`${project.id}-creditos`} number={step++} title="Créditos">
                               <dl className="grid gap-x-8 gap-y-5 sm:grid-cols-3">
                                 {project.credits.map((credit) => (
-                                  <div key={credit.label} className="border-l border-sun pl-4">
+                                  <div key={credit.href ?? credit.label} className="border-l border-sun pl-4">
                                     <dt className="meta text-sun">{credit.label}</dt>
-                                    <dd className="mt-1 font-light text-muted-foreground">{credit.value}</dd>
+                                    <dd className="mt-1 font-light text-muted-foreground">
+                                      {credit.href ? (
+                                        <a href={credit.href} target="_blank" rel="noopener noreferrer" className="underline underline-offset-4 hover:text-foreground">
+                                          {credit.value}
+                                        </a>
+                                      ) : credit.value}
+                                    </dd>
                                   </div>
                                 ))}
                               </dl>

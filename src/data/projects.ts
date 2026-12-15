@@ -8,6 +8,7 @@
  */
 import { ESPRO, ESPRO_GOVERNANCE_VISUALS } from "./espro";
 import { ANDUNO } from "./anduno";
+import { MAC_YOX1000 } from "./mac-yox1000";
 import solar from "@/assets/projects/solar.jpg";
 import festival from "@/assets/projects/festival.jpg";
 import revista from "@/assets/projects/revista.jpg";
@@ -1308,6 +1309,7 @@ export const PROJECTS: Project[] = [
   ESPRO,
   ANDUNO,
   ...(DASA_READY ? [DASA] : []),
+  MAC_YOX1000,
   ...PORTFOLIO_PROJECTS,
   ...(SHOW_DEMOS ? SEEDS.slice(1).map(buildProject) : []),
 ];

@@ -21,6 +21,7 @@ describe("portfolio rules", () => {
     const expected = ["dueto", "torresmofest", "la-serenissima", "kim", "espro", "anduno"];
     const requiredDasa = ["00-capa.webp", "00-poster.webp", "00-motion.mp4", "1-v2.webp", "1-v4.webp", "1-v6.webp", "1-v8.webp", "2-v2.webp", "2-v4.webp", "2-v6.webp", "2-v8.webp", "3-v1.webp", "3-v3.webp", "3-v5.webp", "3-v7.webp", "4-v2.webp", "4-v3.webp", "4-v4.webp", "4-v5.webp", "4-v6.webp", "4-v7.webp", "4-v8.webp"];
     if (requiredDasa.every(name => "/src/assets/projects/dasa/" + name in dasaFiles)) expected.push("dasa");
+    expected.push("mac-yox1000");
     expect(PROJECTS.slice(0, expected.length).map((p) => p.id)).toEqual(expected);
     expect(new Set(PROJECTS.map((p) => p.id)).size).toBe(PROJECTS.length);
     expect(PROJECTS.every((p) => p.demo === false)).toBe(true);
