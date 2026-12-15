@@ -44,8 +44,8 @@ export type CaseBlock =
   | { type: "facts"; items: { label: string; value: string }[] }
   /** "natural" mostra a imagem inteira na proporção original (pranchas largas). */
   | { type: "image"; image: CaseImage; size?: "full" | "inset" | "natural" }
-  | { type: "video"; video: CaseVideo }
-  | { type: "video-grid"; videos: CaseVideo[]; columns: 2 | 3 }
+  | { type: "video"; video: CaseVideo; natural?: boolean }
+  | { type: "video-grid"; videos: CaseVideo[]; columns: 2 | 3; natural?: boolean }
   | { type: "vimeo-portraits"; videos: CaseVimeoVideo[] }
   | { type: "pair"; images: [CaseImage, CaseImage] }
   | { type: "gallery"; images: CaseImage[] }
