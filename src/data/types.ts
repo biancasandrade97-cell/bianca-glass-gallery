@@ -50,6 +50,7 @@ export type CaseBlock =
   | { type: "video-grid"; videos: CaseVideo[]; columns: 2 | 3 | 5; natural?: boolean }
   | { type: "instagram-posts"; posts: string[] }
   | { type: "youtube-playlist"; playlist: string }
+  | { type: "youtube-video"; videoId: string }
   | { type: "vimeo-portraits"; videos: CaseVimeoVideo[] }
   | { type: "pair"; images: [CaseImage, CaseImage] }
   | { type: "gallery"; images: CaseImage[] }
