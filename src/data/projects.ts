@@ -1152,7 +1152,7 @@ function buildKitano(id: string, title: string, description: string, accent: Pro
     const [,width,height,alt] = get(name);
     return {src:src(name+".mp4"),poster:src(name+"-poster.webp"),width,height,alt};
   };
-  return [{id,slug:id,title,description,accent,categories:["design-digital","design-grafico"],thumbnail:{ ...image(id === "kitano-churrasquear" ? "foto-19" : "banner-principal"), fit:"cover", position:id === "kitano-reserva" ? "right center" : "center" },hero:image("hero"),featured:true,demo:false,sections:makeSections(image,video),credits:[{label:"Cliente",value:"Kitano"}],cta:{title:"Vamos conversar sobre sua próxima campanha?",label:"Fale comigo",href:"/contato"}}];
+  return [{id,slug:id,title,description,accent,categories:["design-digital","design-grafico"],thumbnail:{ ...image(id === "kitano-churrasquear" ? "foto-19" : "banner-principal"), ...(id === "kitano-churrasquear" && src("foto-19-srgb.webp") ? {src:src("foto-19-srgb.webp")} : {}), fit:"cover", position:id === "kitano-reserva" ? "right center" : "center" },hero:image("hero"),featured:true,demo:false,sections:makeSections(image,video),credits:[{label:"Cliente",value:"Kitano"}],cta:{title:"Vamos conversar sobre sua próxima campanha?",label:"Fale comigo",href:"/contato"}}];
 }
 const CHURRAS_SHOOTING_EXTRA = [
   ["shooting-111",3840,2560,"Carne bovina fatiada e tempero Kitano"],
@@ -1170,11 +1170,20 @@ const churrasCorrected = (image: CaseImage, name: string): CaseImage => {
   return src ? {...image,src} : image;
 };
 const churrasExtra = CHURRAS_SHOOTING_EXTRA.map(([name,w,h,alt])=>churrasPhoto(name,w,h,alt)).filter(image=>Boolean(image.src));
+const CHURRAS_ATIVACAO = [
+  ["ativacao-01",800,533,"Registro da ativação Churrasquear — 01"],
+  ["ativacao-02",1024,1536,"Registro da ativação Churrasquear — 02"],
+  ["ativacao-03",1024,1536,"Registro da ativação Churrasquear — 03"],
+  ["ativacao-04",1024,1536,"Registro da ativação Churrasquear — 04"],
+  ["ativacao-05",800,533,"Registro da ativação Churrasquear — 05"],
+] as const;
+const churrasAtivacao = CHURRAS_ATIVACAO.map(([n,w,h,a])=>churrasPhoto(n,w,h,a)).filter(img=>Boolean(img.src));
 const KITANO_CHURRASQUEAR = buildKitano("kitano-churrasquear","Kitano — Churrasquear","Bora churrasquear de verdade! A campanha de lançamento da linha Kitano Churrasquear celebra o churrasco como um momento de conexão entre pessoas, sabores e experiências. Com Rodrigo Hilbert como protagonista, a comunicação explora uma linguagem visual vibrante e gastronômica, valorizando o appetite appeal, a naturalidade dos encontros e a versatilidade dos temperos. O conceito se desdobra em fotografia publicitária, Key Visual, social media, motion design, mídia digital e experiências de marca.","red",KITANO_CHURRASQUEAR_MEDIA,(image,video)=>[
   {id:"kitano-churrasquear-shooting",kind:"conceito",title:"Shooting",blocks:[{type:"image",size:"natural",image:churrasCorrected(image("foto-19"),"foto-19")},{type:"boards",images:[churrasCorrected(image("foto-18"),"foto-18"),churrasCorrected(image("foto-71"),"foto-71")]},...(churrasExtra.length ? [{type:"boards" as const,columns:3 as const,images:churrasExtra}] : [])]},
-  {id:"kitano-churrasquear-social",kind:"aplicacoes",title:"Social Media",blocks:[{type:"boards",images:[image("instagram"),image("mockup")]},{type:"video-grid",columns:3,natural:true,videos:["motion-01","motion-02","motion-03"].map(video)},{type:"video-grid",columns:2,natural:true,videos:["motion-04","motion-05"].map(video)}]},
-  {id:"kitano-churrasquear-digital",kind:"aplicacoes",title:"Digital & experiências de marca",blocks:[{type:"text",body:"O lançamento incluiu uma ação anunciada para 25 de janeiro de 2023 no Parque Villa-Lobos, com food truck, degustação e experiências para o público, além de comunicação digital, OOH e PDV previstos na campanha."},{type:"image",size:"natural",image:image("wallpaper")},{type:"boards",images:[image("banner")]}]},
+  {id:"kitano-churrasquear-social",kind:"aplicacoes",title:"Social Media",blocks:[{type:"text",title:"Feed e stories",body:""},{type:"boards",images:[image("instagram")]},{type:"boards",images:[image("mockup")]},{type:"instagram-posts",posts:["Cocbcf7JwR2","CoxB20EMsDn","Cnz94GZgzQk","CnmZ-tmrlSe"]},{type:"text",title:"Destaques de Instagram",body:""},{type:"video-grid",columns:5,natural:true,videos:["motion-01","motion-02","motion-03","motion-04","motion-05"].map(video)}]},
+  {id:"kitano-churrasquear-digital",kind:"aplicacoes",title:"Ativações & experiências de marca",blocks:[...(churrasAtivacao.filter(img=>img.width>img.height).length ? [{type:"boards" as const,images:churrasAtivacao.filter(img=>img.width>img.height)}] : []),...(churrasAtivacao.filter(img=>img.width<img.height).length ? [{type:"boards" as const,columns:3 as const,images:churrasAtivacao.filter(img=>img.width<img.height)}] : []),{type:"instagram-posts",posts:["CouiDp1sCgT"]}]},
   {id:"kitano-churrasquear-filme",kind:"extra",title:"Filmes publicitários",blocks:[{type:"video-grid",columns:2,natural:true,videos:["extra-video-dryrub","extra-video-vinagrete"].map(video)},{type:"video",natural:true,video:video("filme")}]},
+  {id:"kitano-churrasquear-publicados",kind:"extra",title:"Vídeos publicados",blocks:[{type:"youtube-playlist",playlist:"PLlCCcalJSB2jogHNj9k4NllOkRnwCdCYJ"}]},
 ]);
 const KITANO_RESERVA = buildKitano("kitano-reserva","Kitano — Reserva","Reservado para suas melhores receitas. A campanha de lançamento da Kitano Reserva traduz o universo dos temperos premium em uma comunicação sensorial, sofisticada e próxima do consumidor. Com foco em appetite appeal, a linguagem visual valoriza a riqueza dos ingredientes, as texturas, a apresentação dos produtos e o prazer de cozinhar. O conceito ganha escala em uma campanha multicanal, reunindo fotografia publicitária, Key Visuals, social media, mídia exterior, formatos digitais e motion design, com consistência visual em diferentes pontos de contato.","ink",KITANO_RESERVA_MEDIA,(image,video)=>[
   {id:"kitano-reserva-produtos",kind:"conceito",title:"Linha Reserva",blocks:[{type:"image",size:"natural",image:image("familia")},{type:"boards",images:[image("refil"),image("sales-kit")]},{type:"boards",columns:3,images:["extra-produtos-01","extra-produtos-02","extra-produtos-03"].map(image)}]},
