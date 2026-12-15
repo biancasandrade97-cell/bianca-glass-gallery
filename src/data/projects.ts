@@ -1081,6 +1081,85 @@ const DASA: Project = {
   cta: { title: "Vamos criar novas possibilidades para a sua marca?", label: "Fale comigo", href: "/contato" },
 };
 
+/* ---------- Kitano: campanhas independentes ---------- */
+const KITANO_MEDIA = import.meta.glob<string>("/src/assets/projects/{kitano-churrasquear,kitano-reserva}/*.{webp,gif,mp4}", { eager: true, query: "?url", import: "default" });
+type KitanoAsset = readonly [name: string, width: number, height: number, alt: string, type?: "gif" | "video"];
+const KITANO_CHURRASQUEAR_MEDIA: KitanoAsset[] = [
+  ["hero",3840,2161,"Key Visual Bora Churrasquear? — linha de temperos Kitano"],
+  ["foto-19",2000,1600,"Encontro de amigos em churrasco ao ar livre"],
+  ["foto-18",1800,1440,"Apresentação do tempero e prato em ambiente de churrasco"],
+  ["foto-71",1800,1200,"Retrato do apresentador da campanha com avental Kitano"],
+  ["instagram",1080,1350,"Post de lançamento da linha Churrasquear"],
+  ["mockup",872,1522,"Proposta de mockup de story interativo"],
+  ["wallpaper",1800,1000,"Wallpaper TudoGostoso com a linha Churrasquear"],
+  ["banner",300,250,"Banner animado TudoGostoso — Sais de Parrilla","gif"],
+  ["motion-01",720,1280,"Motion de produto — Alho Tostado","video"],
+  ["motion-02",720,1280,"Motion de churrasco — Dry Rub","video"],
+  ["motion-03",720,1280,"Motion vertical da campanha Churrasquear","video"],
+  ["motion-04",720,1280,"Motion de produto — Sal de Parrilla","video"],
+  ["motion-05",720,1280,"Motion de produto — Vinagrete","video"],
+  ["filme",1920,1012,"Filme publicitário Kitano Churrasquear","video"],
+];
+const KITANO_RESERVA_MEDIA: KitanoAsset[] = [
+  ["hero",1400,788,"Key Visual Kitano Reserva com temperos sobre fundo escuro"],
+  ["familia",3840,2560,"Fotografia da campanha em cozinha com produtos Kitano Reserva"],
+  ["refil",460,460,"Embalagem de refil de pimenta-do-reino"],
+  ["banner-principal",1800,1000,"Banner Reservado para suas melhores receitas"],
+  ["banner-site",1600,800,"Banner com pessoas preparando receitas"],
+  ["sales-kit",886,1240,"Sales kit da linha Reserva"],
+  ["carrossel-01",1080,1080,"Social media — apresentação da linha Reserva"],
+  ["carrossel-02",1080,1080,"Social media — Sal Rosa do Himalaia"],
+  ["carrossel-03",1080,1080,"Social media — Páprica"],
+  ["carrossel-04",1080,1920,"Story — Pimenta"],
+  ["carrossel-05",1080,1920,"Story — Lemon Pepper"],
+  ["carrossel-06",1080,1920,"Story — Mostarda"],
+  ["ooh-01",1920,1330,"Mockup de abrigo de ônibus — linha Reserva"],
+  ["ooh-02",1920,1330,"Mockup de abrigo de ônibus — receita"],
+  ["ooh-03",1920,1013,"Mockup de relógio urbano"],
+  ["desktop",1280,800,"Intervenção animada TudoGostoso desktop","gif"],
+  ["tablet",640,960,"Intervenção animada TudoGostoso tablet","gif"],
+  ["range",728,90,"Banner animado Desperte o chef que existe em você","gif"],
+  ["boomerang",1080,1920,"Boomerang de preparo de alimento com Kitano Reserva","video"],
+  ["bumper-lemon",1920,1080,"Bumper Ad Lemon Pepper","video"],
+  ["bumper-mix",1920,1080,"Bumper Ad Mix de Pimentas","video"],
+  ["bumper-mostarda",1920,1080,"Bumper Ad Mostarda em Pó","video"],
+  ["bumper-paprica",1920,1080,"Bumper Ad Páprica","video"],
+  ["bumper-pimenta",1920,1080,"Bumper Ad Pimenta-do-reino","video"],
+  ["bumper-sal",1920,1080,"Bumper Ad Sal Rosa do Himalaia","video"],
+  ["filme",1920,1080,"Filme Desperte o Chef que existe em você","video"],
+];
+function buildKitano(id: string, title: string, description: string, accent: Project["accent"], assets: KitanoAsset[], makeSections: (image: (name: string) => CaseImage, video: (name: string) => import("./types").CaseVideo) => Project["sections"]): Project[] {
+  const src = (file: string) => KITANO_MEDIA["/src/assets/projects/" + id + "/" + file] ?? "";
+  const ready = assets.every(([name,,, ,type]) => Boolean(src(name + (type === "video" ? ".mp4" : type === "gif" ? ".gif" : ".webp"))) && (!type || Boolean(src(name + "-poster.webp"))));
+  if (!ready) return [];
+  const get = (name: string) => assets.find(asset => asset[0] === name)!;
+  const image = (name: string): CaseImage => {
+    const [,width,height,alt,type] = get(name);
+    return {src: src(name + (type === "gif" ? ".gif" : ".webp")), width,height,alt,fit:"contain", ...(type === "gif" ? {animated:true,poster:src(name+"-poster.webp")} : {})};
+  };
+  const video = (name: string): import("./types").CaseVideo => {
+    const [,width,height,alt] = get(name);
+    return {src:src(name+".mp4"),poster:src(name+"-poster.webp"),width,height,alt};
+  };
+  return [{id,slug:id,title,description,accent,categories:["design-digital","design-grafico"],thumbnail:image("hero"),hero:image("hero"),featured:true,demo:false,sections:makeSections(image,video),credits:[{label:"Cliente",value:"Kitano"}],cta:{title:"Vamos conversar sobre sua próxima campanha?",label:"Fale comigo",href:"/contato"}}];
+}
+const KITANO_CHURRASQUEAR = buildKitano("kitano-churrasquear","Kitano — Churrasquear","Bora Churrasquear? Uma campanha de apresentação da linha de temperos para churrasco da Kitano, que conecta o produto ao prazer de preparar e compartilhar refeições. A comunicação reúne Key Visual, fotografia de campanha, peças de social media, formatos digitais animados e conteúdo audiovisual, com uma linguagem visual inspirada no universo do churrasco.","red",KITANO_CHURRASQUEAR_MEDIA,(image,video)=>[
+  {id:"kitano-churrasquear-shooting",kind:"conceito",title:"Shooting",blocks:[{type:"image",size:"natural",image:image("foto-19")},{type:"boards",images:[image("foto-18"),image("foto-71")]}]},
+  {id:"kitano-churrasquear-social",kind:"aplicacoes",title:"Social Media",blocks:[{type:"boards",images:[image("instagram"),image("mockup")]}]},
+  {id:"kitano-churrasquear-digital",kind:"aplicacoes",title:"Digital",blocks:[{type:"image",size:"natural",image:image("wallpaper")},{type:"boards",images:[image("banner")]}]},
+  {id:"kitano-churrasquear-motion",kind:"extra",title:"Motion Design",blocks:[{type:"video-grid",columns:3,natural:true,videos:["motion-01","motion-02","motion-03"].map(video)},{type:"video-grid",columns:2,natural:true,videos:["motion-04","motion-05"].map(video)}]},
+  {id:"kitano-churrasquear-filme",kind:"extra",title:"Filme publicitário",blocks:[{type:"video",natural:true,video:video("filme")}]},
+]);
+const KITANO_RESERVA = buildKitano("kitano-reserva","Kitano — Reserva","Reservado para suas melhores receitas. A campanha Kitano Reserva apresenta a linha de temperos por meio de uma linguagem gastronômica que valoriza ingredientes, texturas e momentos de preparo. O universo da marca ganha escala em peças de lançamento, social media, mídia exterior, intervenções digitais animadas, materiais comerciais e filmes de produto.","ink",KITANO_RESERVA_MEDIA,(image,video)=>[
+  {id:"kitano-reserva-produtos",kind:"conceito",title:"Linha Reserva",blocks:[{type:"image",size:"natural",image:image("familia")},{type:"boards",images:[image("refil"),image("sales-kit")]}]},
+  {id:"kitano-reserva-social",kind:"aplicacoes",title:"Social Media",blocks:[{type:"boards",columns:3,images:["carrossel-01","carrossel-02","carrossel-03"].map(image)},{type:"boards",columns:3,images:["carrossel-04","carrossel-05","carrossel-06"].map(image)}]},
+  {id:"kitano-reserva-ooh",kind:"aplicacoes",title:"OOH",blocks:[{type:"boards",images:[image("ooh-01"),image("ooh-02")]},{type:"image",size:"natural",image:image("ooh-03")}]},
+  {id:"kitano-reserva-digital",kind:"aplicacoes",title:"Digital & Banners",blocks:[{type:"image",size:"natural",image:image("banner-principal")},{type:"image",size:"natural",image:image("banner-site")},{type:"boards",images:[image("desktop"),image("tablet")]},{type:"image",size:"natural",image:image("range")}]},
+  {id:"kitano-reserva-motion",kind:"extra",title:"Motion Design",blocks:[{type:"video-grid",columns:3,natural:true,videos:[video("boomerang")]}]},
+  {id:"kitano-reserva-youtube",kind:"extra",title:"YouTube — Bumper Ads",blocks:[{type:"video-grid",columns:2,natural:true,videos:["bumper-lemon","bumper-mix","bumper-mostarda","bumper-paprica","bumper-pimenta","bumper-sal"].map(video)}]},
+  {id:"kitano-reserva-filme",kind:"extra",title:"Filme publicitário",blocks:[{type:"video",natural:true,video:video("filme")}]},
+]);
+
 /** Prévia de portfólio profissional: ocultar demos sem apagar seus dados. */
 const SHOW_DEMOS = false;
 
@@ -1097,6 +1176,8 @@ export const PROJECTS: Project[] = [
   ANDUNO,
   ...(DASA_READY ? [DASA] : []),
   MAC_YOX1000,
+  ...KITANO_CHURRASQUEAR,
+  ...KITANO_RESERVA,
   ...(SHOW_IMPORTED_CASES ? PORTFOLIO_PROJECTS : []),
   ...(SHOW_DEMOS ? SEEDS.slice(1).map(buildProject) : []),
 ];
