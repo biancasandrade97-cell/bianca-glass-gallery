@@ -12,6 +12,8 @@ export interface CaseImage {
   position?: string;
   /** Zoom factor for detail crops (1 = none) */
   zoom?: number;
+  /** Optional color correction for this image only. */
+  filter?: string;
   /** Preserve the complete artwork instead of cropping it to the frame. */
   fit?: "contain" | "cover";
   /** Capa animada (GIF): o quadro em movimento é o próprio arquivo. */
