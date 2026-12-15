@@ -250,7 +250,5 @@ export const MAC_YOX1000: Project = {
     { label: "Design", value: "Marcus Rocha, Maria Ruidiaz, João Manfrinato e Bianca Andrade" },
     { label: "Produção", value: "Andressa Zeni" },
     { label: "Produção audiovisual e fotografia", value: "Mynd8 e Trator 232" },
-    { label: "Materiais de campanha", value: "Portfólio de Cyntia Naomi", href: "https://cyntianaomi.com/work/yox100-maccosmetics" },
-    { label: "Materiais de campanha", value: "Portfólio de Luiz Parpulov", href: "https://parpulov.me/#case/macyox" },
   ],
 };
