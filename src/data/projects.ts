@@ -1145,11 +1145,26 @@ function buildKitano(id: string, title: string, description: string, accent: Pro
   };
   return [{id,slug:id,title,description,accent,categories:["design-digital","design-grafico"],thumbnail:{ ...image(id === "kitano-churrasquear" ? "foto-19" : "banner-principal"), fit:"cover", position:id === "kitano-reserva" ? "right center" : "center" },hero:image("hero"),featured:true,demo:false,sections:makeSections(image,video),credits:[{label:"Cliente",value:"Kitano"}],cta:{title:"Vamos conversar sobre sua próxima campanha?",label:"Fale comigo",href:"/contato"}}];
 }
-const KITANO_CHURRASQUEAR = buildKitano("kitano-churrasquear","Kitano — Churrasquear","Bora Churrasquear? Uma campanha de apresentação da linha de temperos para churrasco da Kitano, que conecta o produto ao prazer de preparar e compartilhar refeições. A comunicação reúne Key Visual, fotografia de campanha, peças de social media, formatos digitais animados e conteúdo audiovisual, com uma linguagem visual inspirada no universo do churrasco.","red",KITANO_CHURRASQUEAR_MEDIA,(image,video)=>[
-  {id:"kitano-churrasquear-shooting",kind:"conceito",title:"Shooting",blocks:[{type:"image",size:"natural",image:image("foto-19")},{type:"boards",images:[image("foto-18"),image("foto-71")]}]},
-  {id:"kitano-churrasquear-social",kind:"aplicacoes",title:"Social Media",blocks:[{type:"boards",images:[image("instagram"),image("mockup")]}]},
-  {id:"kitano-churrasquear-digital",kind:"aplicacoes",title:"Digital",blocks:[{type:"image",size:"natural",image:image("wallpaper")},{type:"boards",images:[image("banner")]}]},
-  {id:"kitano-churrasquear-motion",kind:"extra",title:"Motion Design",blocks:[{type:"video-grid",columns:3,natural:true,videos:["motion-01","motion-02","motion-03"].map(video)},{type:"video-grid",columns:2,natural:true,videos:["motion-04","motion-05"].map(video)}]},
+const CHURRAS_SHOOTING_EXTRA = [
+  ["shooting-111",3840,2560,"Carne bovina fatiada e tempero Kitano"],
+  ["shooting-142",3840,2560,"Asas de frango temperadas"],
+  ["shooting-168",3840,2563,"Costela suína e tempero para churrasco"],
+  ["shooting-190",3840,2563,"Carne grelhada com legumes"],
+  ["shooting-49",3840,2563,"Pão de alho e acompanhamentos"],
+  ["shooting-85",3840,2560,"Carne assada com Dry Rub"],
+] as const;
+const churrasPhoto = (name: string, width: number, height: number, alt: string): CaseImage => ({
+  src: KITANO_MEDIA["/src/assets/projects/kitano-churrasquear/" + name + ".webp"] ?? "", width, height, alt, fit:"contain",
+});
+const churrasCorrected = (image: CaseImage, name: string): CaseImage => {
+  const src = KITANO_MEDIA["/src/assets/projects/kitano-churrasquear/" + name + "-srgb.webp"];
+  return src ? {...image,src} : image;
+};
+const churrasExtra = CHURRAS_SHOOTING_EXTRA.map(([name,w,h,alt])=>churrasPhoto(name,w,h,alt)).filter(image=>Boolean(image.src));
+const KITANO_CHURRASQUEAR = buildKitano("kitano-churrasquear","Kitano — Churrasquear","Bora churrasquear de verdade! A campanha de lançamento da linha Kitano Churrasquear celebra o churrasco como um momento de conexão entre pessoas, sabores e experiências. Com Rodrigo Hilbert como protagonista, a comunicação explora uma linguagem visual vibrante e gastronômica, valorizando o appetite appeal, a naturalidade dos encontros e a versatilidade dos temperos. O conceito se desdobra em fotografia publicitária, Key Visual, social media, motion design, mídia digital e experiências de marca.","red",KITANO_CHURRASQUEAR_MEDIA,(image,video)=>[
+  {id:"kitano-churrasquear-shooting",kind:"conceito",title:"Shooting",blocks:[{type:"image",size:"natural",image:churrasCorrected(image("foto-19"),"foto-19")},{type:"boards",images:[churrasCorrected(image("foto-18"),"foto-18"),churrasCorrected(image("foto-71"),"foto-71")]},...(churrasExtra.length ? [{type:"boards" as const,columns:3 as const,images:churrasExtra}] : [])]},
+  {id:"kitano-churrasquear-social",kind:"aplicacoes",title:"Social Media",blocks:[{type:"boards",images:[image("instagram"),image("mockup")]},{type:"video-grid",columns:3,natural:true,videos:["motion-01","motion-02","motion-03"].map(video)},{type:"video-grid",columns:2,natural:true,videos:["motion-04","motion-05"].map(video)}]},
+  {id:"kitano-churrasquear-digital",kind:"aplicacoes",title:"Digital & experiências de marca",blocks:[{type:"text",body:"O lançamento incluiu uma ação anunciada para 25 de janeiro de 2023 no Parque Villa-Lobos, com food truck, degustação e experiências para o público, além de comunicação digital, OOH e PDV previstos na campanha."},{type:"image",size:"natural",image:image("wallpaper")},{type:"boards",images:[image("banner")]}]},
   {id:"kitano-churrasquear-filme",kind:"extra",title:"Filme publicitário",blocks:[{type:"video",natural:true,video:video("filme")}]},
 ]);
 const KITANO_RESERVA = buildKitano("kitano-reserva","Kitano — Reserva","Reservado para suas melhores receitas. A campanha de lançamento da Kitano Reserva traduz o universo dos temperos premium em uma comunicação sensorial, sofisticada e próxima do consumidor. Com foco em appetite appeal, a linguagem visual valoriza a riqueza dos ingredientes, as texturas, a apresentação dos produtos e o prazer de cozinhar. O conceito ganha escala em uma campanha multicanal, reunindo fotografia publicitária, Key Visuals, social media, mídia exterior, formatos digitais e motion design, com consistência visual em diferentes pontos de contato.","ink",KITANO_RESERVA_MEDIA,(image,video)=>[
