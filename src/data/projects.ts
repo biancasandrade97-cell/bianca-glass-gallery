@@ -1152,7 +1152,7 @@ function buildKitano(id: string, title: string, description: string, accent: Pro
     const [,width,height,alt] = get(name);
     return {src:src(name+".mp4"),poster:src(name+"-poster.webp"),width,height,alt};
   };
-  return [{id,slug:id,title,description,accent,categories:["design-digital","design-grafico"],thumbnail:{ ...image(id === "kitano-churrasquear" ? "foto-19" : "banner-principal"), ...(id === "kitano-churrasquear" && src("foto-19-srgb.webp") ? {src:src("foto-19-srgb.webp")} : {}), fit:"cover", position:id === "kitano-reserva" ? "right center" : "center" },hero:image("hero"),featured:true,demo:false,sections:makeSections(image,video),credits:[{label:"Cliente",value:"Kitano"}],cta:{title:"Vamos conversar sobre sua próxima campanha?",label:"Fale comigo",href:"/contato"}}];
+  return [{id,slug:id,title,description,accent,categories:["design-grafico","campaign-design"],thumbnail:{ ...image(id === "kitano-churrasquear" ? "foto-19" : "banner-principal"), ...(id === "kitano-churrasquear" && src("foto-19-srgb.webp") ? {src:src("foto-19-srgb.webp")} : {}), fit:"cover", position:id === "kitano-reserva" ? "right center" : "center" },hero:image("hero"),featured:true,demo:false,sections:makeSections(image,video),credits:[{label:"Cliente",value:"Kitano"}],cta:{title:"Vamos conversar sobre sua próxima campanha?",label:"Fale comigo",href:"/contato"}}];
 }
 const CHURRAS_SHOOTING_EXTRA = [
   ["shooting-111",3840,2560,"Carne bovina fatiada e tempero Kitano"],
