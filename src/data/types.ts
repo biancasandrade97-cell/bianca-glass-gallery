@@ -52,7 +52,7 @@ export type CaseBlock =
   | { type: "detail"; image: CaseImage; note: string }
   | { type: "note"; text: string }
   /** Pranchas inteiras, na proporção original, em grade de 2 colunas. */
-  | { type: "boards"; images: CaseImage[]; columns?: 3 | 4; mockup?: "feed" | "story" }
+  | { type: "boards"; images: CaseImage[]; columns?: 3 | 4; frame?: "square"; mockup?: "feed" | "story" }
   /** Folha de marca: paleta com nome e hex + especimes tipograficos. */
   | { type: "brand"; palette: BrandSwatch[]; fonts: BrandFont[]; compact?: boolean }
   | { type: "anduno-specimens"; fonts: BrandFont[] }
